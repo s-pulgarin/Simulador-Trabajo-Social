@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.Linq;
 namespace TrabajoSocial.Domain
 {
@@ -11,6 +10,9 @@ namespace TrabajoSocial.Domain
         internal int ElapsedMinutes = 0;
         internal string CurrentLocationId;
         internal string ActiveDialogueId = null;
+        internal string ActiveNodeId;
+        internal string ActiveDialogueActionId;
+        internal ReportDraft ReportDraft = new ReportDraft();
         internal FinalReport FinalReport = null;
         internal Dictionary<string, int> TrustByCharacter=new Dictionary<string, int>();
         internal Dictionary<string, FactRecord> Facts=new Dictionary<string, FactRecord>();
@@ -38,6 +40,7 @@ namespace TrabajoSocial.Domain
         internal CaseState Clone()
         {
             var copy=(CaseState)MemberwiseClone();
+            copy.ReportDraft = ReportDraft.Clone();
             copy.TrustByCharacter=new Dictionary<string, int>(TrustByCharacter);
             copy.Facts=new Dictionary<string, FactRecord>(Facts);
             copy.PlayerFindings=new HashSet<string>(PlayerFindings);
@@ -57,7 +60,8 @@ namespace TrabajoSocial.Domain
         }
         internal void TransitionTo(CaseStatus next)
         {
-            if((Status==CaseStatus.Active&&next==CaseStatus.Closing)||(Status==CaseStatus.Closing&&next==CaseStatus.Finished)) Status=next;
+            if((Status==CaseStatus.Active&&next==CaseStatus.Closing)||(Status==CaseStatus.Closing&&
+                next==CaseStatus.Finished)) Status=next;
             else throw new InvalidOperationException("Invalid status transition.");
         }
     }

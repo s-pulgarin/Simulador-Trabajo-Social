@@ -14,8 +14,8 @@ Principio: ruta vertical jugable cuanto antes; decorado al final.
 | 0 | Estructura `Assets/_Game/*`, asmdefs, namespaces | Codex | **hecho** (commit B0+B1) |
 | 1 | P0-a: DTOs, `ICaseRepository`/`JsonCaseRepository`, `ContentValidator`, fixture mínimo | Codex | **hecho**: 53 tests EditMode OK (Unity 6000.6) |
 | 2 | P0-b: `CaseState`, `CaseSession`, comandos, `ConditionEvaluator`, `EffectApplier`, `CaseClock`, `ActionService` | Codex | **hecho**: 69 tests OK |
-| 3 | P0-c: `DialogueService`, `ActionService` (confianza, onceKey, costes) | Codex | pendiente |
-| 4 | P0-d: `DossierService`, compromisos/recursos, `EvaluationService`, reinicio | Codex | pendiente |
+| 3 | P0-c: `DialogueService`, `ActionService` (confianza, onceKey, costes) | Codex | **hecho**: 88 tests OK |
+| 4 | P0-d: `DossierService`, compromisos/recursos | Codex | **hecho** (B3); `EvaluationService` en B4 |
 | 5 | Tests EditMode de P0 (carga, tiempo, deduplicación, rutas favorable/parcial/insuficiente con fixture) | Codex → Claude ejecuta | pendiente |
 | 6 | P1-a: `GameBootstrapper`, jugador 1ª persona, `Interactor`/`IInteractable` | Codex + MCP | pendiente |
 | 7 | P1-b: UI (HUD, diálogo, expediente, informe, resultados, pausa, menú, advertencia) como prefabs TMP con scroll | Codex (presenters) + MCP (prefabs) | pendiente |

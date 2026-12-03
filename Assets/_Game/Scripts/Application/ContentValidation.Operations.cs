@@ -53,14 +53,15 @@ namespace TrabajoSocial.Application
                 case OperationTarget.Key: Required(target, path + ".targetId"); break;
                 case OperationTarget.ReportItem:
                     if (Required(target, path + ".targetId") && !facts.Contains(target) && !risks.Contains(target) &&
-                        !commitments.Contains(target) && !resources.Contains(target))
-                        Error(path + ".targetId", $"Unknown report item '{target}'. No follow-up catalog is defined in schema v1.");
+                        !commitments.Contains(target) && !resources.Contains(target) && !followUps.Contains(target))
+                        Error(path + ".targetId", $"Unknown report item '{target}'.");
                     break;
             }
             switch (spec.Value)
             {
                 case OperationValue.TrustThreshold:
-                    if (number < 0 || number > 100) Error(path + ".valueInt", "Trust threshold must be between 0 and 100.");
+                    if (number < 0 || number > 100) Error(path + ".valueInt",
+                        "Trust threshold must be between 0 and 100.");
                     break;
                 case OperationValue.ElapsedMinutes:
                     if (number < 0) Error(path + ".valueInt", "Elapsed time cannot be negative.");

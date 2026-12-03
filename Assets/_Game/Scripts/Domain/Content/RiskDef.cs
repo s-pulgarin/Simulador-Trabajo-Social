@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace TrabajoSocial.Domain
 {
@@ -7,5 +8,6 @@ namespace TrabajoSocial.Domain
     {
         public string id = string.Empty;
         public string label = string.Empty;
+        public List<ConditionDef> unlockConditions = new List<ConditionDef>();
     }
 }

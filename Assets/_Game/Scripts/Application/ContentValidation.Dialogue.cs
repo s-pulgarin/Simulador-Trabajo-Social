@@ -26,16 +26,19 @@ namespace TrabajoSocial.Application
                     var choice = node.choices[i];
                     var cp = p + $".choices[{i}]";
                     if (choice == null) { Error(cp, "Choice is null."); continue; }
-                    if (Required(choice.id, cp + ".id") && !choiceIds.Add(choice.id)) Error(cp + ".id", "Duplicate choice ID in dialogue.");
+                    if (Required(choice.id, cp + ".id") && !choiceIds.Add(choice.id)) Error(cp + ".id",
+                        "Duplicate choice ID in dialogue.");
                     var hasNext = !string.IsNullOrEmpty(choice.nextNodeId);
-                    if (hasNext == choice.endDialogue) Error(cp + ".nextNodeId", "Exactly one of nextNodeId and endDialogue is required.");
+                    if (hasNext == choice.endDialogue) Error(cp + ".nextNodeId",
+                        "Exactly one of nextNodeId and endDialogue is required.");
                     if (hasNext) Reference(choice.nextNodeId, nodes, cp + ".nextNodeId");
                     Conditions(choice.conditions, cp + ".conditions");
                     Effects(choice.effects, cp + ".effects");
                 }
             });
             if (!HasUnconditionalExit(dialogue.entryNodeId, byId))
-                Error(path + ".entryNodeId", "No endDialogue is reachable from entry through choices with empty conditions.");
+                Error(path + ".entryNodeId",
+                    "No endDialogue is reachable from entry through choices with empty conditions.");
         }
 
         private static bool HasUnconditionalExit(string entry, Dictionary<string, NodeDef> nodes)
@@ -52,7 +55,8 @@ namespace TrabajoSocial.Application
                 {
                     if (choice == null || choice.conditions == null || choice.conditions.Count != 0) continue;
                     if (choice.endDialogue && string.IsNullOrEmpty(choice.nextNodeId)) return true;
-                    if (!choice.endDialogue && !string.IsNullOrEmpty(choice.nextNodeId)) pending.Enqueue(choice.nextNodeId);
+                    if (!choice.endDialogue && !string.IsNullOrEmpty(choice.nextNodeId))
+                        pending.Enqueue(choice.nextNodeId);
                 }
             }
             return false;

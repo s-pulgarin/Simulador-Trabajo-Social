@@ -9,5 +9,10 @@ namespace TrabajoSocial.Application
         {
             return new ContentValidation().Validate(definition);
         }
+
+        public IReadOnlyList<Diagnostic> ValidateReport(CaseDefinition definition, FinalReport report)
+        {
+            return new ContentValidation().ValidateReport(definition, report);
+        }
     }
 }

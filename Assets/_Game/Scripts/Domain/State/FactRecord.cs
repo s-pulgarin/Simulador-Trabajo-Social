@@ -1,12 +1,28 @@
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Linq;
 namespace TrabajoSocial.Domain
 {
     public sealed class FactRecord
     {
-        public string Id { get; } public string Text { get; } public string SourceId { get; } public string Kind { get; } public int DiscoveredAt { get; } public FactRecord(FactDef f, int minute)
+        public string Id
+        {
+            get;
+        }
+        public string Text
+        {
+            get;
+        }
+        public string SourceId
+        {
+            get;
+        }
+        public string Kind
+        {
+            get;
+        }
+        public int DiscoveredAt
+        {
+            get;
+        }
+        public FactRecord(FactDef f, int minute)
         {
             Id=f.id;
             Text=f.text;

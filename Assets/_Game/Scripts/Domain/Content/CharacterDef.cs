@@ -8,5 +8,6 @@ namespace TrabajoSocial.Domain
         public string id = string.Empty;
         public string name = string.Empty;
         public int initialTrust;
+        public string role = string.Empty;
     }
 }

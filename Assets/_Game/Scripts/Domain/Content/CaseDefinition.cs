@@ -21,6 +21,7 @@ namespace TrabajoSocial.Domain
         public List<ResourceDef> resources = new List<ResourceDef>();
         public List<EventDef> events = new List<EventDef>();
         public List<RiskDef> risks = new List<RiskDef>();
+        public List<FollowUpDef> followUps = new List<FollowUpDef>();
         public List<DimensionDef> rubric = new List<DimensionDef>();
         public List<CriticalRuleDef> criticalRules = new List<CriticalRuleDef>();
         public List<RecommendationDef> recommendations = new List<RecommendationDef>();
