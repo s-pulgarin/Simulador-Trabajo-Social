@@ -1,0 +1,3771 @@
+{
+  "schemaVersion": 1,
+  "ceilingHeight": 3,
+  "moduleSize": 2,
+  "wallThickness": 0.31,
+  "passageWidth": 1.24,
+  "notes": "Metros, X este/Z norte. Posiciones de props: centro horizontal de bounds y base vertical tras rotación; K2 debe compensar pivotes. Rotation aplicada antes de yaw. assetSize viene del inventario sin escala. Muros centrados en contorno; no duplicar compartidos. Pasillo: franja z=.3..1.7 entre x=1..16; banco en extremo este fuera del recorrido. wall/window/door: módulo de 2m hasta techo 3m; passage: columnas y dintel, vano 1.24m x 2.4m, nunca wall_door. Personajes: sustituir pose T por idle en K2; bounds conservadores del prefab.",
+  "rooms": [
+    {
+      "id": "corridor",
+      "locationId": "",
+      "x0": 0,
+      "x1": 18,
+      "z0": 0,
+      "z1": 2,
+      "spawn": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "spawnYaw": 180
+    },
+    {
+      "id": "reception",
+      "locationId": "",
+      "x0": 0,
+      "x1": 6,
+      "z0": 2,
+      "z1": 6,
+      "spawn": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "spawnYaw": 180
+    },
+    {
+      "id": "office",
+      "locationId": "hospital_office",
+      "x0": 6,
+      "x1": 12,
+      "z0": 2,
+      "z1": 6,
+      "spawn": {
+        "x": 9,
+        "y": 0,
+        "z": 3.4
+      },
+      "spawnYaw": 180
+    },
+    {
+      "id": "medical_station",
+      "locationId": "medical_station",
+      "x0": 12,
+      "x1": 18,
+      "z0": 2,
+      "z1": 6,
+      "spawn": {
+        "x": 15,
+        "y": 0,
+        "z": 3.4
+      },
+      "spawnYaw": 180
+    },
+    {
+      "id": "elena_room",
+      "locationId": "hospital_room",
+      "x0": 6,
+      "x1": 12,
+      "z0": -6,
+      "z1": 0,
+      "spawn": {
+        "x": 9,
+        "y": 0,
+        "z": -1.2
+      },
+      "spawnYaw": 180
+    }
+  ],
+  "elements": [
+    {
+      "id": "wall_1_0_0",
+      "type": "wall",
+      "room": "corridor",
+      "x": 1,
+      "y": 0,
+      "z": 0,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/HospitalAssets_LowPoly/Models/wall_1.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1.5,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 2.0,
+        "y": 1.9999992847442627,
+        "z": 0.31400641798973083
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "window_3_0_0",
+      "type": "window",
+      "room": "corridor",
+      "x": 3,
+      "y": 0,
+      "z": 0,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/HospitalAssets_LowPoly/Models/wall_window.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1.5,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 2.0,
+        "y": 1.9999992847442627,
+        "z": 0.35675013065338135
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "wall_5_0_0",
+      "type": "wall",
+      "room": "corridor",
+      "x": 5,
+      "y": 0,
+      "z": 0,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/HospitalAssets_LowPoly/Models/wall_1.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1.5,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 2.0,
+        "y": 1.9999992847442627,
+        "z": 0.31400641798973083
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "wall_7_0_0",
+      "type": "wall",
+      "room": "corridor",
+      "x": 7,
+      "y": 0,
+      "z": 0,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/HospitalAssets_LowPoly/Models/wall_1.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1.5,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 2.0,
+        "y": 1.9999992847442627,
+        "z": 0.31400641798973083
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "passage_9_0_0",
+      "type": "passage",
+      "room": "elena_room",
+      "x": 9,
+      "y": 0,
+      "z": 0,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "wall_11_0_0",
+      "type": "wall",
+      "room": "corridor",
+      "x": 11,
+      "y": 0,
+      "z": 0,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/HospitalAssets_LowPoly/Models/wall_1.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1.5,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 2.0,
+        "y": 1.9999992847442627,
+        "z": 0.31400641798973083
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "wall_13_0_0",
+      "type": "wall",
+      "room": "corridor",
+      "x": 13,
+      "y": 0,
+      "z": 0,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/HospitalAssets_LowPoly/Models/wall_1.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1.5,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 2.0,
+        "y": 1.9999992847442627,
+        "z": 0.31400641798973083
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "window_15_0_0",
+      "type": "window",
+      "room": "corridor",
+      "x": 15,
+      "y": 0,
+      "z": 0,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/HospitalAssets_LowPoly/Models/wall_window.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1.5,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 2.0,
+        "y": 1.9999992847442627,
+        "z": 0.35675013065338135
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "wall_17_0_0",
+      "type": "wall",
+      "room": "corridor",
+      "x": 17,
+      "y": 0,
+      "z": 0,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/HospitalAssets_LowPoly/Models/wall_1.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1.5,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 2.0,
+        "y": 1.9999992847442627,
+        "z": 0.31400641798973083
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "wall_1_2_0",
+      "type": "wall",
+      "room": "corridor",
+      "x": 1,
+      "y": 0,
+      "z": 2,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/HospitalAssets_LowPoly/Models/wall_1.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1.5,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 2.0,
+        "y": 1.9999992847442627,
+        "z": 0.31400641798973083
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "passage_3_2_0",
+      "type": "passage",
+      "room": "reception",
+      "x": 3,
+      "y": 0,
+      "z": 2,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "wall_5_2_0",
+      "type": "wall",
+      "room": "corridor",
+      "x": 5,
+      "y": 0,
+      "z": 2,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/HospitalAssets_LowPoly/Models/wall_1.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1.5,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 2.0,
+        "y": 1.9999992847442627,
+        "z": 0.31400641798973083
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "wall_7_2_0",
+      "type": "wall",
+      "room": "corridor",
+      "x": 7,
+      "y": 0,
+      "z": 2,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/HospitalAssets_LowPoly/Models/wall_1.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1.5,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 2.0,
+        "y": 1.9999992847442627,
+        "z": 0.31400641798973083
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "passage_9_2_0",
+      "type": "passage",
+      "room": "office",
+      "x": 9,
+      "y": 0,
+      "z": 2,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "wall_11_2_0",
+      "type": "wall",
+      "room": "corridor",
+      "x": 11,
+      "y": 0,
+      "z": 2,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/HospitalAssets_LowPoly/Models/wall_1.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1.5,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 2.0,
+        "y": 1.9999992847442627,
+        "z": 0.31400641798973083
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "wall_13_2_0",
+      "type": "wall",
+      "room": "corridor",
+      "x": 13,
+      "y": 0,
+      "z": 2,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/HospitalAssets_LowPoly/Models/wall_1.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1.5,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 2.0,
+        "y": 1.9999992847442627,
+        "z": 0.31400641798973083
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "passage_15_2_0",
+      "type": "passage",
+      "room": "medical_station",
+      "x": 15,
+      "y": 0,
+      "z": 2,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "wall_17_2_0",
+      "type": "wall",
+      "room": "corridor",
+      "x": 17,
+      "y": 0,
+      "z": 2,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/HospitalAssets_LowPoly/Models/wall_1.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1.5,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 2.0,
+        "y": 1.9999992847442627,
+        "z": 0.31400641798973083
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "door_0_1_90",
+      "type": "door",
+      "room": "corridor",
+      "x": 0,
+      "y": 0,
+      "z": 1,
+      "yaw": 90,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/HospitalAssets_LowPoly/Models/wall_door.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1.5,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 2.0,
+        "y": 1.9999992847442627,
+        "z": 0.3140066862106323
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "wall_18_1_90",
+      "type": "wall",
+      "room": "corridor",
+      "x": 18,
+      "y": 0,
+      "z": 1,
+      "yaw": 90,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/HospitalAssets_LowPoly/Models/wall_1.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1.5,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 2.0,
+        "y": 1.9999992847442627,
+        "z": 0.31400641798973083
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "wall_1_6_0",
+      "type": "wall",
+      "room": "reception",
+      "x": 1,
+      "y": 0,
+      "z": 6,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/HospitalAssets_LowPoly/Models/wall_1.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1.5,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 2.0,
+        "y": 1.9999992847442627,
+        "z": 0.31400641798973083
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "wall_3_6_0",
+      "type": "wall",
+      "room": "reception",
+      "x": 3,
+      "y": 0,
+      "z": 6,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/HospitalAssets_LowPoly/Models/wall_1.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1.5,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 2.0,
+        "y": 1.9999992847442627,
+        "z": 0.31400641798973083
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "wall_5_6_0",
+      "type": "wall",
+      "room": "reception",
+      "x": 5,
+      "y": 0,
+      "z": 6,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/HospitalAssets_LowPoly/Models/wall_1.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1.5,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 2.0,
+        "y": 1.9999992847442627,
+        "z": 0.31400641798973083
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "wall_0_3_90",
+      "type": "wall",
+      "room": "reception",
+      "x": 0,
+      "y": 0,
+      "z": 3,
+      "yaw": 90,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/HospitalAssets_LowPoly/Models/wall_1.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1.5,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 2.0,
+        "y": 1.9999992847442627,
+        "z": 0.31400641798973083
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "wall_0_5_90",
+      "type": "wall",
+      "room": "reception",
+      "x": 0,
+      "y": 0,
+      "z": 5,
+      "yaw": 90,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/HospitalAssets_LowPoly/Models/wall_1.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1.5,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 2.0,
+        "y": 1.9999992847442627,
+        "z": 0.31400641798973083
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "wall_6_3_90",
+      "type": "wall",
+      "room": "reception",
+      "x": 6,
+      "y": 0,
+      "z": 3,
+      "yaw": 90,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/HospitalAssets_LowPoly/Models/wall_1.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1.5,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 2.0,
+        "y": 1.9999992847442627,
+        "z": 0.31400641798973083
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "wall_6_5_90",
+      "type": "wall",
+      "room": "reception",
+      "x": 6,
+      "y": 0,
+      "z": 5,
+      "yaw": 90,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/HospitalAssets_LowPoly/Models/wall_1.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1.5,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 2.0,
+        "y": 1.9999992847442627,
+        "z": 0.31400641798973083
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "wall_7_6_0",
+      "type": "wall",
+      "room": "office",
+      "x": 7,
+      "y": 0,
+      "z": 6,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/HospitalAssets_LowPoly/Models/wall_1.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1.5,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 2.0,
+        "y": 1.9999992847442627,
+        "z": 0.31400641798973083
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "wall_9_6_0",
+      "type": "wall",
+      "room": "office",
+      "x": 9,
+      "y": 0,
+      "z": 6,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/HospitalAssets_LowPoly/Models/wall_1.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1.5,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 2.0,
+        "y": 1.9999992847442627,
+        "z": 0.31400641798973083
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "door_11_6_0",
+      "type": "door",
+      "room": "office",
+      "x": 11,
+      "y": 0,
+      "z": 6,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/HospitalAssets_LowPoly/Models/wall_door.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1.5,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 2.0,
+        "y": 1.9999992847442627,
+        "z": 0.3140066862106323
+      },
+      "anchorKey": "Door_Exit",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "wall_12_3_90",
+      "type": "wall",
+      "room": "office",
+      "x": 12,
+      "y": 0,
+      "z": 3,
+      "yaw": 90,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/HospitalAssets_LowPoly/Models/wall_1.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1.5,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 2.0,
+        "y": 1.9999992847442627,
+        "z": 0.31400641798973083
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "wall_12_5_90",
+      "type": "wall",
+      "room": "office",
+      "x": 12,
+      "y": 0,
+      "z": 5,
+      "yaw": 90,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/HospitalAssets_LowPoly/Models/wall_1.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1.5,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 2.0,
+        "y": 1.9999992847442627,
+        "z": 0.31400641798973083
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "wall_13_6_0",
+      "type": "wall",
+      "room": "medical_station",
+      "x": 13,
+      "y": 0,
+      "z": 6,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/HospitalAssets_LowPoly/Models/wall_1.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1.5,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 2.0,
+        "y": 1.9999992847442627,
+        "z": 0.31400641798973083
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "wall_15_6_0",
+      "type": "wall",
+      "room": "medical_station",
+      "x": 15,
+      "y": 0,
+      "z": 6,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/HospitalAssets_LowPoly/Models/wall_1.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1.5,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 2.0,
+        "y": 1.9999992847442627,
+        "z": 0.31400641798973083
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "wall_17_6_0",
+      "type": "wall",
+      "room": "medical_station",
+      "x": 17,
+      "y": 0,
+      "z": 6,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/HospitalAssets_LowPoly/Models/wall_1.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1.5,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 2.0,
+        "y": 1.9999992847442627,
+        "z": 0.31400641798973083
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "wall_18_3_90",
+      "type": "wall",
+      "room": "medical_station",
+      "x": 18,
+      "y": 0,
+      "z": 3,
+      "yaw": 90,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/HospitalAssets_LowPoly/Models/wall_1.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1.5,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 2.0,
+        "y": 1.9999992847442627,
+        "z": 0.31400641798973083
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "wall_18_5_90",
+      "type": "wall",
+      "room": "medical_station",
+      "x": 18,
+      "y": 0,
+      "z": 5,
+      "yaw": 90,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/HospitalAssets_LowPoly/Models/wall_1.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1.5,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 2.0,
+        "y": 1.9999992847442627,
+        "z": 0.31400641798973083
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "window_7_-6_0",
+      "type": "window",
+      "room": "elena_room",
+      "x": 7,
+      "y": 0,
+      "z": -6,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/HospitalAssets_LowPoly/Models/wall_window.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1.5,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 2.0,
+        "y": 1.9999992847442627,
+        "z": 0.35675013065338135
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "window_9_-6_0",
+      "type": "window",
+      "room": "elena_room",
+      "x": 9,
+      "y": 0,
+      "z": -6,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/HospitalAssets_LowPoly/Models/wall_window.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1.5,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 2.0,
+        "y": 1.9999992847442627,
+        "z": 0.35675013065338135
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "window_11_-6_0",
+      "type": "window",
+      "room": "elena_room",
+      "x": 11,
+      "y": 0,
+      "z": -6,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/HospitalAssets_LowPoly/Models/wall_window.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1.5,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 2.0,
+        "y": 1.9999992847442627,
+        "z": 0.35675013065338135
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "wall_6_-5_90",
+      "type": "wall",
+      "room": "elena_room",
+      "x": 6,
+      "y": 0,
+      "z": -5,
+      "yaw": 90,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/HospitalAssets_LowPoly/Models/wall_1.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1.5,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 2.0,
+        "y": 1.9999992847442627,
+        "z": 0.31400641798973083
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "wall_6_-3_90",
+      "type": "wall",
+      "room": "elena_room",
+      "x": 6,
+      "y": 0,
+      "z": -3,
+      "yaw": 90,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/HospitalAssets_LowPoly/Models/wall_1.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1.5,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 2.0,
+        "y": 1.9999992847442627,
+        "z": 0.31400641798973083
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "wall_6_-1_90",
+      "type": "wall",
+      "room": "elena_room",
+      "x": 6,
+      "y": 0,
+      "z": -1,
+      "yaw": 90,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/HospitalAssets_LowPoly/Models/wall_1.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1.5,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 2.0,
+        "y": 1.9999992847442627,
+        "z": 0.31400641798973083
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "wall_12_-5_90",
+      "type": "wall",
+      "room": "elena_room",
+      "x": 12,
+      "y": 0,
+      "z": -5,
+      "yaw": 90,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/HospitalAssets_LowPoly/Models/wall_1.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1.5,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 2.0,
+        "y": 1.9999992847442627,
+        "z": 0.31400641798973083
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "wall_12_-3_90",
+      "type": "wall",
+      "room": "elena_room",
+      "x": 12,
+      "y": 0,
+      "z": -3,
+      "yaw": 90,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/HospitalAssets_LowPoly/Models/wall_1.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1.5,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 2.0,
+        "y": 1.9999992847442627,
+        "z": 0.31400641798973083
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "wall_12_-1_90",
+      "type": "wall",
+      "room": "elena_room",
+      "x": 12,
+      "y": 0,
+      "z": -1,
+      "yaw": 90,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/HospitalAssets_LowPoly/Models/wall_1.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1.5,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 2.0,
+        "y": 1.9999992847442627,
+        "z": 0.31400641798973083
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "office_SM_LPI_Office_Desk_01_46",
+      "type": "prop",
+      "room": "office",
+      "x": 7.3,
+      "y": 0,
+      "z": 4.25,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/19_Office/SM_LPI_Office_Desk_01.prefab",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 1.399999976158142,
+        "y": 0.7450000047683716,
+        "z": 0.699999988079071
+      },
+      "anchorKey": "Desk",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "office_SM_LPI_Office_ChairTask_01_47",
+      "type": "prop",
+      "room": "office",
+      "x": 7.3,
+      "y": 0,
+      "z": 5.1,
+      "yaw": 180,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/19_Office/SM_LPI_Office_ChairTask_01.prefab",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 0.6200000047683716,
+        "y": 0.9053472876548767,
+        "z": 0.6906083822250366
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "office_Phone_48",
+      "type": "prop",
+      "room": "office",
+      "x": 7.72,
+      "y": 0.76,
+      "z": 4.25,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyOfficeEssentials/Assets/Phone/Prefab/Phone.prefab",
+      "scale": {
+        "x": 0.0007369978219589175,
+        "y": 0.0007369978219589175,
+        "z": 0.0007369978219589175
+      },
+      "assetSize": {
+        "x": 252.2216033935547,
+        "y": 244.23410034179688,
+        "z": 270.7681884765625
+      },
+      "anchorKey": "Tool_Phone",
+      "collider": "none",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "office_SM_LPI_Light_Desk_01_49",
+      "type": "prop",
+      "room": "office",
+      "x": 6.8,
+      "y": 0.76,
+      "z": 4.25,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/13_Lighting/SM_LPI_Light_Desk_01.prefab",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 0.14000000059604645,
+        "y": 0.3393166661262512,
+        "z": 0.42962178587913513
+      },
+      "anchorKey": "",
+      "collider": "none",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "office_SM_LPI_Ware_Mug_01_50",
+      "type": "prop",
+      "room": "office",
+      "x": 7.1,
+      "y": 0.76,
+      "z": 4.25,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/10_Kitchenware/SM_LPI_Ware_Mug_01.prefab",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 0.13599085807800293,
+        "y": 0.10921856760978699,
+        "z": 0.08399999886751175
+      },
+      "anchorKey": "",
+      "collider": "none",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "office_Paper Stack_51",
+      "type": "prop",
+      "room": "office",
+      "x": 7.4,
+      "y": 0.76,
+      "z": 4.25,
+      "yaw": 0,
+      "rotation": {
+        "x": 90,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyOfficeEssentials/Assets/Paper Stack/Prefab/Paper Stack.prefab",
+      "scale": {
+        "x": 0.1,
+        "y": 0.1,
+        "z": 0.1
+      },
+      "assetSize": {
+        "x": 2.2127227783203125,
+        "y": 1.799582839012146,
+        "z": 0.5600000023841858
+      },
+      "anchorKey": "",
+      "collider": "none",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "office_SM_LPI_Table_Dining_01_52",
+      "type": "prop",
+      "room": "office",
+      "x": 10.25,
+      "y": 0,
+      "z": 4.8,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/05_Tables/SM_LPI_Table_Dining_01.prefab",
+      "scale": {
+        "x": 1.1,
+        "y": 1.1,
+        "z": 1.1
+      },
+      "assetSize": {
+        "x": 1.600000023841858,
+        "y": 0.75,
+        "z": 0.8999999761581421
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "office_Folder_53",
+      "type": "prop",
+      "room": "office",
+      "x": 9.65,
+      "y": 0.84,
+      "z": 4.8,
+      "yaw": 0,
+      "rotation": {
+        "x": 90,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyOfficeEssentials/Assets/Folder/Prefab/Folder.prefab",
+      "scale": {
+        "x": 0.16,
+        "y": 0.16,
+        "z": 0.16
+      },
+      "assetSize": {
+        "x": 2.0,
+        "y": 1.679999828338623,
+        "z": 0.060000039637088776
+      },
+      "anchorKey": "MedicalFolder",
+      "collider": "none",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "office_Clipboard_54",
+      "type": "prop",
+      "room": "office",
+      "x": 10.05,
+      "y": 0.84,
+      "z": 4.8,
+      "yaw": 0,
+      "rotation": {
+        "x": 90,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyOfficeEssentials/Assets/Clipboard/Prefab/Clipboard.prefab",
+      "scale": {
+        "x": 0.16,
+        "y": 0.16,
+        "z": 0.16
+      },
+      "assetSize": {
+        "x": 1.6170002222061157,
+        "y": 2.4519996643066406,
+        "z": 0.10973463952541351
+      },
+      "anchorKey": "Doc_Interconsulta",
+      "collider": "none",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "office_Binder (Blue)_55",
+      "type": "prop",
+      "room": "office",
+      "x": 10.45,
+      "y": 0.84,
+      "z": 4.8,
+      "yaw": 0,
+      "rotation": {
+        "x": 90,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyOfficeEssentials/Assets/Binder/Prefab/Binder (Blue).prefab",
+      "scale": {
+        "x": 0.035,
+        "y": 0.035,
+        "z": 0.035
+      },
+      "assetSize": {
+        "x": 10.0,
+        "y": 8.0,
+        "z": 2.0
+      },
+      "anchorKey": "Doc_SocialDossier",
+      "collider": "none",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "office_Paper Stack_56",
+      "type": "prop",
+      "room": "office",
+      "x": 10.85,
+      "y": 0.84,
+      "z": 4.8,
+      "yaw": 0,
+      "rotation": {
+        "x": 90,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyOfficeEssentials/Assets/Paper Stack/Prefab/Paper Stack.prefab",
+      "scale": {
+        "x": 0.16,
+        "y": 0.16,
+        "z": 0.16
+      },
+      "assetSize": {
+        "x": 2.2127227783203125,
+        "y": 1.799582839012146,
+        "z": 0.5600000023841858
+      },
+      "anchorKey": "Doc_FinalReport",
+      "collider": "none",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "office_Folder_57",
+      "type": "prop",
+      "room": "office",
+      "x": 10.85,
+      "y": 0.94,
+      "z": 4.8,
+      "yaw": 0,
+      "rotation": {
+        "x": 90,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyOfficeEssentials/Assets/Folder/Prefab/Folder.prefab",
+      "scale": {
+        "x": 0.16,
+        "y": 0.16,
+        "z": 0.16
+      },
+      "assetSize": {
+        "x": 2.0,
+        "y": 1.679999828338623,
+        "z": 0.060000039637088776
+      },
+      "anchorKey": "",
+      "collider": "none",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "office_SM_LPI_Table_Coffee_01_58",
+      "type": "prop",
+      "room": "office",
+      "x": 10.9,
+      "y": 0,
+      "z": 2.95,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/05_Tables/SM_LPI_Table_Coffee_01.prefab",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 1.100000023841858,
+        "y": 0.41999998688697815,
+        "z": 0.6000000238418579
+      },
+      "anchorKey": "Meeting",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "office_SM_LPI_Seat_Chair_01_59",
+      "type": "prop",
+      "room": "office",
+      "x": 10.9,
+      "y": 0,
+      "z": 2.4,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/04_Seating/SM_LPI_Seat_Chair_01.prefab",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 0.44999998807907104,
+        "y": 0.9195495843887329,
+        "z": 0.5326166749000549
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "office_SM_LPI_Seat_Chair_01_60",
+      "type": "prop",
+      "room": "office",
+      "x": 10.9,
+      "y": 0,
+      "z": 3.6,
+      "yaw": 180,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/04_Seating/SM_LPI_Seat_Chair_01.prefab",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 0.44999998807907104,
+        "y": 0.9195495843887329,
+        "z": 0.5326166749000549
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "office_File Cabinet (Large)_61",
+      "type": "prop",
+      "room": "office",
+      "x": 6.55,
+      "y": 0,
+      "z": 5.45,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyOfficeEssentials/Assets/File Cabinet/Prefab/File Cabinet (Large).prefab",
+      "scale": {
+        "x": 0.0015189875764851748,
+        "y": 0.0015189875764851748,
+        "z": 0.0015189875764851748
+      },
+      "assetSize": {
+        "x": 261.4929504394531,
+        "y": 789.9998779296875,
+        "z": 240.00006103515625
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "office_File Cabinet (Small)_62",
+      "type": "prop",
+      "room": "office",
+      "x": 7.25,
+      "y": 0,
+      "z": 5.65,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyOfficeEssentials/Assets/File Cabinet/Prefab/File Cabinet (Small).prefab",
+      "scale": {
+        "x": 0.0016250000000000001,
+        "y": 0.0016250000000000001,
+        "z": 0.0016250000000000001
+      },
+      "assetSize": {
+        "x": 261.4929504394531,
+        "y": 400.0,
+        "z": 240.00003051757812
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "office_Corkboard_63",
+      "type": "prop",
+      "room": "office",
+      "x": 6.2,
+      "y": 1.4,
+      "z": 3.4,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyOfficeEssentials/Assets/Corkboard/Prefab/Corkboard.prefab",
+      "scale": {
+        "x": 0.04375,
+        "y": 0.04375,
+        "z": 0.04375
+      },
+      "assetSize": {
+        "x": 0.4999999701976776,
+        "y": 16.0,
+        "z": 11.000000953674316
+      },
+      "anchorKey": "",
+      "collider": "none",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "office_Whiteboard_64",
+      "type": "prop",
+      "room": "office",
+      "x": 9,
+      "y": 1.7,
+      "z": 5.85,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 90,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyOfficeEssentials/Assets/Whiteboard/Prefab/Whiteboard.prefab",
+      "scale": {
+        "x": 0.045454545454545456,
+        "y": 0.045454545454545456,
+        "z": 0.045454545454545456
+      },
+      "assetSize": {
+        "x": 1.7699999809265137,
+        "y": 22.0,
+        "z": 13.30000114440918
+      },
+      "anchorKey": "",
+      "collider": "none",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "office_SM_LPI_Office_Wastebasket_01_65",
+      "type": "prop",
+      "room": "office",
+      "x": 6.7,
+      "y": 0,
+      "z": 4.25,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/19_Office/SM_LPI_Office_Wastebasket_01.prefab",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 0.3160000145435333,
+        "y": 0.30951055884361267,
+        "z": 0.3160000145435333
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "office_SM_LPI_Decor_CoatRack_01_66",
+      "type": "prop",
+      "room": "office",
+      "x": 11.5,
+      "y": 0,
+      "z": 4,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/14_Decor/SM_LPI_Decor_CoatRack_01.prefab",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 0.4213981628417969,
+        "y": 1.790575623512268,
+        "z": 0.47932523488998413
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "office_SM_LPI_Plant_SnakePlant_01_67",
+      "type": "prop",
+      "room": "office",
+      "x": 8.1,
+      "y": 0,
+      "z": 5.6,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/15_Plants/SM_LPI_Plant_SnakePlant_01.prefab",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 0.37706416845321655,
+        "y": 0.9813815355300903,
+        "z": 0.33284056186676025
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "elena_room_hospital_bed_68",
+      "type": "prop",
+      "room": "elena_room",
+      "x": 7.35,
+      "y": 0,
+      "z": -3,
+      "yaw": 90,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyHospitalPack/FBX/hospital_bed.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 1.0,
+        "y": 1.024999976158142,
+        "z": 2.059999942779541
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "elena_room_bedside_table_69",
+      "type": "prop",
+      "room": "elena_room",
+      "x": 6.7,
+      "y": 0,
+      "z": -4,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyHospitalPack/FBX/bedside_table.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 0.5,
+        "y": 0.6399999856948853,
+        "z": 0.44999998807907104
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "elena_room_heart_monitor_70",
+      "type": "prop",
+      "room": "elena_room",
+      "x": 7.25,
+      "y": 0,
+      "z": -4,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyHospitalPack/FBX/heart_monitor.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 0.550000011920929,
+        "y": 0.699999988079071,
+        "z": 0.4000000059604645
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "elena_room_iv_stand_71",
+      "type": "prop",
+      "room": "elena_room",
+      "x": 8.1,
+      "y": 0,
+      "z": -4,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyHospitalPack/FBX/iv_stand.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 0.5400000214576721,
+        "y": 1.8149999380111694,
+        "z": 0.5
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "elena_room_oxygen_tank_72",
+      "type": "prop",
+      "room": "elena_room",
+      "x": 6.5,
+      "y": 0,
+      "z": -2,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyHospitalPack/FBX/oxygen_tank.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 0.19021131098270416,
+        "y": 0.9699999690055847,
+        "z": 0.20000000298023224
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "elena_room_wheelchair_73",
+      "type": "prop",
+      "room": "elena_room",
+      "x": 10.7,
+      "y": 0,
+      "z": -5.25,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyHospitalPack/FBX/wheelchair.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 0.5800000429153442,
+        "y": 1.0299999713897705,
+        "z": 0.8300000429153442
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "elena_room_waiting_chair_74",
+      "type": "prop",
+      "room": "elena_room",
+      "x": 9.5,
+      "y": 0,
+      "z": -4.7,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyHospitalPack/FBX/waiting_chair.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 0.5,
+        "y": 0.9450000524520874,
+        "z": 0.4749999940395355
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "elena_room_waiting_chair_75",
+      "type": "prop",
+      "room": "elena_room",
+      "x": 10.3,
+      "y": 0,
+      "z": -4.7,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyHospitalPack/FBX/waiting_chair.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 0.5,
+        "y": 0.9450000524520874,
+        "z": 0.4749999940395355
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "elena_room_SM_LPI_Seat_Armchair_01_76",
+      "type": "prop",
+      "room": "elena_room",
+      "x": 10.8,
+      "y": 0,
+      "z": -3.6,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/04_Seating/SM_LPI_Seat_Armchair_01.prefab",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 0.8600000143051147,
+        "y": 0.853600025177002,
+        "z": 0.8399999737739563
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "elena_room_medicine_cabinet_77",
+      "type": "prop",
+      "room": "elena_room",
+      "x": 11.55,
+      "y": 0,
+      "z": -2.6,
+      "yaw": 90,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyHospitalPack/FBX/medicine_cabinet.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 0.8999999761581421,
+        "y": 1.7999999523162842,
+        "z": 0.4449999928474426
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "elena_room_wall_sink_78",
+      "type": "prop",
+      "room": "elena_room",
+      "x": 11.5,
+      "y": 0.85,
+      "z": -1.2,
+      "yaw": 90,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyHospitalPack/FBX/wall_sink.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 0.6000000238418579,
+        "y": 0.38000011444091797,
+        "z": 0.4150000214576721
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "elena_room_hand_sanitizer_79",
+      "type": "prop",
+      "room": "elena_room",
+      "x": 10.2,
+      "y": 1.3,
+      "z": -0.2,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyHospitalPack/FBX/hand_sanitizer.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 0.11999999731779099,
+        "y": 0.3500000238418579,
+        "z": 0.125
+      },
+      "anchorKey": "",
+      "collider": "none",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "elena_room_SM_LPI_Text_Curtain_01_80",
+      "type": "prop",
+      "room": "elena_room",
+      "x": 8,
+      "y": 0.25,
+      "z": -5.75,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/16_Textiles/SM_LPI_Text_Curtain_01.prefab",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 2.5176000595092773,
+        "y": 2.2950000762939453,
+        "z": 0.18731459975242615
+      },
+      "anchorKey": "",
+      "collider": "none",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "elena_room_SM_LPI_Plant_Succulent_01_81",
+      "type": "prop",
+      "room": "elena_room",
+      "x": 6.7,
+      "y": 0.65,
+      "z": -4,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/15_Plants/SM_LPI_Plant_Succulent_01.prefab",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 0.18316249549388885,
+        "y": 0.16017523407936096,
+        "z": 0.17717784643173218
+      },
+      "anchorKey": "",
+      "collider": "none",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "elena_room_Character 01_82",
+      "type": "character",
+      "room": "elena_room",
+      "x": 7.02,
+      "y": 0,
+      "z": -3,
+      "yaw": 33.69,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/Hodaart/HodaartLowPolyCharacterCollection3/Prefabs/Character 01.prefab",
+      "scale": {
+        "x": 0.85,
+        "y": 0.85,
+        "z": 0.85
+      },
+      "assetSize": {
+        "x": 1.8723750114440918,
+        "y": 2.0962746143341064,
+        "z": 2.0236568450927734
+      },
+      "anchorKey": "Npc_elena",
+      "collider": "box",
+      "characterIndex": 9,
+      "text": ""
+    },
+    {
+      "id": "medical_station_exam_table_83",
+      "type": "prop",
+      "room": "medical_station",
+      "x": 13.25,
+      "y": 0,
+      "z": 4,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyHospitalPack/FBX/exam_table.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 0.800000011920929,
+        "y": 1.1064825057983398,
+        "z": 1.7999999523162842
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "medical_station_medicine_cabinet_84",
+      "type": "prop",
+      "room": "medical_station",
+      "x": 13,
+      "y": 0,
+      "z": 5.6,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyHospitalPack/FBX/medicine_cabinet.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 0.8999999761581421,
+        "y": 1.7999999523162842,
+        "z": 0.4449999928474426
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "medical_station_medicine_cabinet_85",
+      "type": "prop",
+      "room": "medical_station",
+      "x": 14.1,
+      "y": 0,
+      "z": 5.6,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyHospitalPack/FBX/medicine_cabinet.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 0.8999999761581421,
+        "y": 1.7999999523162842,
+        "z": 0.4449999928474426
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "medical_station_ecg_cart_86",
+      "type": "prop",
+      "room": "medical_station",
+      "x": 16.5,
+      "y": 0,
+      "z": 5.5,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyHospitalPack/FBX/ecg_cart.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 0.5,
+        "y": 1.2009739875793457,
+        "z": 0.4000000059604645
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "medical_station_defibrillator_87",
+      "type": "prop",
+      "room": "medical_station",
+      "x": 16.5,
+      "y": 1.21,
+      "z": 5.5,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyHospitalPack/FBX/defibrillator.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 0.30000001192092896,
+        "y": 0.320000022649765,
+        "z": 0.16499999165534973
+      },
+      "anchorKey": "",
+      "collider": "none",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "medical_station_SM_LPI_Office_Desk_01_88",
+      "type": "prop",
+      "room": "medical_station",
+      "x": 16.7,
+      "y": 0,
+      "z": 4.25,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/19_Office/SM_LPI_Office_Desk_01.prefab",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 1.399999976158142,
+        "y": 0.7450000047683716,
+        "z": 0.699999988079071
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "medical_station_SM_LPI_Office_ChairTask_01_89",
+      "type": "prop",
+      "room": "medical_station",
+      "x": 16.7,
+      "y": 0,
+      "z": 5.1,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/19_Office/SM_LPI_Office_ChairTask_01.prefab",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 0.6200000047683716,
+        "y": 0.9053472876548767,
+        "z": 0.6906083822250366
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "medical_station_Clipboard_90",
+      "type": "prop",
+      "room": "medical_station",
+      "x": 16.7,
+      "y": 0.76,
+      "z": 4.25,
+      "yaw": 0,
+      "rotation": {
+        "x": 90,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyOfficeEssentials/Assets/Clipboard/Prefab/Clipboard.prefab",
+      "scale": {
+        "x": 0.12,
+        "y": 0.12,
+        "z": 0.12
+      },
+      "assetSize": {
+        "x": 1.6170002222061157,
+        "y": 2.4519996643066406,
+        "z": 0.10973463952541351
+      },
+      "anchorKey": "",
+      "collider": "none",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "medical_station_wall_sink_91",
+      "type": "prop",
+      "room": "medical_station",
+      "x": 17.5,
+      "y": 0.85,
+      "z": 3.2,
+      "yaw": 90,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyHospitalPack/FBX/wall_sink.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 0.6000000238418579,
+        "y": 0.38000011444091797,
+        "z": 0.4150000214576721
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "medical_station_sharps_bin_92",
+      "type": "prop",
+      "room": "medical_station",
+      "x": 17.5,
+      "y": 0,
+      "z": 3.8,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyHospitalPack/FBX/sharps_bin.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 0.25,
+        "y": 0.3349999785423279,
+        "z": 0.2199999988079071
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "medical_station_first_aid_kit_93",
+      "type": "prop",
+      "room": "medical_station",
+      "x": 17.8,
+      "y": 1.3,
+      "z": 4.9,
+      "yaw": 90,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyHospitalPack/FBX/first_aid_kit.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 0.3499999940395355,
+        "y": 0.2849999964237213,
+        "z": 0.14000000059604645
+      },
+      "anchorKey": "",
+      "collider": "none",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "medical_station_anatomy_skeleton_94",
+      "type": "prop",
+      "room": "medical_station",
+      "x": 12.65,
+      "y": 0,
+      "z": 2.65,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyHospitalPack/FBX/anatomy_skeleton.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 0.5,
+        "y": 1.7999999523162842,
+        "z": 0.5
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "medical_station_eye_chart_95",
+      "type": "prop",
+      "room": "medical_station",
+      "x": 12.2,
+      "y": 1.5,
+      "z": 3.4,
+      "yaw": 90,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyHospitalPack/FBX/eye_chart.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 0.5,
+        "y": 0.7000000476837158,
+        "z": 0.05000000074505806
+      },
+      "anchorKey": "",
+      "collider": "none",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "medical_station_hand_sanitizer_96",
+      "type": "prop",
+      "room": "medical_station",
+      "x": 16.1,
+      "y": 1.3,
+      "z": 2.2,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyHospitalPack/FBX/hand_sanitizer.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 0.11999999731779099,
+        "y": 0.3500000238418579,
+        "z": 0.125
+      },
+      "anchorKey": "",
+      "collider": "none",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "medical_station_Character 02_97",
+      "type": "character",
+      "room": "medical_station",
+      "x": 15.65,
+      "y": 0,
+      "z": 4.6,
+      "yaw": 180,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/Hodaart/HodaartLowPolyCharacterCollection3/Prefabs/Character 02.prefab",
+      "scale": {
+        "x": 0.85,
+        "y": 0.85,
+        "z": 0.85
+      },
+      "assetSize": {
+        "x": 1.8723748922348022,
+        "y": 2.079726457595825,
+        "z": 2.0458335876464844
+      },
+      "anchorKey": "Npc_doctor",
+      "collider": "box",
+      "characterIndex": 6,
+      "text": ""
+    },
+    {
+      "id": "reception_reception_desk_98",
+      "type": "prop",
+      "room": "reception",
+      "x": 3.7,
+      "y": 0,
+      "z": 4.6,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyHospitalPack/FBX/reception_desk.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 2.0999999046325684,
+        "y": 1.2999999523162842,
+        "z": 1.0
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "reception_waiting_bench_99",
+      "type": "prop",
+      "room": "reception",
+      "x": 0.65,
+      "y": 0,
+      "z": 3.2,
+      "yaw": 90,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyHospitalPack/FBX/waiting_bench.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 1.600000023841858,
+        "y": 0.9200000166893005,
+        "z": 0.4749999940395355
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "reception_waiting_bench_100",
+      "type": "prop",
+      "room": "reception",
+      "x": 0.65,
+      "y": 0,
+      "z": 5.2,
+      "yaw": 90,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyHospitalPack/FBX/waiting_bench.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 1.600000023841858,
+        "y": 0.9200000166893005,
+        "z": 0.4749999940395355
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "reception_waiting_chair_101",
+      "type": "prop",
+      "room": "reception",
+      "x": 1.6,
+      "y": 0,
+      "z": 3.1,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyHospitalPack/FBX/waiting_chair.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 0.5,
+        "y": 0.9450000524520874,
+        "z": 0.4749999940395355
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "reception_waiting_chair_102",
+      "type": "prop",
+      "room": "reception",
+      "x": 4.3,
+      "y": 0,
+      "z": 3.1,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyHospitalPack/FBX/waiting_chair.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 0.5,
+        "y": 0.9450000524520874,
+        "z": 0.4749999940395355
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "reception_waiting_chair_103",
+      "type": "prop",
+      "room": "reception",
+      "x": 5.1,
+      "y": 0,
+      "z": 3.1,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyHospitalPack/FBX/waiting_chair.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 0.5,
+        "y": 0.9450000524520874,
+        "z": 0.4749999940395355
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "reception_SM_LPI_Plant_FiddleLeaf_01_104",
+      "type": "prop",
+      "room": "reception",
+      "x": 5.3,
+      "y": 0,
+      "z": 2.7,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/15_Plants/SM_LPI_Plant_FiddleLeaf_01.prefab",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 0.5901304483413696,
+        "y": 1.4820590019226074,
+        "z": 0.5852391719818115
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "reception_SM_LPI_Plant_RubberPlant_01_105",
+      "type": "prop",
+      "room": "reception",
+      "x": 5.5,
+      "y": 0,
+      "z": 5.4,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/15_Plants/SM_LPI_Plant_RubberPlant_01.prefab",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 0.40845614671707153,
+        "y": 1.1762137413024902,
+        "z": 0.41702568531036377
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "reception_wheelchair_106",
+      "type": "prop",
+      "room": "reception",
+      "x": 1.7,
+      "y": 0,
+      "z": 5.2,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyHospitalPack/FBX/wheelchair.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 0.5800000429153442,
+        "y": 1.0299999713897705,
+        "z": 0.8300000429153442
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "reception_SM_LPI_Office_Pinboard_01_107",
+      "type": "prop",
+      "room": "reception",
+      "x": 2.8,
+      "y": 1.5,
+      "z": 5.8,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/19_Office/SM_LPI_Office_Pinboard_01.prefab",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 1.0,
+        "y": 0.699999988079071,
+        "z": 0.03500000014901161
+      },
+      "anchorKey": "",
+      "collider": "none",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "reception_Character 03_108",
+      "type": "character",
+      "room": "reception",
+      "x": 3.7,
+      "y": 0,
+      "z": 5.5,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/Hodaart/HodaartLowPolyCharacterCollection3/Prefabs/Character 03.prefab",
+      "scale": {
+        "x": 0.85,
+        "y": 0.85,
+        "z": 0.85
+      },
+      "assetSize": {
+        "x": 1.8723747730255127,
+        "y": 2.0494401454925537,
+        "z": 1.9316842555999756
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 4,
+      "text": ""
+    },
+    {
+      "id": "corridor_waiting_bench_109",
+      "type": "prop",
+      "room": "corridor",
+      "x": 17.45,
+      "y": 0,
+      "z": 1,
+      "yaw": 90,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyHospitalPack/FBX/waiting_bench.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 1.600000023841858,
+        "y": 0.9200000166893005,
+        "z": 0.4749999940395355
+      },
+      "anchorKey": "",
+      "collider": "box",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "corridor_hand_sanitizer_110",
+      "type": "prop",
+      "room": "corridor",
+      "x": 5,
+      "y": 1.3,
+      "z": 0.2,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyHospitalPack/FBX/hand_sanitizer.fbx",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 0.11999999731779099,
+        "y": 0.3500000238418579,
+        "z": 0.125
+      },
+      "anchorKey": "",
+      "collider": "none",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "corridor_SM_LPI_Util_Extinguisher_01_111",
+      "type": "prop",
+      "room": "corridor",
+      "x": 12.5,
+      "y": 0.8,
+      "z": 0.2,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/20_Utility/SM_LPI_Util_Extinguisher_01.prefab",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 0.11999999731779099,
+        "y": 0.5287274718284607,
+        "z": 0.15299999713897705
+      },
+      "anchorKey": "",
+      "collider": "none",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "corridor_SM_LPI_Plant_Succulent_01_112",
+      "type": "prop",
+      "room": "corridor",
+      "x": 4,
+      "y": 1,
+      "z": 0.2,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/15_Plants/SM_LPI_Plant_Succulent_01.prefab",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 0.18316249549388885,
+        "y": 0.16017523407936096,
+        "z": 0.17717784643173218
+      },
+      "anchorKey": "",
+      "collider": "none",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "corridor_overhead_light_113",
+      "type": "light",
+      "room": "corridor",
+      "x": 1.5,
+      "y": 2.6,
+      "z": 1,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/HospitalAssets_LowPoly/Models/overhead_light.fbx",
+      "scale": {
+        "x": 0.5,
+        "y": 0.5,
+        "z": 0.5
+      },
+      "assetSize": {
+        "x": 1.847914457321167,
+        "y": 0.7835798263549805,
+        "z": 1.2823389768600464
+      },
+      "anchorKey": "",
+      "collider": "none",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "corridor_overhead_light_114",
+      "type": "light",
+      "room": "corridor",
+      "x": 4.5,
+      "y": 2.6,
+      "z": 1,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/HospitalAssets_LowPoly/Models/overhead_light.fbx",
+      "scale": {
+        "x": 0.5,
+        "y": 0.5,
+        "z": 0.5
+      },
+      "assetSize": {
+        "x": 1.847914457321167,
+        "y": 0.7835798263549805,
+        "z": 1.2823389768600464
+      },
+      "anchorKey": "",
+      "collider": "none",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "corridor_overhead_light_115",
+      "type": "light",
+      "room": "corridor",
+      "x": 7.5,
+      "y": 2.6,
+      "z": 1,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/HospitalAssets_LowPoly/Models/overhead_light.fbx",
+      "scale": {
+        "x": 0.5,
+        "y": 0.5,
+        "z": 0.5
+      },
+      "assetSize": {
+        "x": 1.847914457321167,
+        "y": 0.7835798263549805,
+        "z": 1.2823389768600464
+      },
+      "anchorKey": "",
+      "collider": "none",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "corridor_overhead_light_116",
+      "type": "light",
+      "room": "corridor",
+      "x": 10.5,
+      "y": 2.6,
+      "z": 1,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/HospitalAssets_LowPoly/Models/overhead_light.fbx",
+      "scale": {
+        "x": 0.5,
+        "y": 0.5,
+        "z": 0.5
+      },
+      "assetSize": {
+        "x": 1.847914457321167,
+        "y": 0.7835798263549805,
+        "z": 1.2823389768600464
+      },
+      "anchorKey": "",
+      "collider": "none",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "corridor_overhead_light_117",
+      "type": "light",
+      "room": "corridor",
+      "x": 13.5,
+      "y": 2.6,
+      "z": 1,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/HospitalAssets_LowPoly/Models/overhead_light.fbx",
+      "scale": {
+        "x": 0.5,
+        "y": 0.5,
+        "z": 0.5
+      },
+      "assetSize": {
+        "x": 1.847914457321167,
+        "y": 0.7835798263549805,
+        "z": 1.2823389768600464
+      },
+      "anchorKey": "",
+      "collider": "none",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "corridor_overhead_light_118",
+      "type": "light",
+      "room": "corridor",
+      "x": 16.5,
+      "y": 2.6,
+      "z": 1,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "Assets/_Art/Imported/HospitalAssets_LowPoly/Models/overhead_light.fbx",
+      "scale": {
+        "x": 0.5,
+        "y": 0.5,
+        "z": 0.5
+      },
+      "assetSize": {
+        "x": 1.847914457321167,
+        "y": 0.7835798263549805,
+        "z": 1.2823389768600464
+      },
+      "anchorKey": "",
+      "collider": "none",
+      "characterIndex": 0,
+      "text": ""
+    },
+    {
+      "id": "reception_sign_119",
+      "type": "sign",
+      "room": "reception",
+      "x": 3,
+      "y": 2.5,
+      "z": 2.05,
+      "yaw": 180,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "anchorKey": "",
+      "collider": "none",
+      "characterIndex": 0,
+      "text": "RECEPCIÓN"
+    },
+    {
+      "id": "office_sign_120",
+      "type": "sign",
+      "room": "office",
+      "x": 9,
+      "y": 2.5,
+      "z": 2.05,
+      "yaw": 180,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "anchorKey": "",
+      "collider": "none",
+      "characterIndex": 0,
+      "text": "OFICINA DE TRABAJO SOCIAL"
+    },
+    {
+      "id": "elena_room_sign_121",
+      "type": "sign",
+      "room": "elena_room",
+      "x": 9,
+      "y": 2.5,
+      "z": -0.05,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "anchorKey": "",
+      "collider": "none",
+      "characterIndex": 0,
+      "text": "HABITACIÓN 12"
+    },
+    {
+      "id": "medical_station_sign_122",
+      "type": "sign",
+      "room": "medical_station",
+      "x": 15,
+      "y": 2.5,
+      "z": 2.05,
+      "yaw": 180,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "anchorKey": "",
+      "collider": "none",
+      "characterIndex": 0,
+      "text": "ESTACIÓN MÉDICA"
+    },
+    {
+      "id": "office_sign_123",
+      "type": "sign",
+      "room": "office",
+      "x": 11,
+      "y": 2.5,
+      "z": 5.95,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "anchorKey": "",
+      "collider": "none",
+      "characterIndex": 0,
+      "text": "SALIDA"
+    },
+    {
+      "id": "corridor_sign_124",
+      "type": "sign",
+      "room": "corridor",
+      "x": 0.05,
+      "y": 2.5,
+      "z": 1,
+      "yaw": 90,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "anchorKey": "",
+      "collider": "none",
+      "characterIndex": 0,
+      "text": "ENTRADA"
+    },
+    {
+      "id": "corridor_sign_125",
+      "type": "sign",
+      "room": "corridor",
+      "x": 6,
+      "y": 2.5,
+      "z": 1,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "anchorKey": "",
+      "collider": "none",
+      "characterIndex": 0,
+      "text": "< RECEPCIÓN | OFICINA >"
+    },
+    {
+      "id": "corridor_sign_126",
+      "type": "sign",
+      "room": "corridor",
+      "x": 12,
+      "y": 2.5,
+      "z": 1,
+      "yaw": 0,
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "asset": "",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "assetSize": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "anchorKey": "",
+      "collider": "none",
+      "characterIndex": 0,
+      "text": "< HABITACIÓN 12 | ESTACIÓN MÉDICA >"
+    }
+  ],
+  "fallbacks": [
+    {
+      "locationId": "home",
+      "anchorKey": "*"
+    }
+  ]
+}

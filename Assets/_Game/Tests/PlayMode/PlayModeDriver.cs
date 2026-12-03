@@ -147,9 +147,35 @@ namespace TrabajoSocial.Tests.PlayMode
             var player = Presenter<PlayerController>();
             var current = Spawn(State.CurrentLocationId).transform.position;
             var target = Spawn(location).transform.position;
-            // La geometría provisional tiene entradas al sur y un pasillo continuo en z=-7.
-            yield return Walk(player, new Vector3(current.x, player.transform.position.y, -7f));
-            yield return Walk(player, new Vector3(target.x, player.transform.position.y, -7f));
+            var scene = SceneManager.GetActiveScene();
+            var artHospital = scene.name == "Hospital" && scene.GetRootGameObjects().Any(root =>
+                root.name == "[ART] Persistent" && root.transform.Find("_ArtMode") != null);
+            if (artHospital)
+            {
+                // El hospital artístico conecta las salas por sus vanos al pasillo central en z=1.
+                var position = player.transform.position;
+                var y = position.y;
+                var inCorridor = position.x >= 0f && position.x <= 18f &&
+                    position.z >= 0f && position.z <= 2f;
+                if (!inCorridor)
+                {
+                    var insideZ = State.CurrentLocationId == "hospital_room" ? -0.5f : 2.5f;
+                    yield return Walk(player, new Vector3(current.x, y, insideZ));
+                    yield return Walk(player, new Vector3(current.x, y, 1f));
+                }
+                else
+                {
+                    yield return Walk(player, new Vector3(position.x, y, 1f));
+                }
+                yield return Walk(player, new Vector3(target.x, y, 1f));
+                var targetInsideZ = location == "hospital_room" ? -0.5f : 2.5f;
+                yield return Walk(player, new Vector3(target.x, y, targetInsideZ));
+            }
+            else
+            {
+                yield return Walk(player, new Vector3(current.x, player.transform.position.y, -7f));
+                yield return Walk(player, new Vector3(target.x, player.transform.position.y, -7f));
+            }
             yield return Walk(player, target);
             yield return Wait(() => State.CurrentLocationId == location, "entrar en zona " + location);
         }

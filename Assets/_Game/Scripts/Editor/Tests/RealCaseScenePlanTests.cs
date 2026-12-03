@@ -104,6 +104,9 @@ namespace TrabajoSocial.Editor.Tests
                 .Single(item => item.Kind == ProvisionalInteractionKind.Character);
             Assert.That(character.ActionIds, Is.EquivalentTo(new[] { first, second, third, fourth }
                 .Where(item => item != null)));
+            var action = definition.actions.Single(item => item.id == first);
+            var dialogue = definition.dialogues.Single(item => item.id == action.dialogueId);
+            Assert.That(character.LayoutKey, Is.EqualTo("Npc_" + dialogue.characterId));
         }
     }
 }

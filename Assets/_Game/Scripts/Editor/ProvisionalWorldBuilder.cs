@@ -1,5 +1,7 @@
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
+using TrabajoSocial.Editor.Art;
 using TrabajoSocial.Domain;
 using TrabajoSocial.Presentation.Scenes;
 using UnityEngine;
@@ -11,8 +13,14 @@ namespace TrabajoSocial.Editor
         public static void Build(CaseDefinition definition, IList<LocationDef> locations,
             ProvisionalSceneWiring wiring, Material floor, Material wall, Material prop)
         {
+            if (locations.Any(location => ProvisionalScenePlan.SceneFor(location.id) == "Hospital"))
+            {
+                BuildHospital(definition, locations, wiring, floor, wall, prop);
+                return;
+            }
             var geometry = new GameObject("ProvisionalGeometry").transform;
             geometry.SetParent(wiring.Root, false);
+            var artMode = IsArtMode(wiring);
             var interactables = new GameObject("Interactables").transform;
             interactables.SetParent(wiring.Root, false);
             var cursor = 0f;
@@ -67,7 +75,8 @@ namespace TrabajoSocial.Editor
                 {
                     var position = center + new Vector3((i + 1f) * width / (plans.Count + 1f) - width / 2f,
                         0f, 2f);
-                    Prop(locationAnchors, plans[i], position, wiring, prop);
+                    Debug.LogWarning(location.id + "/" + plans[i].AnchorName + ": fallback provisional Home.");
+                    Prop(locationAnchors, plans[i], position, wiring, prop, artMode: artMode);
                 }
                 cursor += width;
             }
@@ -83,10 +92,123 @@ namespace TrabajoSocial.Editor
                     Cube(geometry, "Extremo pasillo", new Vector3(x, 1.5f, -7f),
                         new Vector3(0.2f, 3f, 4f), wall);
             }
+            geometry.gameObject.SetActive(!artMode);
+        }
+
+        static bool IsArtMode(ProvisionalSceneWiring wiring)
+        {
+            return wiring.Root.gameObject.scene.GetRootGameObjects().Any(root =>
+                root.name == ProvisionalScenePartition.ArtRoot && root.transform.Find("_ArtMode") != null);
+        }
+
+        static void BuildHospital(CaseDefinition definition, IList<LocationDef> locations,
+            ProvisionalSceneWiring wiring, Material floor, Material wall, Material prop)
+        {
+            var layout = HospitalLayoutLoader.Load();
+            var geometry = new GameObject("ProvisionalGeometry").transform;
+            geometry.SetParent(wiring.Root, false);
+            var interactables = new GameObject("Interactables").transform;
+            interactables.SetParent(wiring.Root, false);
+            var artMode = IsArtMode(wiring);
+            foreach (var room in layout.rooms)
+            {
+                var center = new Vector3((room.x0 + room.x1) / 2f, -0.15f, (room.z0 + room.z1) / 2f);
+                Cube(geometry, room.id + " floor", center,
+                    new Vector3(room.x1 - room.x0, 0.3f, room.z1 - room.z0), floor);
+            }
+            foreach (var sign in layout.elements.Where(item => item.type == "sign"))
+            {
+                Label(geometry, sign.text, sign.Position);
+                geometry.GetChild(geometry.childCount - 1).rotation = Quaternion.Euler(0f, sign.yaw, 0f);
+            }
+            foreach (var element in layout.elements.Where(item =>
+                item.type == "wall" || item.type == "window" || item.type == "door" || item.type == "passage"))
+            {
+                var segment = new GameObject(element.id).transform;
+                segment.SetParent(geometry, false);
+                segment.position = element.Position;
+                segment.rotation = Quaternion.Euler(0f, element.yaw, 0f);
+                if (element.type == "passage")
+                {
+                    var side = (layout.moduleSize - layout.passageWidth) / 2f;
+                    foreach (var sign in new[] { -1f, 1f })
+                        LocalWall(segment, new Vector3(sign * (layout.passageWidth + side) / 2f,
+                            layout.ceilingHeight / 2f, 0f),
+                            new Vector3(side, layout.ceilingHeight, layout.wallThickness), wall);
+                    LocalWall(segment, new Vector3(0f, 2.7f, 0f),
+                        new Vector3(layout.passageWidth, 0.6f, layout.wallThickness), wall);
+                }
+                else
+                    LocalWall(segment, Vector3.up * layout.ceilingHeight / 2f,
+                        new Vector3(layout.moduleSize, layout.ceilingHeight, layout.wallThickness), wall);
+            }
+            var placed = false;
+            foreach (var location in locations)
+            {
+                var room = layout.rooms.SingleOrDefault(item => item.locationId == location.id);
+                var parent = new GameObject(location.id).transform;
+                parent.SetParent(interactables, false);
+                if (room == null)
+                {
+                    Debug.LogWarning(HospitalLayoutLoader.LayoutPath + ": sin habitación " + location.id +
+                        "; se usa distribución provisional.");
+                    var fallbackGeometry = new GameObject("Fallback " + location.id).transform;
+                    fallbackGeometry.SetParent(geometry, false);
+                    var fallbackCenter = new Vector3(30f + locations.IndexOf(location) * 30f, 0f, 0f);
+                    Cube(fallbackGeometry, "Suelo fallback", fallbackCenter + Vector3.down * 0.15f,
+                        new Vector3(20f, 0.3f, 10f), floor);
+                    BuildLocation(definition, location, parent, fallbackCenter, 20f, 10f,
+                        fallbackCenter + new Vector3(0f, 0f, -2.8f), 0f, wiring, ref placed);
+                }
+                else
+                    BuildLocation(definition, location, parent,
+                        new Vector3((room.x0 + room.x1) / 2f, 0f, (room.z0 + room.z1) / 2f),
+                        room.x1 - room.x0, room.z1 - room.z0, room.spawn, room.spawnYaw, wiring, ref placed);
+                var plans = ProvisionalScenePlan.Interactions(definition, location.id);
+                for (var i = 0; i < plans.Count; i++)
+                {
+                    var item = HospitalLayoutLoader.Anchor(layout, location.id, plans[i].LayoutKey);
+                    var center = room == null ? new Vector3(30f + locations.IndexOf(location) * 30f, 0f, 0f) :
+                        new Vector3((room.x0 + room.x1) / 2f, 0f, (room.z0 + room.z1) / 2f);
+                    var position = center + new Vector3((i - (plans.Count - 1) / 2f) * 2.5f, 0f, 2f);
+                    if (item == null)
+                        Debug.LogWarning(HospitalLayoutLoader.LayoutPath + ": " + location.id + "/" +
+                            plans[i].AnchorName + ": falta " + plans[i].LayoutKey + "; fallback provisional.");
+                    Prop(parent, plans[i], position, wiring, prop, item, artMode);
+                }
+            }
+            geometry.gameObject.SetActive(!artMode);
+        }
+
+        static void LocalWall(Transform parent, Vector3 position, Vector3 size, Material material)
+        {
+            var cube = Cube(parent, "Wall", parent.TransformPoint(position), size, material);
+            cube.transform.rotation = parent.rotation;
+        }
+
+        static void BuildLocation(CaseDefinition definition, LocationDef location, Transform parent,
+            Vector3 center, float width, float depth, Vector3 spawn, float yaw,
+            ProvisionalSceneWiring wiring, ref bool placed)
+        {
+            var root = new GameObject("LocationZone " + location.id);
+            root.transform.SetParent(parent, false);
+            root.transform.position = center + Vector3.up * 1.5f;
+            var collider = root.AddComponent<BoxCollider>();
+            collider.isTrigger = true;
+            collider.size = new Vector3(width - 0.4f, 3f, depth - 0.4f);
+            var zone = wiring.Consumer<LocationZone>(root);
+            SceneBuildSerialization.Set(zone, "locationId", location.id);
+            SceneBuildSerialization.Set(zone, "composer", wiring.Composer);
+            wiring.Spawn(parent, location.id, spawn, yaw);
+            if (!placed || location.id == definition.startLocationId)
+            {
+                wiring.Player.transform.SetPositionAndRotation(spawn, Quaternion.Euler(0f, yaw, 0f));
+                placed = true;
+            }
         }
 
         static void Prop(Transform parent, ProvisionalInteraction plan, Vector3 position,
-            ProvisionalSceneWiring wiring, Material material)
+            ProvisionalSceneWiring wiring, Material material, HospitalElementData element = null, bool artMode = false)
         {
             var character = plan.Kind == ProvisionalInteractionKind.Character;
             var root = new GameObject(plan.AnchorName);
@@ -97,12 +219,28 @@ namespace TrabajoSocial.Editor
                 plan.Kind == ProvisionalInteractionKind.Phone ? new Vector3(0.35f, 0.3f, 0.35f) :
                 new Vector3(1.4f, 0.3f, 0.8f);
             root.AddComponent<BoxCollider>().size = scale;
+            if (element != null)
+            {
+                position = element.Position;
+                root.transform.position = position;
+                root.transform.rotation = Quaternion.identity;
+                var bounds = HospitalLayoutClearance.InteractionBounds(element);
+                var box = root.GetComponent<BoxCollider>();
+                box.size = bounds.size;
+                box.center = bounds.center - element.Position;
+                scale = box.size;
+            }
             var visual = new GameObject("ProvisionalVisual");
             visual.transform.SetParent(root.transform, false);
+            visual.SetActive(!artMode);
             var mesh = GameObject.CreatePrimitive(character ? PrimitiveType.Capsule : PrimitiveType.Cube);
             mesh.name = "Mesh";
             mesh.transform.SetParent(visual.transform, false);
             mesh.transform.localScale = character ? new Vector3(scale.x, scale.y * 0.5f, scale.z) : scale;
+            if (element != null)
+            {
+                mesh.transform.localPosition = root.GetComponent<BoxCollider>().center;
+            }
             Object.DestroyImmediate(mesh.GetComponent<Collider>());
             mesh.GetComponent<Renderer>().sharedMaterial = material;
             wiring.Interactable(root, plan);

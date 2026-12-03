@@ -123,11 +123,12 @@ namespace TrabajoSocial.Editor
             SceneBuildSerialization.Set(target, "notificationPresenter", notifications);
         }
 
-        public void Spawn(Transform parent, string id, Vector3 position)
+        public void Spawn(Transform parent, string id, Vector3 position, float yaw = 0f)
         {
             var point = new GameObject("SpawnPoint " + id).AddComponent<SpawnPoint>();
             point.transform.SetParent(parent, false);
             point.transform.position = position;
+            point.transform.rotation = Quaternion.Euler(0f, yaw, 0f);
             SceneBuildSerialization.Set(point, "id", "spawn:" + id);
             spawns.Add(point);
         }

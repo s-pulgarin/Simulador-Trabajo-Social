@@ -1,5 +1,62 @@
 # Ambientación de escenas
 
+## Compositor de arte del hospital
+
+Con Hospital abierta en modo edición, ejecutar
+`Tools/Trabajo Social/Art/Build Hospital Art`. No abre diálogos ni guarda la escena.
+Regenera únicamente `[ART] Persistent/_Composed`, con Architecture, Props, Characters,
+Lighting y Signage. Conserva los demás hijos de ART. Crea `_ArtMode`, desactiva
+ProvisionalGeometry/ProvisionalVisual bajo GENERATED y apaga las luces direccionales
+de Hospital. El constructor funcional reconocerá `_ArtMode` al regenerarse.
+
+Los módulos se alinean por centro horizontal/base vertical usando bounds reales.
+Muros: módulo inferior de 2 m y banda superior; passages abiertos con columnas y dintel.
+Los door conservan el marco y reciben una hoja cerrada de 1.24 × 2.4 × 0.06 m,
+BoxCollider sólido y tirador. La salida queda a z=5.95, del lado interior de oficina;
+el compositor no mueve los anclajes funcionales. Material: Architecture/Door_Leaf.mat.
+Suelo y techo continuos se derivan de los rectángulos del layout.
+Las raíces de props y NPCs conservan las coordenadas del layout; solo se desplaza su visual.
+Los prefabs de personajes se resuelven por characterIndex (9, 6, 4); las rutas y
+assetSize originales siguen siendo las referencias de inventario conservadoras de K1.
+
+K3 no llama OfficeMaterialConverter: conserva Imported y sus importadores.
+El médico recibe materiales propios Characters/Character06_Doctor_*.mat y la copia
+Assets/_Art/Textures/Characters/Character06_Doctor.png. Se lee el atlas mediante
+RenderTexture/ReadPixels, sin habilitar lectura ni reimportar el original.
+HSV: rojo/granate H<20° o H>340°, S>0.45, V>0.25 → blanco hueso con sombras;
+azul claro H190–225°, S0.12–0.65, V>0.55 → verde sanitario.
+La selección HSV se limita a regiones UV de triángulos entre pelvis y cuello,
+con margen para las mangas; las piezas rígidas de cabeza conservan su material original.
+El test conserva piel #D9935A y cambia chaqueta #9E2B25; comprobar visualmente
+piel, pelo, gafas, pantalón y zapatos del atlas real al ejecutar el menú.
+Whiteboard/Corkboard sin textura reciben marco gris y cara blanca mate/corcho,
+con materiales propios en Props. No se editan sus prefabs.
+
+Diagnóstico estático: Character 09 y 06 tienen animationType: 3 (Humanoid);
+Character 09 contiene mixamorig:Hips, Spine/Spine1/Spine2, Head, Left/RightUpLeg,
+Left/RightLeg, Foot, Arm, ForeArm y Hand. K2 sí encontraba el anclaje Npc_elena;
+la causa visual exacta no puede confirmarse sin Unity. K3 retira Animator antes de
+posar para evitar restauraciones; resuelve huesos por nombre con cualquier namespace,
+falla ante cadenas incompletas y registra una jerarquía por personaje.
+Elena se sienta alineada con el eje largo de la cama, cerca del cabecero, espalda
+inclinada 12°, muslos elevados 80°, rodillas 10° y manos hacia el regazo.
+La superficie del colchón se mide por área de triángulos horizontales superiores;
+pelvis a +0.10 m. Se recalculan bounds con BakeMesh y se registran pelvis, colchón,
+cabeza y Renderer.bounds.max.y; se exige margen de cabeza de 0.20 m a las paredes.
+Médico/recepcionista conservan Idle muestreado y brazos relajados.
+
+No se instancia overhead_light.fbx: paneles emisivos cálidos 1.2 × 0.05 × 0.3 m
+a ras del techo, cada 3 m en el pasillo y dos centrados por habitación.
+Se conservan los Point Lights por habitación, sin sombras.
+El log final K3 cuenta objetos descendientes por grupo, personajes, nuevos materiales/
+texturas y MonoBehaviours de terceros eliminados. En regeneraciones los assets se
+reutilizan; los logs del médico identifican también las rutas actualizadas.
+TMP se añade después de limpiar scripts de terceros.
+Prueba K1 actualizada a 9/6/4. Pruebas K3: píxeles HSV/piel/alpha, búsqueda de huesos,
+ángulos de piernas y medición del colchón. No ejecutadas por Codex.
+Integración: ejecutar el menú dos veces, comprobar logs y revisar pose, ropa, paneles,
+puertas, pizarra/corcho, colisiones y acceso a anclajes; guardar manualmente.
+
 `Tools/Trabajo Social/Build Provisional Scenes` abre MainMenu, Hospital y Home existentes.
 Reemplaza únicamente la raíz exacta `[GENERATED] Functional`. Crea `[ART] Persistent` si falta,
 con Architecture, Props, Lighting, Characters y Audio; si ya existe, no cambia sus hijos.

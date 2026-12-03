@@ -23,16 +23,32 @@ namespace TrabajoSocial.Editor
         public string Label { get; }
         public string[] ActionIds { get; }
         public DocumentKind DocumentKind { get; }
+        public string LayoutKey { get; }
         public string AnchorName => "Anchor_" + Kind + "_" +
             (ActionIds.Length > 0 ? ActionIds[0] : DocumentKind.ToString());
 
         public ProvisionalInteraction(ProvisionalInteractionKind kind, string label, IEnumerable<string> actions,
-            DocumentKind documentKind = DocumentKind.MedicalFolder)
+            DocumentKind documentKind = DocumentKind.MedicalFolder, string layoutKey = null)
         {
             Kind = kind;
             Label = label;
             ActionIds = actions.ToArray();
             DocumentKind = documentKind;
+            LayoutKey = layoutKey ?? DefaultLayoutKey(kind, documentKind);
+        }
+
+        static string DefaultLayoutKey(ProvisionalInteractionKind kind, DocumentKind documentKind)
+        {
+            switch (kind)
+            {
+                case ProvisionalInteractionKind.Phone: return "Tool_Phone";
+                case ProvisionalInteractionKind.Document:
+                    return documentKind == DocumentKind.MedicalFolder ? "MedicalFolder" : "Doc_" + documentKind;
+                case ProvisionalInteractionKind.Desk: return "Desk";
+                case ProvisionalInteractionKind.Meeting: return "Meeting";
+                case ProvisionalInteractionKind.Door: return "Door_Exit";
+                default: return string.Empty;
+            }
         }
     }
 
@@ -72,7 +88,7 @@ namespace TrabajoSocial.Editor
                 var character = definition.characters.Single(item => item.id == group.Key);
                 var name = string.IsNullOrEmpty(character.name) ? character.id : character.name;
                 result.Add(new ProvisionalInteraction(ProvisionalInteractionKind.Character,
-                    "Hablar con " + name, group.Select(action => action.id)));
+                    "Hablar con " + name, group.Select(action => action.id), layoutKey: "Npc_" + group.Key));
             }
             foreach (var action in actions.Where(action => !string.IsNullOrEmpty(action.moveToLocationId)))
             {

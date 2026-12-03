@@ -13,6 +13,7 @@ namespace TrabajoSocial.Presentation.Interaction
         [SerializeField] float maximumDistance = 2.5f;
         [SerializeField] LayerMask layers = ~0;
         GameServices services;
+        readonly Collider[] overlapBuffer = new Collider[16];
         public IInteractable CurrentTarget { get; private set; }
         public event Action<IInteractable> TargetChanged;
         public void Bind(GameServices services) => this.services = services;
@@ -21,8 +22,7 @@ namespace TrabajoSocial.Presentation.Interaction
         {
             IInteractable target = null;
             if (services != null && !services.Modals.MovementBlocked && viewCamera != null &&
-                Physics.Raycast(viewCamera.transform.position, viewCamera.transform.forward, out var hit,
-                    maximumDistance, layers, QueryTriggerInteraction.Ignore))
+                TryHit(out var hit))
             {
                 foreach (var behaviour in hit.collider.GetComponentsInParent<MonoBehaviour>())
                 {
@@ -33,6 +33,23 @@ namespace TrabajoSocial.Presentation.Interaction
             }
             SetTarget(target);
             if (target != null && input != null && input.InteractPressed) target.Interact();
+        }
+
+        bool TryHit(out RaycastHit hit)
+        {
+            var origin = viewCamera.transform.position;
+            var direction = viewCamera.transform.forward;
+            const float radius = 0.25f;
+            var count = Physics.OverlapSphereNonAlloc(origin, radius, overlapBuffer,
+                layers, QueryTriggerInteraction.Ignore);
+            for (var i = 0; i < count; i++)
+            {
+                if (overlapBuffer[i].transform.IsChildOf(transform)) continue;
+                return Physics.Raycast(origin, direction, out hit, maximumDistance,
+                    layers, QueryTriggerInteraction.Ignore);
+            }
+            return Physics.SphereCast(origin, radius, direction, out hit, maximumDistance,
+                layers, QueryTriggerInteraction.Ignore);
         }
 
         void SetTarget(IInteractable target)
