@@ -1,0 +1,46 @@
+# estado.md — Seguimiento compartido (Claude / Codex / usuario)
+
+_Actualizar al cerrar cada tarea. Última actualización: 2026-12-03 (jueves). Entrega: viernes 2026-12-04._
+
+## Estado actual
+- Fase: **desarrollo autorizado**. Git local inicializado.
+- Entorno verificado: Unity 6000.6.11f1 + URP; Unity MCP conectado (HTTP `127.0.0.1:8080`, instancia `Simulador Trabajo Social@896b1a3b1e96722e`); flujo Codex CLI 0.164 → compilación → MCP probado. Escena única `SampleScene` (sin modificar). Sin git.
+- Paquetes útiles ya presentes: Input System 1.20.1 (handler nuevo únicamente), ugui 2.6 (TMP), Test Framework 1.4.6 y Newtonsoft 3.0.2 (transitivos).
+
+## Orden de implementación (propuesto, pendiente de aprobación)
+Principio: ruta vertical jugable cuanto antes; decorado al final.
+| # | Bloque | Responsable | Estado |
+|---|--------|-------------|--------|
+| 0 | Estructura `Assets/_Game/*`, asmdefs, namespaces, escena base | Claude (MCP) + Codex (asmdef) | pendiente |
+| 1 | P0-a: DTOs, `ICaseRepository`/`JsonCaseRepository`, `ContentValidator`, fixture mínimo | Codex | pendiente |
+| 2 | P0-b: `CaseState`, `CaseSession`, comandos, `ConditionEvaluator`, `EffectApplier`, `CaseClock` | Codex | pendiente |
+| 3 | P0-c: `DialogueService`, `ActionService` (confianza, onceKey, costes) | Codex | pendiente |
+| 4 | P0-d: `DossierService`, compromisos/recursos, `EvaluationService`, reinicio | Codex | pendiente |
+| 5 | Tests EditMode de P0 (carga, tiempo, deduplicación, rutas favorable/parcial/insuficiente con fixture) | Codex → Claude ejecuta | pendiente |
+| 6 | P1-a: `GameBootstrapper`, jugador 1ª persona, `Interactor`/`IInteractable` | Codex + MCP | pendiente |
+| 7 | P1-b: UI (HUD, diálogo, expediente, informe, resultados, pausa, menú, advertencia) como prefabs TMP con scroll | Codex (presenters) + MCP (prefabs) | pendiente |
+| 8 | P1-c: escenas Hospital y Vivienda con primitivas/ProBuilder, teléfono, computador, transición | MCP | pendiente |
+| 9 | Integrar guion JSON real (usuario/ChatGPT) y probar 3 desenlaces | Todos | **bloqueado por contenido** |
+| 10 | P2: ambientación low poly, audio discreto, tamaño de texto/volumen, build Windows | MCP/usuario | pendiente |
+Alcance fijo: no recortar escenas ni mecánicas sin consultar.
+
+## Bloqueos y problemas conocidos
+- Guion completo, minuto/condiciones del evento taxi, rúbrica exacta y reglas críticas: pendientes del usuario/ChatGPT. Hasta entonces, solo fixtures `FIXTURE`.
+- Unity MCP: tras recompilar hay que esperar `ready_for_tools`; al leer un `Rigidbody` el MCP registra un error inocuo de serialización (`TransformHandle`); si la sesión cae, `Window > MCP for Unity > Connect`. El servidor HTTP lo lanzó Claude con `uvx` (no persiste si se reinicia el PC).
+- La escena `SampleScene` puede aparecer como modificada (sin guardar) tras pruebas; no guardar sin necesidad.
+
+## Decisiones confirmadas por el usuario (2026-12-03)
+1. Dimensiones de evaluación definitivas: **seguridad, cuidados, autonomía, análisis e intervención** (el GDD §9.2 queda superado en este punto).
+2. `estado.md` vive en la raíz del proyecto (no en `docs/`).
+3. Visita domiciliaria: 60 min de desplazamiento total = **30 min por trayecto**.
+4. Confianza visible solo durante conversaciones, sin valores numéricos.
+5. Hospital y vivienda son **escenas independientes**. No reducir alcance sin consultar.
+6. El GDD válido es el PDF existente (`GDD_Trabajo_Social_v1.0.pdf`).
+7. Git local (sin remoto); commit por bloque estable.
+
+## Decisiones técnicas relevantes
+- Se sigue íntegramente `Arquitectura_Tecnica_Trabajo_Social_v1.0.md`. Estado inicial de confianza 50 = provisional. `JsonUtility` por defecto; Newtonsoft solo si hace falta.
+- Un `case.json` por caso, TextAsset referenciado desde catálogo serializado.
+
+## Próxima tarea
+Bloque 0 (estructura y asmdefs) y bloque 1 (DTOs + repositorio + validador + fixture).
