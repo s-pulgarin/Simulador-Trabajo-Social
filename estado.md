@@ -20,9 +20,17 @@ Principio: ruta vertical jugable cuanto antes; decorado al final.
 | 6 | P1-a: `GameBootstrapper`, `SceneFlowController`, jugador 1ª persona, `Interactor`/interactuables | Codex | **hecho** (C1) |
 | 7 | P1-b: UI por código: diálogo+confianza, HUD+reloj, menú de acciones, expediente, informe, resultados, menú, pausa, advertencia, ajustes | Codex | **hecho** (C2, C3); 150 tests EditMode OK |
 | 8 | P1-c: escenas MainMenu, Hospital, Home (primitivas) vía `Tools/Trabajo Social/Build Provisional Scenes` | Codex (herramienta) + MCP (ejecución) | **hecho** (C4, C5); ver bug conocido |
-| 9 | Integrar guion JSON real (usuario/ChatGPT) y probar 3 desenlaces | Todos | **bloqueado por contenido** |
+| 9 | Integrar guion JSON real (`case.json`) y probar desenlaces | Todos | **en curso** |
 | 10 | P2: ambientación low poly, audio discreto, build Windows | MCP/usuario | pendiente |
 Alcance fijo: no recortar escenas ni mecánicas sin consultar.
+
+## Decisiones de diseño adicionales (guion real, 2026-12-03)
+1. Se elimina el computador de la oficina: interconsulta, expediente médico, expediente social e informe final son **documentos físicos interactivos**. El teléfono contacta familiares e instituciones.
+2. La hija tiene una llamada inicial para coordinar una reunión presencial en la oficina (disponible desde las 12:00 p. m.).
+3. Joaquín se entrevista por teléfono o en visita domiciliaria opcional; los otros dos hijos, por teléfono.
+4. El mensaje de la hija pidiendo el taxi llega a las 11:00 a. m.
+5. La interconsulta se presenta al comenzar la partida en una interfaz de contexto. Texto: Paciente Elena, 76 años; servicio solicitante Medicina interna; motivo: complicación respiratoria; alta médica prevista para hoy; requiere apoyo para movilidad, alimentación y controles posteriores; tres intentos de contacto con familiares sin respuesta; solicitud: valoración sociofamiliar e identificar condiciones de cuidado y apoyo para el regreso al domicilio.
+6. `Assets/_Game/Content/Case01/case.json` es contenido ajeno: no modificar narrativa, condiciones, compromisos ni rúbrica sin consultar. Si una prueba falla por contenido, reportar el problema exacto antes de tocar el JSON.
 
 ## Bloqueos y problemas conocidos
 - Guion completo, minuto/condiciones del evento taxi, rúbrica exacta y reglas críticas: pendientes del usuario/ChatGPT. Hasta entonces, solo fixtures `FIXTURE`.
