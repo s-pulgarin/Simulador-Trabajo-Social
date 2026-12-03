@@ -1,0 +1,13 @@
+{
+  "name": "TrabajoSocial.Editor",
+  "rootNamespace": "TrabajoSocial.Editor",
+  "references": [
+    "TrabajoSocial.Domain",
+    "TrabajoSocial.Application",
+    "TrabajoSocial.Infrastructure",
+    "TrabajoSocial.Presentation",
+    "Unity.TextMeshPro",
+    "Unity.InputSystem"
+  ],
+  "includePlatforms": ["Editor"]
+}

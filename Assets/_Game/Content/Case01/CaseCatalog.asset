@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48f7e917e700eb444bfd4fd1a6168e98, type: 3}
+  m_Name: CaseCatalog
+  m_EditorClassIdentifier: TrabajoSocial.Infrastructure::TrabajoSocial.Infrastructure.CaseCatalog
+  entries:
+  - caseId: FIXTURE_EJEMPLO_CONTRATO
+    textAsset: {fileID: 4900000, guid: 3b41f7711a9700c48ae2d9386bcfea8d, type: 3}
