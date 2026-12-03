@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: CaseCatalog
   m_EditorClassIdentifier: TrabajoSocial.Infrastructure::TrabajoSocial.Infrastructure.CaseCatalog
   entries:
-  - caseId: FIXTURE_EJEMPLO_CONTRATO
-    textAsset: {fileID: 4900000, guid: 3b41f7711a9700c48ae2d9386bcfea8d, type: 3}
+  - caseId: case01
+    textAsset: {fileID: 4900000, guid: bd443e657241df54f8d7ead22e9d4430, type: 3}

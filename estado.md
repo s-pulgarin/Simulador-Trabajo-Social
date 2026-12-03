@@ -67,3 +67,9 @@ Alcance fijo: no recortar escenas ni mecánicas sin consultar.
 
 ## Próxima tarea
 Corregir asignación de catálogo en el constructor; prueba manual completa MainMenu → Hospital → Home → informe → resultados → repetir; con el guion real: regenerar escenas y cablear `actionIds`.
+
+## Actualización 2026-12-03 (D1/D2)
+- Commit b675ba5: documentos físicos (sin computador), teléfono, interconsulta al inicio, mensajes de evento, constructor corregido (catálogo case01 asignado, verificado en Play: sin errores), 214/214 tests EditMode (incluye 61 del caso real).
+- Escenas reconstruidas con case.json. Verificado en Play (Hospital): arranque sin errores y panel de interconsulta visible.
+- NO verificado aún en Play: recorrido completo MainMenu → Hospital → Home → informe → resultados, pausa, reinicio (requiere manejo manual/GUI).
+- Próxima tarea: recorrido manual en Play Mode y corrección de lo que aparezca.
