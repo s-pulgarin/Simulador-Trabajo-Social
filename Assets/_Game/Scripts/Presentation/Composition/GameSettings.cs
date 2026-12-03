@@ -7,7 +7,17 @@ namespace TrabajoSocial.Presentation.Composition
     public sealed class GameSettings
     {
         [SerializeField, Range(0f, 1f)] float volume = 1f;
-        [SerializeField, Range(12f, 48f)] float textSize = 24f;
+        [SerializeField, Range(19.2f, 33.6f)] float textSize = 24f;
+        public event Action<float> TextScaleChanged;
+        public float TextScale
+        {
+            get => Mathf.Clamp(textSize / 24f, 0.8f, 1.4f);
+            set
+            {
+                textSize = Mathf.Clamp(value, 0.8f, 1.4f) * 24f;
+                TextScaleChanged?.Invoke(TextScale);
+            }
+        }
         public float Volume
         {
             get => volume;
@@ -20,7 +30,7 @@ namespace TrabajoSocial.Presentation.Composition
         public float TextSize
         {
             get => textSize;
-            set => textSize = Mathf.Clamp(value, 12f, 48f);
+            set => TextScale = value / 24f;
         }
     }
 }

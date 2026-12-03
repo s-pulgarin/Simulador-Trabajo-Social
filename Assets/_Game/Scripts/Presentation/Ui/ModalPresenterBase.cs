@@ -1,0 +1,89 @@
+using System;
+using TrabajoSocial.Application;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+namespace TrabajoSocial.Presentation.Ui
+{
+    public abstract class ModalPresenterBase : UiPresenterBase
+    {
+        [SerializeField] NotificationPresenter notifications;
+        ModalCoordinator coordinator;
+        IDisposable modalLock;
+        protected RectTransform Panel { get; private set; }
+        public bool IsOpen { get; private set; }
+        public virtual int Priority => 0;
+
+        public void SetCoordinator(ModalCoordinator value)
+        {
+            Close();
+            coordinator = value;
+        }
+
+        protected override void BuildUi()
+        {
+            Panel = UiBuilder.Panel(Root, "Modal");
+            UiBuilder.Place(Panel, new Vector2(0.15f, 0.1f), new Vector2(0.85f, 0.9f));
+            BuildPanel();
+            Panel.gameObject.SetActive(false);
+        }
+
+        protected abstract void BuildPanel();
+
+        public virtual void Open()
+        {
+            if (IsOpen || Services == null || !isActiveAndEnabled) return;
+            if (coordinator == null) coordinator = new ModalCoordinator();
+            if (!coordinator.TryOpen(this, Priority)) return;
+            IsOpen = true;
+            modalLock = Services.Modals.Acquire();
+            Panel.gameObject.SetActive(true);
+            ApplyTextScale(TextScale);
+        }
+
+        public virtual void Close()
+        {
+            IsOpen = false;
+            if (Panel != null) Panel.gameObject.SetActive(false);
+            modalLock?.Dispose();
+            modalLock = null;
+            coordinator?.Release(this);
+        }
+
+        public override void Bind(GameServices services)
+        {
+            Close();
+            base.Bind(services);
+        }
+
+        protected virtual void Update()
+        {
+            if (IsOpen && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) Close();
+        }
+
+        protected void NotifyError(string error)
+        {
+            if (notifications == null)
+            {
+                notifications = gameObject.AddComponent<NotificationPresenter>();
+                notifications.Bind(Services);
+            }
+            notifications.ApplyTextScale(TextScale);
+            notifications.Show(error == "InsufficientTime"
+                ? "Tiempo insuficiente: puedes cerrar el caso desde el computador"
+                : "No se pudo completar la acción: " + error);
+        }
+
+        protected override void OnDisable()
+        {
+            Close();
+            base.OnDisable();
+        }
+
+        protected override void OnDestroy()
+        {
+            Close();
+            base.OnDestroy();
+        }
+    }
+}

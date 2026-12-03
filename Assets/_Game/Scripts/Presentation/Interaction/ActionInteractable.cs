@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using TrabajoSocial.Application;
 using TrabajoSocial.Presentation.Composition;
+using TrabajoSocial.Presentation.Ui;
 using UnityEngine;
 
 namespace TrabajoSocial.Presentation.Interaction
@@ -30,7 +31,7 @@ namespace TrabajoSocial.Presentation.Interaction
         protected virtual IReadOnlyList<ActionAvailability> GetEntries()
         {
             return Services.Actions.GetAvailableActions(Services.Session.GetSnapshot(), Services.Definition)
-                .Where(action => actionIds.Contains(action.Id) && action.UnavailableReason == null)
+                .Where(action => actionIds.Contains(action.Id))
                 .ToList().AsReadOnly();
         }
 
@@ -76,8 +77,14 @@ namespace TrabajoSocial.Presentation.Interaction
         protected void Notify(string message)
         {
             var presenter = notifications ?? notificationPresenter as INotificationPresenter;
-            if (presenter != null) presenter.Show(message);
-            else Debug.Log(message, this);
+            if (presenter == null)
+            {
+                var fallback = gameObject.AddComponent<NotificationPresenter>();
+                fallback.Bind(Services);
+                notifications = fallback;
+                presenter = fallback;
+            }
+            presenter.Show(message);
         }
 
         void CloseMenu()
