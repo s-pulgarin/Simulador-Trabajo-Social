@@ -13,7 +13,7 @@ Principio: ruta vertical jugable cuanto antes; decorado al final.
 |---|--------|-------------|--------|
 | 0 | Estructura `Assets/_Game/*`, asmdefs, namespaces | Codex | **hecho** (commit B0+B1) |
 | 1 | P0-a: DTOs, `ICaseRepository`/`JsonCaseRepository`, `ContentValidator`, fixture mínimo | Codex | **hecho**: 53 tests EditMode OK (Unity 6000.6) |
-| 2 | P0-b: `CaseState`, `CaseSession`, comandos, `ConditionEvaluator`, `EffectApplier`, `CaseClock` | Codex | pendiente |
+| 2 | P0-b: `CaseState`, `CaseSession`, comandos, `ConditionEvaluator`, `EffectApplier`, `CaseClock`, `ActionService` | Codex | **hecho**: 69 tests OK |
 | 3 | P0-c: `DialogueService`, `ActionService` (confianza, onceKey, costes) | Codex | pendiente |
 | 4 | P0-d: `DossierService`, compromisos/recursos, `EvaluationService`, reinicio | Codex | pendiente |
 | 5 | Tests EditMode de P0 (carga, tiempo, deduplicación, rutas favorable/parcial/insuficiente con fixture) | Codex → Claude ejecuta | pendiente |
