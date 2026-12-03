@@ -8,7 +8,7 @@ namespace TrabajoSocial.Presentation.Ui.Widgets
     {
         public static Button Create(Transform parent, string label, bool selected, Action<bool> changed)
         {
-            return UiBuilder.Button(parent, (selected ? "[✓] " : "[ ] ") + label, () => changed(!selected));
+            return UiBuilder.Button(parent, (selected ? "[x] " : "[ ] ") + label, () => changed(!selected));
         }
     }
 
@@ -19,7 +19,7 @@ namespace TrabajoSocial.Presentation.Ui.Widgets
             for (var i = 0; i < labels.Length; i++)
             {
                 var index = i;
-                UiBuilder.Button(parent, (selected == i ? "• " : "") + labels[i], () => changed(index));
+                UiBuilder.Button(parent, (selected == i ? "* " : "") + labels[i], () => changed(index));
             }
         }
     }

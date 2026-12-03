@@ -20,6 +20,8 @@ namespace TrabajoSocial.Presentation.Composition
         [SerializeField] List<LocationRoute> locationRoutes = new List<LocationRoute>();
         InputLock inputLock;
         LocationRouteMap routeMap;
+        public static GameBootstrapper Active => instance;
+        public bool IsDuplicate { get; private set; }
         public GameServices Services { get; private set; }
         public GameFlow Flow { get; private set; }
         public GameSettings Settings => settings;
@@ -29,6 +31,8 @@ namespace TrabajoSocial.Presentation.Composition
         {
             if (instance != null && instance != this)
             {
+                IsDuplicate = true;
+                enabled = false;
                 Destroy(gameObject);
                 return;
             }
@@ -42,7 +46,9 @@ namespace TrabajoSocial.Presentation.Composition
 
         void OnEnable()
         {
-            if (instance == this) GameContext.BindingRequested += BindComposer;
+            if (IsDuplicate || instance != this) return;
+            GameContext.BindingRequested -= BindComposer;
+            GameContext.BindingRequested += BindComposer;
         }
 
         void OnDisable()
@@ -54,7 +60,7 @@ namespace TrabajoSocial.Presentation.Composition
 
         public void Initialize(CaseCatalog source, string id, IEnumerable<LocationRoute> routes)
         {
-            if (Services != null) return;
+            if (IsDuplicate || Services != null) return;
             try
             {
                 var definition = new JsonCaseRepository(new TextAssetCaseTextSource(source),

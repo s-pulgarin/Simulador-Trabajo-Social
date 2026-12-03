@@ -23,9 +23,9 @@ namespace TrabajoSocial.Presentation.Ui
                 UiBuilder.Text(Content, CaseUiLabels.Dimension(dimension.DimensionId) + ": " +
                     CaseUiLabels.Result(dimension.Result) + "\n" + dimension.Feedback);
             UiBuilder.Text(Content, "Fortalezas", 30f);
-            foreach (var text in evaluation.Strengths) UiBuilder.Text(Content, "• " + text);
+            foreach (var text in evaluation.Strengths) UiBuilder.Text(Content, "- " + text);
             UiBuilder.Text(Content, "Omisiones", 30f);
-            foreach (var text in evaluation.Omissions) UiBuilder.Text(Content, "• " + text);
+            foreach (var text in evaluation.Omissions) UiBuilder.Text(Content, "- " + text);
             UiBuilder.Text(Content, "Reglas críticas activadas", 30f);
             if (evaluation.TriggeredCriticalRules.Count == 0) UiBuilder.Text(Content, "Ninguna");
             foreach (var rule in evaluation.TriggeredCriticalRules)

@@ -73,3 +73,11 @@ Corregir asignación de catálogo en el constructor; prueba manual completa Main
 - Escenas reconstruidas con case.json. Verificado en Play (Hospital): arranque sin errores y panel de interconsulta visible.
 - NO verificado aún en Play: recorrido completo MainMenu → Hospital → Home → informe → resultados, pausa, reinicio (requiere manejo manual/GUI).
 - Próxima tarea: recorrido manual en Play Mode y corrección de lo que aparezca.
+
+## Actualización 2026-12-03 (recorrido Play Mode)
+- Tests: 219/219 EditMode + 4/4 PlayMode (`Assets/_Game/Tests/PlayMode`, escenas reales, case.json sin modificar).
+- PlayMode cubre: MainMenu→advertencia→Hospital; interconsulta inicial (no se repite al viajar); documentos físicos; teléfono (vacío al inicio, llamadas tras F_HOME); desbloqueo dinámico; visita (INV09→Home, estado conservado, observaciones OBS_*, regreso, +60 min); reunión con la hija ≥12:00; taxi 11:00 una vez; expediente; informe; resultados; reinicio; pausa/ajustes/Cerrar caso; volver al menú; consola sin errores.
+- Bug corregido: tras "Volver al menú" el SceneComposer del MainMenu quedaba ligado a un GameBootstrapper duplicado (sin servicios). Añadido BootstrapperResolver.
+- Corregido: glifo ✓/• ausente en la fuente TMP (ahora ASCII); mensaje del teléfono sin acciones.
+- Iconos azules "T" = gizmos de editor (desaparecen con Gizmos off).
+- Pendiente: integrar docs/case_v2.json cuando el otro agente lo entregue (revalidar, regenerar escenas, repetir pruebas); recorrido visual manual completo (mover jugador con ratón) no hecho: la cobertura es automatizada.

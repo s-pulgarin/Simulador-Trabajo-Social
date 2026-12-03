@@ -19,6 +19,7 @@ namespace TrabajoSocial.Presentation.Interaction
         INotificationPresenter notifications;
         IDisposable modal;
         public string Prompt => label;
+        protected virtual string NoActionsMessage => "Nada que hacer aquí ahora";
         public bool CanInteract => Services != null && !Services.Modals.MovementBlocked && isActiveAndEnabled;
         public void Bind(GameServices services) => Services = services;
 
@@ -41,7 +42,7 @@ namespace TrabajoSocial.Presentation.Interaction
             var entries = GetEntries();
             if (entries.Count == 0)
             {
-                Notify("Nada que hacer aquí ahora");
+                Notify(NoActionsMessage);
                 return;
             }
             var presenter = menu ?? actionMenuPresenter as IActionMenuPresenter;

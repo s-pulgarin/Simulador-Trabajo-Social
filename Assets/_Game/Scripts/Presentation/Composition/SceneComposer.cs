@@ -24,6 +24,7 @@ namespace TrabajoSocial.Presentation.Composition
 
         void Start()
         {
+            bootstrapper = ResolveBootstrapper(bootstrapper);
             if (bootstrapper != null)
             {
                 Initialize(bootstrapper);
@@ -38,6 +39,12 @@ namespace TrabajoSocial.Presentation.Composition
 
         public void Initialize(GameBootstrapper root)
         {
+            root = ResolveBootstrapper(root);
+            if (root == null)
+            {
+                Debug.LogError("No active game bootstrapper is available.", this);
+                return;
+            }
             bootstrapper = root;
             if (root.Services == null)
             {
@@ -53,6 +60,14 @@ namespace TrabajoSocial.Presentation.Composition
                 if (consumer is IGameContextConsumer context) context.BindContext(root);
                 if (consumer is ITextScaleListener listener) textScale.Register(listener);
             }
+        }
+
+        static GameBootstrapper ResolveBootstrapper(GameBootstrapper configured)
+        {
+            var active = GameBootstrapper.Active;
+            return BootstrapperResolver.Resolve(
+                configured != null && !configured.IsDuplicate ? configured : null,
+                active != null && !active.IsDuplicate ? active : null);
         }
 
         void OnDestroy() => textScale?.Dispose();

@@ -16,6 +16,9 @@ namespace TrabajoSocial.Presentation.Interaction
     {
         [SerializeField] ToolKind toolKind = ToolKind.Phone;
         public ToolKind Kind => toolKind;
+        protected override string NoActionsMessage => toolKind == ToolKind.Phone
+            ? "Aún no tienes a quién llamar. Revisa la carpeta médica y habla con Elena."
+            : base.NoActionsMessage;
 
         protected override IReadOnlyList<ActionAvailability> GetEntries()
         {
