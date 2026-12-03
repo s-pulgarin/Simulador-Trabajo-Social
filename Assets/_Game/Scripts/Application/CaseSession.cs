@@ -31,6 +31,17 @@ namespace TrabajoSocial.Application
             Register<PerformActionCommand>(PerformAction, ValidateAction);
             new DialogueCommands(conditions).Register(this);
             new DossierCommands(conditions).Register(this);
+            Register<BeginClosingCommand>((command, context) =>
+                context.Draft.TransitionTo(CaseStatus.Closing));
+            Register<SubmitReportCommand>((command, context) =>
+            {
+                if (!string.IsNullOrEmpty(context.Before.ActiveDialogueId))
+                    throw new InvalidOperationException("DialogueActive");
+                context.Draft.FinalReport = context.Draft.ReportDraft.Freeze();
+                if (context.Draft.Status == CaseStatus.Active)
+                    context.Draft.TransitionTo(CaseStatus.Closing);
+                context.Draft.TransitionTo(CaseStatus.Finished);
+            });
         }
         public void Register<T>(Action<T, CommandContext> handler, Action<T,
             CaseSnapshot> validate = null) where T:ICaseCommand
@@ -79,7 +90,8 @@ namespace TrabajoSocial.Application
             if(executing)return new CommandResult(false, "CommandInProgress", GetSnapshot());
             if (state.Status != CaseStatus.Active && !(state.Status == CaseStatus.Closing &&
                 (command is IDossierCommand || command is EndDialogueCommand ||
-                command is SelectChoiceCommand))) return new CommandResult(false, "CaseNotActive", GetSnapshot());
+                command is SelectChoiceCommand || command is SubmitReportCommand)))
+                return new CommandResult(false, "CaseNotActive", GetSnapshot());
             if(command==null||!handlers.TryGetValue(command.GetType(),
                 out var handler))return new CommandResult(false, "UnknownCommand", GetSnapshot());
             executing=true;

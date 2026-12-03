@@ -176,7 +176,8 @@ namespace TrabajoSocial.Application
         static string Describe(ConditionDef condition)
         {
             if (condition.anyOf.Count > 0) return (condition.negate ? "NOT " : "") + "(" + string.Join(" OR ",
-                condition.anyOf.Select(Describe)) + ")";
+                condition.anyOf.Select(x => (x.negate ? "NOT " : "") +
+                    (string.IsNullOrEmpty(x.targetId) ? x.op : x.targetId))) + ")";
             return string.IsNullOrEmpty(condition.targetId) ? condition.op : condition.targetId;
         }
     }

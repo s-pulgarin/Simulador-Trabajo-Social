@@ -47,12 +47,30 @@ namespace TrabajoSocial.Tests
         }
 
         [Test]
-        public void JsonUtilityDeserializesThreeNestedAnyOfGroups()
+        public void JsonUtilityDeserializesOneAnyOfGroupWithThreeItems()
         {
             var json = NestedAnyOfJson();
             var direct = JsonUtility.FromJson<CaseDefinition>(json);
             AssertNestedTree(direct);
             AssertNestedTree(Load(json));
+        }
+
+        [Test]
+        public void NestedOrIsRejectedWithItemPath()
+        {
+            var json = NestedAnyOfJson().Replace("\"op\":\"timeAtLeast\",\"valueInt\":0",
+                "\"anyOf\":[{\"op\":\"hasFact\",\"targetId\":\"FIXTURE_FACT\"}]");
+            var exception = Assert.Throws<CaseContentException>(() => Load(json));
+            Assert.That(exception.Diagnostics.Any(d => d.Path.EndsWith(".anyOf[1].anyOf")), Is.True);
+        }
+
+        [Test]
+        public void OrItemRequiresItsIntegerArgument()
+        {
+            var json = NestedAnyOfJson().Replace(
+                "\"op\":\"timeAtLeast\",\"valueInt\":0", "\"op\":\"timeAtLeast\"");
+            var exception = Assert.Throws<CaseContentException>(() => Load(json));
+            Assert.That(exception.Diagnostics.Any(d => d.Path.EndsWith(".anyOf[1].valueInt")), Is.True);
         }
 
         [Test]
@@ -146,7 +164,10 @@ namespace TrabajoSocial.Tests
             var json = JsonUtility.ToJson(FixtureCaseFactory.Create());
             var actionStart = json.IndexOf("\"actions\":", StringComparison.Ordinal);
             var conditionsStart = json.IndexOf("\"conditions\":[]", actionStart, StringComparison.Ordinal);
-            const string tree = "\"conditions\":[{\"negate\":true,\"anyOf\":[{\"anyOf\":[{\"anyOf\":[{\"op\":\"hasFact\",\"targetId\":\"FIXTURE_FACT\"}]}]}]}]";
+            const string tree = "\"conditions\":[{\"negate\":true,\"anyOf\":[" +
+                "{\"op\":\"hasFact\",\"targetId\":\"FIXTURE_FACT\"}," +
+                "{\"op\":\"timeAtLeast\",\"valueInt\":0}," +
+                "{\"op\":\"hasFact\",\"targetId\":\"FIXTURE_FACT\"}]}]";
             return json.Substring(0, conditionsStart) + tree + json.Substring(conditionsStart + "\"conditions\":[]".Length);
         }
 
@@ -154,7 +175,8 @@ namespace TrabajoSocial.Tests
         {
             var root = definition.actions[0].conditions[0];
             Assert.That(root.negate, Is.True);
-            var leaf = root.anyOf[0].anyOf[0].anyOf[0];
+            Assert.That(root.anyOf.Count, Is.EqualTo(3));
+            var leaf = root.anyOf[0];
             Assert.That(leaf.op, Is.EqualTo(ConditionOps.HasFact));
             Assert.That(leaf.targetId, Is.EqualTo("FIXTURE_FACT"));
         }

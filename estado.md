@@ -15,8 +15,8 @@ Principio: ruta vertical jugable cuanto antes; decorado al final.
 | 1 | P0-a: DTOs, `ICaseRepository`/`JsonCaseRepository`, `ContentValidator`, fixture mínimo | Codex | **hecho**: 53 tests EditMode OK (Unity 6000.6) |
 | 2 | P0-b: `CaseState`, `CaseSession`, comandos, `ConditionEvaluator`, `EffectApplier`, `CaseClock`, `ActionService` | Codex | **hecho**: 69 tests OK |
 | 3 | P0-c: `DialogueService`, `ActionService` (confianza, onceKey, costes) | Codex | **hecho**: 88 tests OK |
-| 4 | P0-d: `DossierService`, compromisos/recursos | Codex | **hecho** (B3); `EvaluationService` en B4 |
-| 5 | Tests EditMode de P0 (carga, tiempo, deduplicación, rutas favorable/parcial/insuficiente con fixture) | Codex → Claude ejecuta | pendiente |
+| 4 | P0-d: `DossierService`, compromisos/recursos, cierre, `EvaluationService`, reinicio | Codex | **hecho** (B3+B4) |
+| 5 | Tests EditMode de P0 (carga, tiempo, deduplicación, 3 rutas con fixture) | Codex → Claude ejecuta | **hecho**: 97/97 OK, consola sin errores |
 | 6 | P1-a: `GameBootstrapper`, jugador 1ª persona, `Interactor`/`IInteractable` | Codex + MCP | pendiente |
 | 7 | P1-b: UI (HUD, diálogo, expediente, informe, resultados, pausa, menú, advertencia) como prefabs TMP con scroll | Codex (presenters) + MCP (prefabs) | pendiente |
 | 8 | P1-c: escenas Hospital y Vivienda con primitivas/ProBuilder, teléfono, computador, transición | MCP | pendiente |
@@ -47,5 +47,9 @@ Alcance fijo: no recortar escenas ni mecánicas sin consultar.
 - `reportContains` acepta ids de hechos, riesgos, compromisos o recursos; los seguimientos (`followUpIds`) no tienen catálogo propio aún (pendiente de contrato).
 - Codex limita sus ejecuciones a ~15 min: delegar bloques medianos.
 
+## Contrato JSON (para el guion)
+- Documentación: `docs/Contrato_JSON_v1.md`. Ejemplo válido ficticio: `Assets/_Game/Content/Case01/case_EJEMPLO_CONTRATO.json` (cargado y jugado de punta a punta en un test).
+- Cambios respecto a la Arquitectura §6: `anyOf` de un solo nivel (`AnyOfItemDef`, sin anidar; Unity no admite DTO recursivos sin errores), `followUps` (catálogo), `risks[].unlockConditions`, `characters[].role`, `recommendations`, `criticalRules`, `commitments[].requirements`, `moveToLocationId`.
+
 ## Próxima tarea
-Bloque 0 (estructura y asmdefs) y bloque 1 (DTOs + repositorio + validador + fixture).
+P1-a: `GameBootstrapper`, jugador primera persona e `Interactor`; después presenters/UI (menú, HUD, diálogo, expediente, informe, resultados, pausa) y escenas Hospital y Vivienda independientes.

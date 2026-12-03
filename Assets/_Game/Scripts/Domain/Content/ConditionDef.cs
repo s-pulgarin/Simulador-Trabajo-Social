@@ -11,6 +11,6 @@ namespace TrabajoSocial.Domain
         public int valueInt;
         public string valueString = string.Empty;
         public bool negate;
-        public List<ConditionDef> anyOf = new List<ConditionDef>();
+        public List<AnyOfItemDef> anyOf = new List<AnyOfItemDef>();
     }
 }

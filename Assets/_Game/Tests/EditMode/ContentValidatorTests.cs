@@ -146,7 +146,7 @@ namespace TrabajoSocial.Tests
         public void NestedOrValidatesEveryChildAndRejectsMixedOp()
         {
             var group = new ConditionDef();
-            group.anyOf.Add(new ConditionDef { op = ConditionOps.HasFact, targetId = "FIXTURE_MISSING" });
+            group.anyOf.Add(new AnyOfItemDef { op = ConditionOps.HasFact, targetId = "FIXTURE_MISSING" });
             definition.actions[0].conditions.Add(group);
             ErrorAt("actions[INV03].conditions[0].anyOf[0].targetId");
             group.op = ConditionOps.HasFact;

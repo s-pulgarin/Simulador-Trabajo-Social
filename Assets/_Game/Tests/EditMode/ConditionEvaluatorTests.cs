@@ -35,7 +35,14 @@ namespace TrabajoSocial.Tests
             Assert.That(evaluator.AreAllMet(conditions, snapshot), Is.True);
             Assert.That(evaluator.AreAllMet(new List<ConditionDef>(), snapshot), Is.True);
             var missing = new ConditionDef { op = ConditionOps.HasFact, targetId = "FIXTURE_MISSING" };
-            var group = new ConditionDef { anyOf = new List<ConditionDef> { missing, conditions[0] } };
+            var group = new ConditionDef
+            {
+                anyOf = new List<AnyOfItemDef>
+                {
+                    new AnyOfItemDef { op = missing.op, targetId = missing.targetId },
+                    new AnyOfItemDef { op = conditions[0].op, targetId = conditions[0].targetId }
+                }
+            };
             Assert.That(evaluator.IsMet(group, snapshot), Is.True);
             group.negate = true;
             Assert.That(evaluator.IsMet(group, snapshot), Is.False);

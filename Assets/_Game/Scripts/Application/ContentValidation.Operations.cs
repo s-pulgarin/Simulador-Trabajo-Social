@@ -5,10 +5,9 @@ namespace TrabajoSocial.Application
 {
     internal sealed partial class ContentValidation
     {
-        private void Conditions(List<ConditionDef> conditions, string path, int depth = 0)
+        private void Conditions(List<ConditionDef> conditions, string path)
         {
             if (conditions == null) { Error(path, "List is null."); return; }
-            if (depth > 64) { Error(path, "Condition nesting exceeds 64 levels."); return; }
             for (var i = 0; i < conditions.Count; i++)
             {
                 var condition = conditions[i];
@@ -18,7 +17,13 @@ namespace TrabajoSocial.Application
                 if (condition.anyOf.Count > 0)
                 {
                     if (!string.IsNullOrEmpty(condition.op)) Error(p + ".op", "OR group must have empty op.");
-                    Conditions(condition.anyOf, p + ".anyOf", depth + 1);
+                    for (var j = 0; j < condition.anyOf.Count; j++)
+                    {
+                        var item = condition.anyOf[j];
+                        var itemPath = p + $".anyOf[{j}]";
+                        if (item == null) Error(itemPath, "Condition is null.");
+                        else Operation(item.op, false, item.targetId, item.valueInt, item.valueString, itemPath);
+                    }
                 }
                 else Operation(condition.op, false, condition.targetId, condition.valueInt, condition.valueString, p);
             }

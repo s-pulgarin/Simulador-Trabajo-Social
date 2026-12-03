@@ -33,7 +33,11 @@ namespace TrabajoSocial.Domain
         public bool IsMet(ConditionDef c, CaseSnapshot s)
         {
             bool result;
-            if(c.anyOf.Count>0)result=c.anyOf.Any(x=>IsMet(x, s));
+            if(c.anyOf.Count>0)result=c.anyOf.Any(x=>IsMet(new ConditionDef
+            {
+                op = x.op, targetId = x.targetId, valueInt = x.valueInt,
+                valueString = x.valueString, negate = x.negate
+            }, s));
             else if(handlers.TryGetValue(c.op, out var h))result=h(c, s);
             else throw new InvalidOperationException("Unknown condition operation: "+c.op);
             return c.negate?!result:result;

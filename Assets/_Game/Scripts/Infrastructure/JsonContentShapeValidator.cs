@@ -55,7 +55,9 @@ namespace TrabajoSocial.Infrastructure
                 if (obj.TryGetValue(field.Name, StringComparison.Ordinal, out var value))
                     Check(value, field.FieldType, path == "$" ? field.Name : path + "." + field.Name, diagnostics);
             }
-            if (type == typeof(ConditionDef) || type == typeof(EffectDef))
+            if (type == typeof(AnyOfItemDef) && obj["anyOf"] != null)
+                Error(path + ".anyOf", "Nested OR groups are not supported; use setFlag.", diagnostics);
+            if (type == typeof(ConditionDef) || type == typeof(AnyOfItemDef) || type == typeof(EffectDef))
             {
                 var opToken = obj["op"];
                 var op = opToken?.Type == JTokenType.String ? (string)opToken : null;

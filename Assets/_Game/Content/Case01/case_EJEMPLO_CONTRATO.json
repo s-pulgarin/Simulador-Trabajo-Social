@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "id": "FIXTURE_EJEMPLO_CONTRATO",
+  "title": "EJEMPLO DE CONTRATO - no es contenido final",
+  "startMinuteOfDay": 480,
+  "durationMinutes": 480,
+  "startLocationId": "hospital",
+  "locations": [
+    {"id":"hospital","name":"[EJEMPLO] Hospital"},
+    {"id":"vivienda","name":"[EJEMPLO] Vivienda"}
+  ],
+  "characters": [
+    {"id":"P_A","name":"[EJEMPLO] Alba","initialTrust":50,"role":"[EJEMPLO] Persona entrevistada"},
+    {"id":"P_B","name":"[EJEMPLO] Bruno","initialTrust":40},
+    {"id":"P_C","name":"[EJEMPLO] Celia","initialTrust":60}
+  ],
+  "facts": [
+    {"id":"F_T","text":"[EJEMPLO] Testimonio ficticio","sourceId":"P_A","kind":"testimony"},
+    {"id":"F_O","text":"[EJEMPLO] Observación ficticia","sourceId":"P_B","kind":"observation"},
+    {"id":"F_R","text":"[EJEMPLO] Registro ficticio","sourceId":"record","kind":"record"}
+  ],
+  "actions": [
+    {"id":"INV01","title":"[EJEMPLO] Entrevistar","locationId":"hospital","costMinutes":20,
+     "repeatable":true,"dialogueId":"D_INICIO"},
+    {"id":"INV02","title":"[EJEMPLO] Consultar registro","locationId":"hospital","costMinutes":10,
+     "conditions":[{"op":"hasFact","targetId":"F_T"}],
+     "effects":[{"op":"addFact","targetId":"F_R"},{"op":"setFlag","targetId":"revisado","valueString":"si"}]},
+    {"id":"INV03","title":"[EJEMPLO] Ir a vivienda","locationId":"hospital","costMinutes":30,
+     "repeatable":true,"moveToLocationId":"vivienda",
+     "conditions":[{"anyOf":[{"op":"hasFact","targetId":"F_T"},{"op":"hasFact","targetId":"F_R"}]}]},
+    {"id":"INV04","title":"[EJEMPLO] Volver","locationId":"vivienda","costMinutes":30,
+     "repeatable":true,"moveToLocationId":"hospital"},
+    {"id":"INV05","title":"[EJEMPLO] Observar","locationId":"vivienda","costMinutes":10,
+     "effects":[{"op":"addFact","targetId":"F_O"}]},
+    {"id":"INT01","title":"[EJEMPLO] Confirmar apoyos","locationId":"hospital","costMinutes":15,
+     "conditions":[{"op":"hasFact","targetId":"F_T"},{"op":"flagEquals","targetId":"bloqueado","valueString":"si","negate":true}],
+     "effects":[{"op":"setCommitmentStatus","targetId":"C_A","valueString":"confirmed"},
+                {"op":"setCommitmentStatus","targetId":"C_B","valueString":"confirmed"},
+                {"op":"setResourceStatus","targetId":"RE_APOYO","valueString":"confirmed"}]}
+  ],
+  "dialogues": [{"id":"D_INICIO","characterId":"P_A","entryNodeId":"E_TEMAS","nodes":[
+    {"id":"E_TEMAS","text":"[EJEMPLO] Elija un tema","choices":[
+      {"id":"Q_HECHO","text":"[EJEMPLO] Situación","nextNodeId":"E_HECHO","onceKey":"ONCE_HECHO",
+       "effects":[{"op":"addFact","targetId":"F_T"},{"op":"changeTrust","targetId":"P_A","valueInt":5}]},
+      {"id":"Q_PREF","text":"[EJEMPLO] Preferencia","nextNodeId":"E_PREF",
+       "effects":[{"op":"setPreference","targetId":"consulta","valueString":"si","onceKey":"ONCE_PREF"}]},
+      {"id":"Q_SALIR","text":"[EJEMPLO] Terminar","endDialogue":true}]},
+    {"id":"E_HECHO","text":"[EJEMPLO] Respuesta ficticia","choices":[
+      {"id":"Q_VOLVER_H","text":"[EJEMPLO] Volver a temas","nextNodeId":"E_TEMAS"},
+      {"id":"Q_FIN_H","text":"[EJEMPLO] Terminar","endDialogue":true}]},
+    {"id":"E_PREF","text":"[EJEMPLO] Preferencia ficticia","choices":[
+      {"id":"Q_VOLVER_P","text":"[EJEMPLO] Volver a temas","nextNodeId":"E_TEMAS"},
+      {"id":"Q_FIN_P","text":"[EJEMPLO] Terminar","endDialogue":true}]}
+  ]}],
+  "commitments": [
+    {"id":"C_A","actorId":"P_B","task":"[EJEMPLO] Tarea A","initialStatus":"pending","beneficiaryIds":["P_A"]},
+    {"id":"C_B","actorId":"P_C","task":"[EJEMPLO] Tarea B","initialStatus":"conditional",
+     "requirements":[{"op":"hasFact","targetId":"F_T"}],"beneficiaryIds":["P_A","P_B"]}
+  ],
+  "resources":[{"id":"RE_APOYO","name":"[EJEMPLO] Recurso","initialStatus":"pending"}],
+  "events":[{"id":"EV_AVISO","atElapsedMinute":25,"text":"[EJEMPLO] Aviso temporal",
+             "effects":[{"op":"setFlag","targetId":"aviso","valueString":"si"}]}],
+  "risks":[{"id":"R_A","label":"[EJEMPLO] Riesgo A"},
+           {"id":"R_B","label":"[EJEMPLO] Riesgo B","unlockConditions":[{"op":"hasFact","targetId":"F_O"}]}],
+  "followUps":[{"id":"S_A","label":"[EJEMPLO] Seguimiento Alba"},
+               {"id":"S_B","label":"[EJEMPLO] Seguimiento Bruno"}],
+  "recommendations":[{"id":"REC_PLAN","label":"[EJEMPLO] Plan ficticio"}],
+  "rubric":[
+    {"dimensionId":"safety","rules":[
+      {"conditions":[{"op":"reportContains","targetId":"R_A"}],"result":"satisfactory","feedback":"[EJEMPLO] Riesgo incluido"},
+      {"result":"insufficient","feedback":"[EJEMPLO] Falta riesgo"}]},
+    {"dimensionId":"care","rules":[
+      {"conditions":[{"op":"reportContains","targetId":"C_B"},{"op":"commitmentStatus","targetId":"C_B","valueString":"confirmed"}],"result":"satisfactory","feedback":"[EJEMPLO] Apoyo incluido"},
+      {"result":"partial","feedback":"[EJEMPLO] Falta apoyo"}]},
+    {"dimensionId":"autonomy","rules":[
+      {"conditions":[{"op":"preferenceEquals","targetId":"consulta","valueString":"si"}],"result":"satisfactory","feedback":"[EJEMPLO] Preferencia consultada"},
+      {"result":"partial","feedback":"[EJEMPLO] Falta consulta"}]},
+    {"dimensionId":"analysis","rules":[
+      {"conditions":[{"op":"reportContains","targetId":"F_T"}],"result":"satisfactory","feedback":"[EJEMPLO] Evidencia incluida"},
+      {"result":"partial","feedback":"[EJEMPLO] Falta evidencia"}]},
+    {"dimensionId":"intervention","rules":[
+      {"conditions":[{"op":"reportContains","targetId":"S_A"},{"op":"reportContains","targetId":"S_B"}],"result":"satisfactory","feedback":"[EJEMPLO] Seguimientos incluidos"},
+      {"result":"partial","feedback":"[EJEMPLO] Faltan seguimientos"}]}
+  ],
+  "criticalRules":[{"id":"CR_OMISION","conditions":[{"op":"reportContains","targetId":"R_A","negate":true}],
+                    "feedback":"[EJEMPLO] Omisión crítica ficticia"}]
+}
