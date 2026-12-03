@@ -63,8 +63,9 @@ namespace TrabajoSocial.Editor.Art
                 {
                     var anchor = HospitalArtGeometry.Group("Prop_" + item.id, props);
                     anchor.position = item.Position;
-                    var instance = HospitalArtGeometry.Instantiate(item.asset, anchor, "Visual",
-                        item.Position, item.Rotation, item.scale);
+                    var instance = string.IsNullOrEmpty(item.asset) ? HospitalArtDetails.Build(item, anchor) :
+                        HospitalArtGeometry.Instantiate(item.asset, anchor, "Visual",
+                            item.Position, item.Rotation, item.scale);
                     HospitalArtMaterials.FinishBoard(item, instance);
                     if (item.collider != "none")
                     {
@@ -290,6 +291,7 @@ namespace TrabajoSocial.Editor.Art
             tmp.alignment = TextAlignmentOptions.Center;
             tmp.color = Color.white;
             tmp.rectTransform.sizeDelta = new Vector2(2.35f, 0.28f);
+            sign.localScale = item.scale;
         }
 
         static void DiagnoseShaders(Transform root)

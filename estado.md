@@ -105,3 +105,7 @@ Corregir asignación de catálogo en el constructor; prueba manual completa Main
 - Pruebas: 365 EditMode y 4 PlayMode (recorrido físico por pasillo y vanos) en verde.
 - Pendiente/visual: pizarra de oficina se ve como losa gris; recepcionista mira hacia la pared (orientarla al acceso); pies de Elena asoman junto a las barandillas; iluminación y decoración básicas; sin Idle animado en runtime (poses horneadas). Vivienda NO construida.
 - Próxima tarea: revisión visual del usuario del hospital; luego vivienda.
+
+### Corrección visual breve del hospital (aprobada por el usuario)
+- Estética, combinación de assets y paleta APROBADAS. Recepcionista orientada al jugador con decoración y cartel; Elena con pies sobre el colchón; oficina con repisa, cuadro/cartel, documentos y pizarra blanca (sin computador); médico con >=0,8 m libres.
+- Pruebas: 370 EditMode y 4 PlayMode en verde. Animaciones, iluminación definitiva y pulido: tras construir ambos escenarios. Vivienda: NO construida (el usuario define distribución y ambientación).

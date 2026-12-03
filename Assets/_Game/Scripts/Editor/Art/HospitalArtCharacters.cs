@@ -36,6 +36,19 @@ namespace TrabajoSocial.Editor.Art
             }
             animator = null;
             RelaxArms(model, animator);
+            if (item.characterIndex == 4)
+            {
+                var facing = HospitalArtPose.FaceForward(model);
+                var entrance = layout.elements.Single(candidate => candidate.type == "passage" &&
+                    candidate.room == item.room);
+                var target = entrance.Position - item.Position;
+                target.y = 0f;
+                if (Vector3.Angle(facing, target) > 15f)
+                {
+                    throw new InvalidOperationException("Recepcionista: la cara no apunta al vano; revisar yaw.");
+                }
+                Debug.Log("Recepcionista: forward facial=" + facing.ToString("F3") + "; yaw=" + item.yaw);
+            }
             if (item.characterIndex == 9 && item.room == "elena_room")
             {
                 SeatElena(model, animator, item, layout, props);
@@ -160,16 +173,34 @@ namespace TrabajoSocial.Editor.Art
                 {
                     throw new InvalidOperationException("Elena: cadena incompleta " + side);
                 }
-                var elevation = -HospitalArtRules.SeatedAngles(HumanBodyBones.LeftUpperLeg).x;
-                var bend = HospitalArtRules.SeatedAngles(HumanBodyBones.LeftLowerLeg).x;
-                Aim(model, thigh, knee, HospitalArtPose.LegDirection(elevation));
-                Aim(model, knee, foot, HospitalArtPose.LegDirection(elevation + bend));
+                var axis = bedItem.Rotation * Vector3.forward;
+                var thighDirection = axis + Vector3.up * 0.04f;
+                var shinDirection = axis + Vector3.up * 0.02f;
+                Aim(model, thigh, knee, model.transform.InverseTransformDirection(thighDirection));
+                Aim(model, knee, foot, model.transform.InverseTransformDirection(shinDirection));
+                var toes = HospitalArtPose.FindBone(model.transform, side + "ToeBase");
+                if (toes == null)
+                {
+                    throw new InvalidOperationException("Elena: falta pie completo " + side);
+                }
+                Aim(model, foot, toes, model.transform.InverseTransformDirection(axis));
                 Aim(model, arm, elbow, new Vector3(left ? -0.08f : 0.08f, -1f, 0.25f));
                 Aim(model, elbow, hand, new Vector3(left ? 0.25f : -0.25f, 0.05f, 1f));
             }
             model.transform.position += seat - hips.position;
             RefreshSkinBounds(model);
-            var bounds = HospitalArtGeometry.Bounds(model);
+            HospitalArtPose.FitOnBed(model, bed, mattress);
+            RefreshSkinBounds(model);
+            var bounds = HospitalArtPose.PosedBounds(model);
+            var bedBounds = HospitalArtGeometry.Bounds(bed);
+            HospitalArtPose.ValidateBedBounds(bounds, bedBounds, mattress);
+            var anchor = model.transform.parent;
+            anchor.position = new Vector3(hips.position.x, item.y, hips.position.z);
+            model.transform.position += item.Position - anchor.position;
+            // Conservar la posición visual al trasladar el anclaje funcional a la pelvis real.
+            RefreshSkinBounds(model);
+            bounds = HospitalArtPose.PosedBounds(model);
+            HospitalArtPose.ValidateBedBounds(bounds, bedBounds, mattress);
             var room = layout.rooms.Single(candidate => candidate.id == "elena_room");
             var head = Bone(model, animator, HumanBodyBones.Head, "Head");
             if (head == null || !room.Contains(head.position.x, head.position.z, 0.2f))
@@ -181,6 +212,16 @@ namespace TrabajoSocial.Editor.Art
                 (hips.position.y - mattress).ToString("F3") + "; cabeza y=" + head.position.y.ToString("F3") +
                 "; Renderer.bounds=" + bounds.ToString("F3") + "; altura cabeza bounds=" +
                 bounds.max.y.ToString("F3") + "; margen de pared >=0.2 m; asiento tomado del layout.");
+            Debug.Log("Elena K6: margen lateral/pie mínimo=" + HospitalArtPose.BedMargin(bounds, bedBounds)
+                .ToString("F3") + "; cuerpo/pies sobre colchón=" + (bounds.min.y - mattress).ToString("F3") +
+                "; ninguna parte sobresale; bounds cuerpo=" + bounds.ToString("F3"));
+            foreach (var side in new[] { "Left", "Right" })
+            {
+                var foot = HospitalArtPose.FindBone(model.transform, side + "Foot");
+                var toes = HospitalArtPose.FindBone(model.transform, side + "ToeBase");
+                Debug.Log("Elena K6 " + side + ": pie=" + foot.position.ToString("F3") +
+                    "; dedos=" + toes.position.ToString("F3") + "; colchón=" + mattress.ToString("F3"));
+            }
         }
     }
 }

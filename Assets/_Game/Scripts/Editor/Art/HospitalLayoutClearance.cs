@@ -34,6 +34,37 @@ namespace TrabajoSocial.Editor.Art
                     Check(layout, item, InteractionBounds(item), "anclaje", errors);
                 }
             }
+            errors.AddRange(ValidateDoctorSpace(layout));
+            return errors;
+        }
+
+        public static float PropDistance(HospitalElementData person, HospitalElementData prop)
+        {
+            var size = prop.WorldSize;
+            var dx = Mathf.Max(0f, Mathf.Abs(person.x - prop.x) - size.x / 2f);
+            var dz = Mathf.Max(0f, Mathf.Abs(person.z - prop.z) - size.z / 2f);
+            return new Vector2(dx, dz).magnitude;
+        }
+
+        public static List<string> ValidateDoctorSpace(HospitalLayoutData layout)
+        {
+            var errors = new List<string>();
+            var doctor = layout.elements.SingleOrDefault(item => item.anchorKey == "Npc_doctor");
+            if (doctor == null)
+            {
+                return errors;
+            }
+            foreach (var prop in layout.elements.Where(item => item.room == doctor.room &&
+                item.type == "prop" && item.WorldSize.y > 0.3f))
+            {
+                var minimum = prop.asset.EndsWith("/SM_LPI_Office_Desk_01.prefab") ? 0.6f : 0.8f;
+                var distance = PropDistance(doctor, prop);
+                if (distance < minimum - 0.001f)
+                {
+                    errors.Add(doctor.id + ": espacio médico insuficiente ante " + prop.id +
+                        " (" + distance.ToString("F3") + " m)");
+                }
+            }
             return errors;
         }
 

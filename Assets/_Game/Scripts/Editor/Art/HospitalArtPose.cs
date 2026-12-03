@@ -7,6 +7,95 @@ namespace TrabajoSocial.Editor.Art
 {
     public static class HospitalArtPose
     {
+        public static Vector3 FaceForward(GameObject model)
+        {
+            var head = FindBone(model.transform, "Head");
+            var eyes = model.GetComponentsInChildren<Transform>(true)
+                .Where(item => item.name.IndexOf("Eye", StringComparison.OrdinalIgnoreCase) >= 0 &&
+                    item.GetComponent<Renderer>() != null).ToArray();
+            if (head == null || eyes.Length == 0)
+            {
+                throw new InvalidOperationException(model.name + ": no se puede medir el forward facial.");
+            }
+            var center = eyes.Aggregate(Vector3.zero, (sum, eye) => sum + eye.position) / eyes.Length;
+            var direction = center - head.position;
+            direction.y = 0f;
+            return direction.normalized;
+        }
+
+        public static float BedMargin(Bounds body, Bounds bed)
+        {
+            return Mathf.Min(body.min.x - bed.min.x, bed.max.x - body.max.x,
+                body.min.z - bed.min.z, bed.max.z - body.max.z);
+        }
+
+        public static Bounds PosedBounds(GameObject model)
+        {
+            var result = new Bounds();
+            var first = true;
+            foreach (var renderer in model.GetComponentsInChildren<Renderer>(true))
+            {
+                if (renderer is SkinnedMeshRenderer skin)
+                {
+                    var mesh = new Mesh();
+                    try
+                    {
+                        skin.BakeMesh(mesh);
+                        foreach (var vertex in mesh.vertices)
+                        {
+                            var point = skin.transform.TransformPoint(vertex);
+                            if (first)
+                            {
+                                result = new Bounds(point, Vector3.zero);
+                                first = false;
+                            }
+                            result.Encapsulate(point);
+                        }
+                    }
+                    finally
+                    {
+                        UnityEngine.Object.DestroyImmediate(mesh);
+                    }
+                }
+                else
+                {
+                    if (first)
+                    {
+                        result = renderer.bounds;
+                        first = false;
+                    }
+                    result.Encapsulate(renderer.bounds);
+                }
+            }
+            return result;
+        }
+
+        public static void ValidateBedBounds(Bounds body, Bounds bed, float mattress)
+        {
+            if (BedMargin(body, bed) < 0.019f || body.min.y < mattress + 0.009f)
+            {
+                throw new InvalidOperationException("Elena: cuerpo/pies fuera de cama o bajo colchón. " +
+                    "Cuerpo=" + body + "; cama=" + bed + "; colchón=" + mattress);
+            }
+        }
+
+        public static void FitOnBed(GameObject model, GameObject bed, float mattress)
+        {
+            var body = PosedBounds(model);
+            var limits = HospitalArtGeometry.Bounds(bed);
+            const float margin = 0.02f;
+            if (body.size.x > limits.size.x - margin * 2f || body.size.z > limits.size.z - margin * 2f)
+            {
+                throw new InvalidOperationException("Elena: pose demasiado ancha/larga para la cama.");
+            }
+            var x = Mathf.Clamp(body.center.x, limits.min.x + body.extents.x + margin,
+                limits.max.x - body.extents.x - margin);
+            var z = Mathf.Clamp(body.center.z, limits.min.z + body.extents.z + margin,
+                limits.max.z - body.extents.z - margin);
+            model.transform.position += new Vector3(x - body.center.x,
+                Mathf.Max(0f, mattress + 0.01f - body.min.y), z - body.center.z);
+        }
+
         public static Vector3 LegDirection(float elevation)
         {
             var radians = elevation * Mathf.Deg2Rad;

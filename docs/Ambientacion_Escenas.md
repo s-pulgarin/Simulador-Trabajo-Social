@@ -1,5 +1,7 @@
 # Ambientación de escenas
 
+K6: recepción orientada al vano y decorada; oficina con repisa, documentos, placa y pizarra blanca mate; médico en (15.20, 0, 4.65), a 0.80 m del escritorio; Elena extiende las piernas en el eje de la cama y valida bounds completos/pies sobre colchón (margen mínimo 0.02 m, altura mínima +0.01 m), con valores reales registrados al regenerar; pruebas EditMode pendientes de ejecución en Unity.
+
 ## Compositor de arte del hospital
 
 Con Hospital abierta en modo edición, ejecutar
