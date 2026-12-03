@@ -119,7 +119,7 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &227033045
+--- !u!1 &547405696
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -127,8 +127,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 227033047}
-  - component: {fileID: 227033046}
+  - component: {fileID: 547405698}
+  - component: {fileID: 547405697}
   m_Layer: 0
   m_Name: SettingsPresenter
   m_TagString: Untagged
@@ -136,13 +136,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &227033046
+--- !u!114 &547405697
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 227033045}
+  m_GameObject: {fileID: 547405696}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 68fb79628ec9a3a4889cb2a98a8880b5, type: 3}
@@ -150,13 +150,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: TrabajoSocial.Presentation::TrabajoSocial.Presentation.Ui.SettingsPresenter
   canvas: {fileID: 0}
   notifications: {fileID: 0}
---- !u!4 &227033047
+--- !u!4 &547405698
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 227033045}
+  m_GameObject: {fileID: 547405696}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -165,7 +165,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &301768286
+--- !u!1 &862928576
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -173,8 +173,9 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 301768288}
-  - component: {fileID: 301768287}
+  - component: {fileID: 862928578}
+  - component: {fileID: 862928577}
+  - component: {fileID: 862928579}
   m_Layer: 0
   m_Name: Directional Light
   m_TagString: Untagged
@@ -182,13 +183,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!108 &301768287
+--- !u!108 &862928577
 Light:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 301768286}
+  m_GameObject: {fileID: 862928576}
   m_Enabled: 1
   serializedVersion: 13
   m_Type: 1
@@ -247,13 +248,13 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
---- !u!4 &301768288
+--- !u!4 &862928578
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 301768286}
+  m_GameObject: {fileID: 862928576}
   serializedVersion: 2
   m_LocalRotation: {x: 0.40821794, y: -0.23456973, z: 0.10938166, w: 0.8754261}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -262,7 +263,36 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &403062537
+--- !u!114 &862928579
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 862928576}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
+--- !u!1 &1583548910
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -270,9 +300,68 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 403062540}
-  - component: {fileID: 403062539}
-  - component: {fileID: 403062538}
+  - component: {fileID: 1583548912}
+  - component: {fileID: 1583548911}
+  m_Layer: 0
+  m_Name: Bootstrapper
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1583548911
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1583548910}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 222a876b59361b248892bb9d0734e488, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TrabajoSocial.Presentation::TrabajoSocial.Presentation.Composition.GameBootstrapper
+  catalog: {fileID: 11400000, guid: 126143919b020b04b9282d1c0e99b3ca, type: 2}
+  caseId: FIXTURE_EJEMPLO_CONTRATO
+  menuScene: MainMenu
+  hospitalScene: Hospital
+  homeScene: Home
+  settings:
+    volume: 1
+    textSize: 24
+  locationRoutes:
+  - locationId: hospital
+    sceneName: Hospital
+    spawnPointId: spawn:hospital
+  - locationId: vivienda
+    sceneName: Home
+    spawnPointId: spawn:vivienda
+--- !u!4 &1583548912
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1583548910}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1605133865
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1605133868}
+  - component: {fileID: 1605133867}
+  - component: {fileID: 1605133866}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: Untagged
@@ -280,21 +369,21 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!81 &403062538
+--- !u!81 &1605133866
 AudioListener:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 403062537}
+  m_GameObject: {fileID: 1605133865}
   m_Enabled: 1
---- !u!20 &403062539
+--- !u!20 &1605133867
 Camera:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 403062537}
+  m_GameObject: {fileID: 1605133865}
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 1
@@ -339,13 +428,13 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
---- !u!4 &403062540
+--- !u!4 &1605133868
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 403062537}
+  m_GameObject: {fileID: 1605133865}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -354,7 +443,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &991731485
+--- !u!1 &1922988552
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -362,67 +451,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 991731487}
-  - component: {fileID: 991731486}
-  m_Layer: 0
-  m_Name: Bootstrapper
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &991731486
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 991731485}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 222a876b59361b248892bb9d0734e488, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: TrabajoSocial.Presentation::TrabajoSocial.Presentation.Composition.GameBootstrapper
-  catalog: {fileID: 0}
-  caseId: FIXTURE_EJEMPLO_CONTRATO
-  menuScene: MainMenu
-  hospitalScene: Hospital
-  homeScene: Home
-  settings:
-    volume: 1
-    textSize: 24
-  locationRoutes:
-  - locationId: hospital
-    sceneName: Hospital
-    spawnPointId: spawn:hospital
-  - locationId: vivienda
-    sceneName: Home
-    spawnPointId: spawn:vivienda
---- !u!4 &991731487
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 991731485}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1223522974
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1223522976}
-  - component: {fileID: 1223522975}
+  - component: {fileID: 1922988554}
+  - component: {fileID: 1922988553}
   m_Layer: 0
   m_Name: MainMenuPresenter
   m_TagString: Untagged
@@ -430,13 +460,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1223522975
+--- !u!114 &1922988553
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1223522974}
+  m_GameObject: {fileID: 1922988552}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 64cbef47489f8ec4c98393e3f19b351f, type: 3}
@@ -444,15 +474,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: TrabajoSocial.Presentation::TrabajoSocial.Presentation.Ui.MainMenuPresenter
   canvas: {fileID: 0}
   notifications: {fileID: 0}
-  warning: {fileID: 1892863444}
-  settings: {fileID: 227033046}
---- !u!4 &1223522976
+  warning: {fileID: 1930913108}
+  settings: {fileID: 547405697}
+--- !u!4 &1922988554
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1223522974}
+  m_GameObject: {fileID: 1922988552}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -461,7 +491,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1892863443
+--- !u!1 &1930913107
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -469,8 +499,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1892863445}
-  - component: {fileID: 1892863444}
+  - component: {fileID: 1930913109}
+  - component: {fileID: 1930913108}
   m_Layer: 0
   m_Name: ContentWarningPresenter
   m_TagString: Untagged
@@ -478,13 +508,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1892863444
+--- !u!114 &1930913108
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1892863443}
+  m_GameObject: {fileID: 1930913107}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0cde288039cf4fe4c9c67c55db39ffa9, type: 3}
@@ -492,13 +522,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: TrabajoSocial.Presentation::TrabajoSocial.Presentation.Ui.ContentWarningPresenter
   canvas: {fileID: 0}
   notifications: {fileID: 0}
---- !u!4 &1892863445
+--- !u!4 &1930913109
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1892863443}
+  m_GameObject: {fileID: 1930913107}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -507,7 +537,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1999006012
+--- !u!1 &2073747741
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -515,8 +545,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1999006014}
-  - component: {fileID: 1999006013}
+  - component: {fileID: 2073747743}
+  - component: {fileID: 2073747742}
   m_Layer: 0
   m_Name: SceneComposer
   m_TagString: Untagged
@@ -524,23 +554,23 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1999006013
+--- !u!114 &2073747742
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1999006012}
+  m_GameObject: {fileID: 2073747741}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2f6da975dd11dcc42a9c79f981fbb313, type: 3}
   m_Name: 
   m_EditorClassIdentifier: TrabajoSocial.Presentation::TrabajoSocial.Presentation.Composition.SceneComposer
-  bootstrapper: {fileID: 991731486}
+  bootstrapper: {fileID: 1583548911}
   consumers:
-  - {fileID: 1892863444}
-  - {fileID: 227033046}
-  - {fileID: 1223522975}
+  - {fileID: 1930913108}
+  - {fileID: 547405697}
+  - {fileID: 1922988553}
   fallbackCatalog: {fileID: 0}
   fallbackCaseId: FIXTURE_EJEMPLO_CONTRATO
   fallbackRoutes:
@@ -552,13 +582,13 @@ MonoBehaviour:
     spawnPointId: spawn:vivienda
   player: {fileID: 0}
   spawnPoints: []
---- !u!4 &1999006014
+--- !u!4 &2073747743
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1999006012}
+  m_GameObject: {fileID: 2073747741}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -571,10 +601,10 @@ Transform:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 301768288}
-  - {fileID: 1999006014}
-  - {fileID: 991731487}
-  - {fileID: 403062540}
-  - {fileID: 1892863445}
-  - {fileID: 227033047}
-  - {fileID: 1223522976}
+  - {fileID: 862928578}
+  - {fileID: 2073747743}
+  - {fileID: 1583548912}
+  - {fileID: 1605133868}
+  - {fileID: 1930913109}
+  - {fileID: 547405698}
+  - {fileID: 1922988554}

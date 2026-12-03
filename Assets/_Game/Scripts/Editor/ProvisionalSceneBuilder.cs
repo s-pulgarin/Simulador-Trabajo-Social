@@ -21,7 +21,6 @@ namespace TrabajoSocial.Editor
         const string CatalogPath = "Assets/_Game/Content/Case01/CaseCatalog.asset";
         internal const string SceneFolder = "Assets/_Game/Scenes";
         const string ArtFolder = "Assets/_Game/Art/Provisional";
-        static readonly string[] SceneNames = { "MainMenu", "Hospital", "Home" };
         static bool importingTmp;
 
         [MenuItem("Tools/Trabajo Social/Build Provisional Scenes")]
@@ -61,8 +60,10 @@ namespace TrabajoSocial.Editor
                     sceneName = ProvisionalScenePlan.SceneFor(location.id),
                     spawnPointId = "spawn:" + location.id
                 }).ToList();
-                foreach (var name in SceneNames)
+                var paths = ProvisionalScenePlan.ScenePaths(SceneFolder);
+                foreach (var path in paths)
                 {
+                    var name = System.IO.Path.GetFileNameWithoutExtension(path);
                     var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
                     var light = new GameObject("Directional Light").AddComponent<Light>();
                     light.type = LightType.Directional;
@@ -94,12 +95,16 @@ namespace TrabajoSocial.Editor
                         ProvisionalWorldBuilder.Build(definition, locations, wiring, floor, wall, prop);
                     }
                     wiring.Complete();
-                    if (!EditorSceneManager.SaveScene(scene, SceneFolder + "/" + name + ".unity"))
+                    EditorSceneManager.MarkSceneDirty(scene);
+                    if (!EditorSceneManager.SaveScene(scene, path))
                         throw new InvalidOperationException("No se pudo guardar " + name);
                 }
-                var paths = SceneNames.Select(name => SceneFolder + "/" + name + ".unity").ToArray();
-                EditorBuildSettings.scenes = paths.Select(path => new EditorBuildSettingsScene(path, true))
-                    .Concat(EditorBuildSettings.scenes.Where(scene => !paths.Contains(scene.path))).ToArray();
+                EditorBuildSettings.scenes = paths.Select(path => new EditorBuildSettingsScene(path, true)).ToArray();
+                foreach (var path in paths)
+                {
+                    var saved = EditorSceneManager.OpenScene(path, OpenSceneMode.Single);
+                    VerifyScene(saved, catalog, definition.id);
+                }
                 EditorSceneManager.OpenScene(paths[0], OpenSceneMode.Single);
                 Debug.Log("Escenas provisionales reconstruidas: MainMenu, Hospital, Home. Caso: " +
                     definition.id + ". JSON: " + AssetDatabase.GetAssetPath(source));
@@ -121,7 +126,8 @@ namespace TrabajoSocial.Editor
             try
             {
                 TMP_PackageResourceImporter.ImportResources(true, false, false);
-                Debug.Log("TMP: importación silenciosa iniciada; la construcción continuará al terminar.");
+                Debug.Log("TMP importado: vuelve a ejecutar el menú. " +
+                    "Espera a que termine la importación antes de reconstruir las escenas.");
             }
             catch
             {
@@ -135,13 +141,7 @@ namespace TrabajoSocial.Editor
         {
             if (package != "TMP Essential Resources") return;
             ClearTmpCallbacks();
-            EditorApplication.delayCall += () =>
-            {
-                if (TMP_Settings.instance == null || TMP_Settings.defaultFontAsset == null ||
-                    Shader.Find("TextMeshPro/Distance Field") == null)
-                    Debug.LogError("TMP: faltan recursos esenciales después de importar.");
-                else BuildProvisionalScenes();
-            };
+            Debug.Log("TMP importado: vuelve a ejecutar el menú");
         }
 
         static void TmpFailed(string package, string error)
@@ -183,8 +183,48 @@ namespace TrabajoSocial.Editor
             entry.FindPropertyRelative("caseId").stringValue = caseId;
             entry.FindPropertyRelative("textAsset").objectReferenceValue = source;
             serialized.ApplyModifiedPropertiesWithoutUndo();
+            EditorUtility.SetDirty(catalog);
             AssetDatabase.SaveAssetIfDirty(catalog);
+            AssetDatabase.ImportAsset(CatalogPath, ImportAssetOptions.ForceSynchronousImport);
+            catalog = AssetDatabase.LoadAssetAtPath<CaseCatalog>(CatalogPath);
+            if (catalog == null || !EditorUtility.IsPersistent(catalog))
+                throw new InvalidOperationException("No persiste el catálogo en " + CatalogPath);
+            var persisted = new SerializedObject(catalog);
+            var saved = persisted.FindProperty("entries");
+            if (saved.arraySize != 1)
+                throw new InvalidOperationException("El catálogo guardado debe contener el caso: " + caseId);
+            var savedEntry = saved.GetArrayElementAtIndex(0);
+            if (savedEntry.FindPropertyRelative("caseId").stringValue != caseId ||
+                savedEntry.FindPropertyRelative("textAsset").objectReferenceValue != source)
+                throw new InvalidOperationException("El catálogo guardado no referencia el JSON del caso: " + caseId);
             return catalog;
+        }
+
+        static void VerifyScene(Scene scene, CaseCatalog catalog, string caseId)
+        {
+            var composers = scene.GetRootGameObjects()
+                .SelectMany(root => root.GetComponentsInChildren<SceneComposer>(true)).ToArray();
+            if (composers.Length != 1)
+                throw new InvalidOperationException(scene.path + ": se esperaba un SceneComposer.");
+            VerifyBinding(composers[0], "fallbackCatalog", "fallbackCaseId", catalog, caseId, scene.path);
+            if (scene.name != "MainMenu") return;
+            var roots = scene.GetRootGameObjects()
+                .SelectMany(root => root.GetComponentsInChildren<GameBootstrapper>(true)).ToArray();
+            if (roots.Length != 1)
+                throw new InvalidOperationException(scene.path + ": se esperaba un GameBootstrapper.");
+            VerifyBinding(roots[0], "catalog", "caseId", catalog, caseId, scene.path);
+        }
+
+        static void VerifyBinding(UnityEngine.Object target, string catalogField, string idField,
+            CaseCatalog catalog, string caseId, string path)
+        {
+            var serialized = new SerializedObject(target);
+            var reference = serialized.FindProperty(catalogField).objectReferenceValue;
+            if (reference == null || reference != catalog)
+                throw new InvalidOperationException(path + ": " + target.GetType().Name + "." +
+                    catalogField + " quedó nulo o no referencia " + CatalogPath);
+            if (serialized.FindProperty(idField).stringValue != caseId)
+                throw new InvalidOperationException(path + ": " + idField + " no coincide con el JSON: " + caseId);
         }
 
         static Material MaterialAsset(string name, Color color)

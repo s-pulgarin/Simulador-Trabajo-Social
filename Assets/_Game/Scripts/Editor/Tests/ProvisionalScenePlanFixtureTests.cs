@@ -6,6 +6,17 @@ namespace TrabajoSocial.Editor.Tests
 {
     public sealed class ProvisionalScenePlanFixtureTests
     {
+        [Test]
+        public void BuildIncludesOnlyTheThreePlayableScenesInOrder()
+        {
+            Assert.That(ProvisionalScenePlan.ScenePaths("FIXTURE/Scenes"), Is.EqualTo(new[]
+            {
+                "FIXTURE/Scenes/MainMenu.unity",
+                "FIXTURE/Scenes/Hospital.unity",
+                "FIXTURE/Scenes/Home.unity"
+            }));
+        }
+
         [TestCase("FIXTURE_HOME_room", "Home")]
         [TestCase("FIXTURE_ViViEnDa", "Home")]
         [TestCase("FIXTURE_CASA", "Home")]

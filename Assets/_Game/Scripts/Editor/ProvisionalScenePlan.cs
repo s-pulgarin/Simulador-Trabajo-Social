@@ -29,6 +29,12 @@ namespace TrabajoSocial.Editor
 
     public static class ProvisionalScenePlan
     {
+        public static string[] ScenePaths(string folder)
+        {
+            return new[] { "MainMenu", "Hospital", "Home" }
+                .Select(name => folder + "/" + name + ".unity").ToArray();
+        }
+
         public static string SceneFor(string locationId)
         {
             var id = locationId ?? string.Empty;

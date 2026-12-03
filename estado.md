@@ -17,11 +17,11 @@ Principio: ruta vertical jugable cuanto antes; decorado al final.
 | 3 | P0-c: `DialogueService`, `ActionService` (confianza, onceKey, costes) | Codex | **hecho**: 88 tests OK |
 | 4 | P0-d: `DossierService`, compromisos/recursos, cierre, `EvaluationService`, reinicio | Codex | **hecho** (B3+B4) |
 | 5 | Tests EditMode de P0 (carga, tiempo, deduplicación, 3 rutas con fixture) | Codex → Claude ejecuta | **hecho**: 97/97 OK, consola sin errores |
-| 6 | P1-a: `GameBootstrapper`, jugador 1ª persona, `Interactor`/`IInteractable` | Codex + MCP | pendiente |
-| 7 | P1-b: UI (HUD, diálogo, expediente, informe, resultados, pausa, menú, advertencia) como prefabs TMP con scroll | Codex (presenters) + MCP (prefabs) | pendiente |
-| 8 | P1-c: escenas Hospital y Vivienda con primitivas/ProBuilder, teléfono, computador, transición | MCP | pendiente |
+| 6 | P1-a: `GameBootstrapper`, `SceneFlowController`, jugador 1ª persona, `Interactor`/interactuables | Codex | **hecho** (C1) |
+| 7 | P1-b: UI por código: diálogo+confianza, HUD+reloj, menú de acciones, expediente, informe, resultados, menú, pausa, advertencia, ajustes | Codex | **hecho** (C2, C3); 150 tests EditMode OK |
+| 8 | P1-c: escenas MainMenu, Hospital, Home (primitivas) vía `Tools/Trabajo Social/Build Provisional Scenes` | Codex (herramienta) + MCP (ejecución) | **hecho** (C4, C5); ver bug conocido |
 | 9 | Integrar guion JSON real (usuario/ChatGPT) y probar 3 desenlaces | Todos | **bloqueado por contenido** |
-| 10 | P2: ambientación low poly, audio discreto, tamaño de texto/volumen, build Windows | MCP/usuario | pendiente |
+| 10 | P2: ambientación low poly, audio discreto, build Windows | MCP/usuario | pendiente |
 Alcance fijo: no recortar escenas ni mecánicas sin consultar.
 
 ## Bloqueos y problemas conocidos
@@ -51,5 +51,11 @@ Alcance fijo: no recortar escenas ni mecánicas sin consultar.
 - Documentación: `docs/Contrato_JSON_v1.md`. Ejemplo válido ficticio: `Assets/_Game/Content/Case01/case_EJEMPLO_CONTRATO.json` (cargado y jugado de punta a punta en un test).
 - Cambios respecto a la Arquitectura §6: `anyOf` de un solo nivel (`AnyOfItemDef`, sin anidar; Unity no admite DTO recursivos sin errores), `followUps` (catálogo), `risks[].unlockConditions`, `characters[].role`, `recommendations`, `criticalRules`, `commitments[].requirements`, `moveToLocationId`.
 
+## Verificación P1 (2026-12-03)
+- Play en Hospital (fallback): HUD con reloj 08:00, movimiento, prompt de interacción, aviso "Nada que hacer aquí ahora", menú de acciones con coste, diálogo con barra de confianza discreta (sin números), navegación de opciones, expediente: sin errores de consola.
+- MainMenu renderiza (Jugar/Configuración/Créditos/Salir) sin errores.
+- NO verificado en Play: viaje a Home, informe/cierre, resultados, pausa, ajustes, repetir caso (lógica cubierta por tests de dominio; UI pendiente de prueba manual).
+- Bug conocido: el constructor de escenas deja `fallbackCatalog` (Hospital/Home) y `GameBootstrapper.catalog` (MainMenu) nulos. Las 3 escenas actuales fueron parcheadas a mano por MCP; **no volver a ejecutar el constructor** hasta corregirlo (reasignar el catálogo con `manage_components`).
+
 ## Próxima tarea
-P1-a: `GameBootstrapper`, jugador primera persona e `Interactor`; después presenters/UI (menú, HUD, diálogo, expediente, informe, resultados, pausa) y escenas Hospital y Vivienda independientes.
+Corregir asignación de catálogo en el constructor; prueba manual completa MainMenu → Hospital → Home → informe → resultados → repetir; con el guion real: regenerar escenas y cablear `actionIds`.

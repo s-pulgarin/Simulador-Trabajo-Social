@@ -62,19 +62,23 @@ namespace TrabajoSocial.Presentation.Ui
             var button = rect.gameObject.AddComponent<Button>();
             button.targetGraphic = rect.GetComponent<Image>();
             button.onClick.AddListener(selected);
-            var label = Text(rect, title);
-            Place(label.rectTransform, Vector2.zero, Vector2.one, 14f);
+            var group = rect.gameObject.AddComponent<VerticalLayoutGroup>();
+            group.padding = new RectOffset(12, 12, 6, 6);
+            group.childControlWidth = true;
+            group.childControlHeight = true;
+            group.childForceExpandWidth = true;
+            group.childForceExpandHeight = false;
+            group.childAlignment = TextAnchor.MiddleLeft;
+            Text(rect, title);
             var layout = rect.gameObject.AddComponent<LayoutElement>();
-            layout.minHeight = 64f;
+            layout.minHeight = 44f;
+            layout.flexibleHeight = 0f;
             return button;
         }
 
         public static void FitButton(Button button)
         {
-            var label = button.GetComponentInChildren<TextMeshProUGUI>();
-            var width = Mathf.Max(100f, ((RectTransform)button.transform).rect.width - 28f);
-            button.GetComponent<LayoutElement>().preferredHeight =
-                Mathf.Max(64f, label.GetPreferredValues(label.text, width, Mathf.Infinity).y + 28f);
+            button.GetComponent<LayoutElement>().preferredHeight = -1f;
         }
 
         public static ScrollRect ScrollList(Transform parent, string name)
@@ -90,8 +94,8 @@ namespace TrabajoSocial.Presentation.Ui
             content.pivot = new Vector2(0.5f, 1f);
             content.sizeDelta = Vector2.zero;
             var layout = content.gameObject.AddComponent<VerticalLayoutGroup>();
-            layout.padding = new RectOffset(20, 20, 20, 20);
-            layout.spacing = 14f;
+            layout.padding = new RectOffset(12, 12, 12, 12);
+            layout.spacing = 8f;
             layout.childControlWidth = true;
             layout.childControlHeight = true;
             layout.childForceExpandWidth = true;

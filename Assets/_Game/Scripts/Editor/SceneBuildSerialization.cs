@@ -39,6 +39,7 @@ namespace TrabajoSocial.Editor
             }
             else throw new ArgumentException("Unsupported serialized value: " + field);
             serialized.ApplyModifiedPropertiesWithoutUndo();
+            EditorUtility.SetDirty(target);
         }
 
         static void Objects<T>(SerializedProperty property, IEnumerable<T> values) where T : UnityEngine.Object
