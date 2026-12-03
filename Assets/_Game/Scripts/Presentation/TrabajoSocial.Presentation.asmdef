@@ -1,0 +1,13 @@
+{
+  "name": "TrabajoSocial.Presentation",
+  "rootNamespace": "TrabajoSocial.Presentation",
+  "references": [
+    "TrabajoSocial.Domain",
+    "TrabajoSocial.Application",
+    "TrabajoSocial.Infrastructure",
+    "Unity.TextMeshPro",
+    "Unity.InputSystem",
+    "UnityEngine.UI"
+  ],
+  "noEngineReferences": false
+}

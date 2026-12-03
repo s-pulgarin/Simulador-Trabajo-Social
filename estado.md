@@ -11,8 +11,8 @@ _Actualizar al cerrar cada tarea. Última actualización: 2026-12-03 (jueves). E
 Principio: ruta vertical jugable cuanto antes; decorado al final.
 | # | Bloque | Responsable | Estado |
 |---|--------|-------------|--------|
-| 0 | Estructura `Assets/_Game/*`, asmdefs, namespaces, escena base | Claude (MCP) + Codex (asmdef) | pendiente |
-| 1 | P0-a: DTOs, `ICaseRepository`/`JsonCaseRepository`, `ContentValidator`, fixture mínimo | Codex | pendiente |
+| 0 | Estructura `Assets/_Game/*`, asmdefs, namespaces | Codex | **hecho** (commit B0+B1) |
+| 1 | P0-a: DTOs, `ICaseRepository`/`JsonCaseRepository`, `ContentValidator`, fixture mínimo | Codex | **hecho**: 53 tests EditMode OK (Unity 6000.6) |
 | 2 | P0-b: `CaseState`, `CaseSession`, comandos, `ConditionEvaluator`, `EffectApplier`, `CaseClock` | Codex | pendiente |
 | 3 | P0-c: `DialogueService`, `ActionService` (confianza, onceKey, costes) | Codex | pendiente |
 | 4 | P0-d: `DossierService`, compromisos/recursos, `EvaluationService`, reinicio | Codex | pendiente |
@@ -41,6 +41,11 @@ Alcance fijo: no recortar escenas ni mecánicas sin consultar.
 ## Decisiones técnicas relevantes
 - Se sigue íntegramente `Arquitectura_Tecnica_Trabajo_Social_v1.0.md`. Estado inicial de confianza 50 = provisional. `JsonUtility` por defecto; Newtonsoft solo si hace falta.
 - Un `case.json` por caso, TextAsset referenciado desde catálogo serializado.
+
+## Notas técnicas B0+B1
+- JsonUtility deserializa `anyOf` recursivo (verificado con test). Newtonsoft solo inspecciona la forma del JSON antes de validar (enteros obligatorios, duplicados, tipos).
+- `reportContains` acepta ids de hechos, riesgos, compromisos o recursos; los seguimientos (`followUpIds`) no tienen catálogo propio aún (pendiente de contrato).
+- Codex limita sus ejecuciones a ~15 min: delegar bloques medianos.
 
 ## Próxima tarea
 Bloque 0 (estructura y asmdefs) y bloque 1 (DTOs + repositorio + validador + fixture).

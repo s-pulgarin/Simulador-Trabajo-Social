@@ -1,0 +1,11 @@
+{
+  "name": "TrabajoSocial.Infrastructure",
+  "rootNamespace": "TrabajoSocial.Infrastructure",
+  "references": [
+    "TrabajoSocial.Domain",
+    "TrabajoSocial.Application"
+  ],
+  "overrideReferences": true,
+  "precompiledReferences": ["Newtonsoft.Json.dll"],
+  "noEngineReferences": false
+}

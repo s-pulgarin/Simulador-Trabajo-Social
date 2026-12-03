@@ -1,0 +1,7 @@
+{
+  "name": "TrabajoSocial.Domain",
+  "rootNamespace": "TrabajoSocial.Domain",
+  "references": [],
+  "noEngineReferences": true,
+  "autoReferenced": false
+}

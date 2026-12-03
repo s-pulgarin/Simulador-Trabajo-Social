@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "fixture_case",
+  "title": "FIXTURE - no es contenido final",
+  "startMinuteOfDay": 480,
+  "durationMinutes": 480,
+  "startLocationId": "FIXTURE_ROOM",
+  "locations": [{"id":"FIXTURE_ROOM","name":"FIXTURE room"}],
+  "characters": [{"id":"FIXTURE_PERSON","name":"FIXTURE person","initialTrust":50}],
+  "facts": [{"id":"FIXTURE_FACT","text":"FIXTURE fact","sourceId":"FIXTURE_PERSON","kind":"testimony"}],
+  "actions": [{"id":"INV03","title":"FIXTURE action","locationId":"FIXTURE_ROOM","costMinutes":20,"repeatable":true,"conditions":[],"dialogueId":"FIXTURE_DIALOGUE","effects":[],"moveToLocationId":""}],
+  "dialogues": [{"id":"FIXTURE_DIALOGUE","characterId":"FIXTURE_PERSON","entryNodeId":"FIXTURE_ROOT","nodes":[{"id":"FIXTURE_ROOT","text":"FIXTURE text","choices":[{"id":"FIXTURE_EXIT","text":"FIXTURE exit","conditions":[],"effects":[{"op":"addFact","targetId":"FIXTURE_FACT","onceKey":"FIXTURE_ONCE"}],"nextNodeId":"","endDialogue":true,"onceKey":""}]}]}],
+  "commitments": [{"id":"FIXTURE_COMMITMENT","actorId":"FIXTURE_PERSON","task":"FIXTURE task","initialStatus":"pending","requirements":[],"beneficiaryIds":["FIXTURE_PERSON"]}],
+  "resources": [{"id":"FIXTURE_RESOURCE","name":"FIXTURE resource","initialStatus":"conditional","requirements":[]}],
+  "events": [],
+  "risks": [{"id":"FIXTURE_RISK","label":"FIXTURE risk"}],
+  "rubric": [
+    {"dimensionId":"safety","rules":[{"conditions":[],"result":"insufficient","feedback":"FIXTURE fallback"}]},
+    {"dimensionId":"care","rules":[{"conditions":[],"result":"insufficient","feedback":"FIXTURE fallback"}]},
+    {"dimensionId":"autonomy","rules":[{"conditions":[],"result":"insufficient","feedback":"FIXTURE fallback"}]},
+    {"dimensionId":"analysis","rules":[{"conditions":[],"result":"insufficient","feedback":"FIXTURE fallback"}]},
+    {"dimensionId":"intervention","rules":[{"conditions":[],"result":"insufficient","feedback":"FIXTURE fallback"}]}
+  ],
+  "criticalRules": [],
+  "recommendations": [{"id":"FIXTURE_RECOMMENDATION","label":"FIXTURE recommendation"}]
+}
