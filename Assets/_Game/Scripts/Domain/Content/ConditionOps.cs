@@ -12,6 +12,8 @@ namespace TrabajoSocial.Domain
         public const string FlagEquals = "flagEquals";
         public const string TimeAtLeast = "timeAtLeast";
         public const string ReportContains = "reportContains";
+        public const string ReportRelates = "reportRelates";
+        public const string ReportPriorityAtMost = "reportPriorityAtMost";
         public const string RecommendationEquals = "recommendationEquals";
     }
 }

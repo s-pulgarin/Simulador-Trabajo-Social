@@ -1,4 +1,6 @@
-# Contrato JSON v1
+# Contrato JSON v1.1
+
+Ampliación compatible con v1: `schemaVersion` sigue siendo `1`.
 
 Un archivo `case.json`, UTF-8, contiene un caso. El ejemplo ejecutable es
 `Assets/_Game/Content/Case01/case_EJEMPLO_CONTRATO.json`: es un FIXTURE ficticio,
@@ -57,6 +59,8 @@ La tabla corresponde a `OperationRegistry.All` (Target y Value); `—` significa
 | flagEquals | clave no vacía | — | texto no vacío |
 | timeAtLeast | — | minutos >=0 | — |
 | reportContains | hecho, riesgo, compromiso, recurso o seguimiento | — | — |
+| reportRelates | hecho o riesgo A | — | ID de hecho o riesgo B, distinto de A |
+| reportPriorityAtMost | hecho o riesgo X | rango N >=1 | — |
 | recommendationEquals | — | — | ID recomendación |
 
 | Efecto op | targetId requerido | valueInt requerido | valueString requerido |
@@ -74,6 +78,14 @@ Listas de condiciones son AND; vacías son verdaderas. Un OR tiene `op` vacío u
 y `anyOf` no vacío. Sus elementos solo tienen op, targetId, valueInt, valueString, negate:
 **no pueden contener anyOf**. negate invierte el resultado de una hoja o del grupo entero.
 Para lógica compuesta adicional se usan banderas `setFlag` y condiciones `flagEquals`.
+
+`reportRelates` busca el par {A, B} en `FinalReport.Relations` sin importar su dirección:
+(A → B) y (B → A) satisfacen la misma condición. Ambos extremos deben existir como hechos o riesgos
+y deben ser distintos. `valueString` es obligatorio.
+`reportPriorityAtMost` exige que X aparezca en `FinalReport.Priorities` en una posición <= N,
+contando desde 1. Un ID ausente devuelve falso, incluso si N supera la longitud de la lista.
+N debe ser un entero explícito >= 1. Ambas operaciones devuelven falso con `FinalReport == null`,
+antes de aplicar `negate`, y admiten negación y grupos `anyOf` de un solo nivel como las demás condiciones.
 
 ```json
 {"negate":true,"anyOf":[{"op":"hasFact","targetId":"F_A"},
@@ -101,8 +113,19 @@ Los eventos cruzados se procesan por minuto e ID en el intervalo (antes, despué
 si sus condiciones se cumplen; un evento no cumplido al cruzarlo no se reintenta después.
 Un evento en minuto 0 no se cruza al iniciar: usar un minuto positivo para avisos ejecutables.
 
-confirmed exige cumplir requirements (lista vacía significa sin requisitos), tanto para compromisos
-como recursos. Una confirmación inválida revierte la transacción. pending no cuenta como apoyo confirmado:
+La transición de cualquier estado distinto de `confirmed` a `confirmed` exige cumplir requirements
+(lista vacía significa sin requisitos), tanto para compromisos como recursos. Se compara el estado previo
+a la transacción con el resultante. Los requisitos se evalúan sobre el estado resultante completo, después
+de todos los efectos y eventos cruzados: otra confirmación de esa misma transacción puede satisfacerlos,
+sin depender del orden de sus efectos. Una confirmación inválida revierte toda la transacción, incluido tiempo.
+Un apoyo que ya estaba `confirmed` no revalida requisitos ni se invalida retroactivamente si baja la confianza
+o cambia otro apoyo; tampoco bloquea transacciones ajenas. Asignarle de nuevo `confirmed` sin cambiar
+el estado entre transacciones no obliga a revalidar. Si se degrada y después vuelve a confirmarse,
+esa nueva transición sí exige los requisitos. Los estados e IDs válidos siguen siendo obligatorios.
+Al crear o reiniciar la sesión se validan los requisitos de todos los apoyos inicialmente confirmados.
+Es recomendable usar requisitos monotónicos para facilitar la autoría, pero no es obligatorio:
+pueden usarse umbrales de confianza u otras condiciones que cambien durante la partida.
+pending no cuenta como apoyo confirmado:
 la rúbrica debe comprobar commitmentStatus/resourceStatus=`confirmed`, además de reportContains si exige selección.
 Descubrir hechos no identifica automáticamente riesgos. unlockConditions controla disponibilidad
 del riesgo en el expediente. El estudiante selecciona evidencias, riesgos, relaciones, prioridades,
@@ -110,7 +133,8 @@ recomendación, apoyos y seguimientos del catálogo; seleccionar un apoyo no mod
 
 El cierre voluntario no cuesta tiempo ni es repetible. Se puede editar el expediente en Closing.
 Presentar informe exige diálogo cerrado, admite un informe vacío y congela FinalReport;
-reportContains y recommendationEquals leen exclusivamente ese informe. Finished rechaza comandos;
+reportContains, reportRelates, reportPriorityAtMost y recommendationEquals leen exclusivamente ese informe.
+Finished rechaza comandos;
 solo Restart inicia una sesión completamente nueva. Evaluar exige Finished y no cambia el snapshot.
 
 ## Validación y checklist de autor
@@ -131,3 +155,11 @@ El validador de contenido no simula todas las partidas: probar condiciones de co
 - Verificar ida/vuelta 30+30, evento cruzado y requisitos para confirmar apoyos.
 - Incluir seguimiento de ambos adultos y críticas explícitas; revisar tres desenlaces y cierre vacío.
 - Cargar con JsonCaseRepository y comprobar cero errores y warnings antes de integrar.
+
+## Historial de cambios
+
+- v1.1 (3 de diciembre de 2026): añade `reportRelates` (relaciones sin dirección) y
+  `reportPriorityAtMost` (posiciones desde 1), con validación de referencias, extremos distintos y rango.
+  Conserva `schemaVersion: 1` y los JSON v1. Valida requisitos de compromisos y recursos únicamente
+  al pasar a `confirmed`, sobre el resultado completo de la transacción; conserva la validación inicial.
+- v1: contrato base de contenido, condiciones, efectos, expediente y evaluación.

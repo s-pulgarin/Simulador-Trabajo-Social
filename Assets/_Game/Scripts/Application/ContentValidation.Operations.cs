@@ -56,6 +56,9 @@ namespace TrabajoSocial.Application
                 case OperationTarget.Commitment: Reference(target, commitments, path + ".targetId"); break;
                 case OperationTarget.Resource: Reference(target, resources, path + ".targetId"); break;
                 case OperationTarget.Key: Required(target, path + ".targetId"); break;
+                case OperationTarget.ReportRelationEndpoint:
+                    ReportEvidenceReference(target, path + ".targetId");
+                    break;
                 case OperationTarget.ReportItem:
                     if (Required(target, path + ".targetId") && !facts.Contains(target) && !risks.Contains(target) &&
                         !commitments.Contains(target) && !resources.Contains(target) && !followUps.Contains(target))
@@ -74,7 +77,20 @@ namespace TrabajoSocial.Application
                 case OperationValue.String: Required(value, path + ".valueString"); break;
                 case OperationValue.Status: Status(value, path + ".valueString"); break;
                 case OperationValue.Recommendation: Reference(value, recommendations, path + ".valueString"); break;
+                case OperationValue.ReportEvidenceId:
+                    ReportEvidenceReference(value, path + ".valueString");
+                    if (target == value) Error(path + ".valueString", "Relation endpoints must be different.");
+                    break;
+                case OperationValue.PriorityRank:
+                    if (number < 1) Error(path + ".valueInt", "Priority rank must be at least 1.");
+                    break;
             }
+        }
+
+        private void ReportEvidenceReference(string id, string path)
+        {
+            if (Required(id, path) && !facts.Contains(id) && !risks.Contains(id))
+                Error(path, $"Unknown fact or risk '{id}'.");
         }
     }
 }

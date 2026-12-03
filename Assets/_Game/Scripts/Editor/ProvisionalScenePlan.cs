@@ -13,7 +13,8 @@ namespace TrabajoSocial.Editor
         Document,
         Phone,
         Observation,
-        Meeting
+        Meeting,
+        Desk
     }
 
     public sealed class ProvisionalInteraction
@@ -22,6 +23,8 @@ namespace TrabajoSocial.Editor
         public string Label { get; }
         public string[] ActionIds { get; }
         public DocumentKind DocumentKind { get; }
+        public string AnchorName => "Anchor_" + Kind + "_" +
+            (ActionIds.Length > 0 ? ActionIds[0] : DocumentKind.ToString());
 
         public ProvisionalInteraction(ProvisionalInteractionKind kind, string label, IEnumerable<string> actions,
             DocumentKind documentKind = DocumentKind.MedicalFolder)
@@ -58,7 +61,8 @@ namespace TrabajoSocial.Editor
                 result.Add(new ProvisionalInteraction(ProvisionalInteractionKind.Meeting,
                     action.title, new[] { action.id }));
             var calls = actions.Where(action => !meetings.Contains(action) &&
-                !string.IsNullOrEmpty(action.dialogueId) && (office || IsCall(action.title))).ToList();
+                !string.IsNullOrEmpty(action.dialogueId) &&
+                (action.id == "INV05_TAXI" || office || IsCall(action.title))).ToList();
             var conversations = actions.Where(action => !string.IsNullOrEmpty(action.dialogueId) &&
                 string.IsNullOrEmpty(action.moveToLocationId) &&
                 !meetings.Contains(action) && !calls.Contains(action));
@@ -83,8 +87,10 @@ namespace TrabajoSocial.Editor
             {
                 var observation = (action.title ?? string.Empty).StartsWith("Observar",
                     StringComparison.OrdinalIgnoreCase);
-                result.Add(new ProvisionalInteraction(observation ? ProvisionalInteractionKind.Observation :
-                    ProvisionalInteractionKind.Document, action.title, new[] { action.id }));
+                var kind = action.id == "WAIT" ? ProvisionalInteractionKind.Desk :
+                    observation ? ProvisionalInteractionKind.Observation : ProvisionalInteractionKind.Document;
+                var label = action.id == "WAIT" ? "Escritorio / bandeja de tareas" : action.title;
+                result.Add(new ProvisionalInteraction(kind, label, new[] { action.id }));
             }
             if (calls.Count > 0)
                 result.Add(new ProvisionalInteraction(ProvisionalInteractionKind.Phone,

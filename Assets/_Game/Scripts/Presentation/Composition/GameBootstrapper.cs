@@ -37,6 +37,7 @@ namespace TrabajoSocial.Presentation.Composition
                 return;
             }
             instance = this;
+            transform.SetParent(null, true);
             DontDestroyOnLoad(gameObject);
             settings.Load(new PlayerPrefsSettingsStore());
             AudioListener.volume = settings.Volume;

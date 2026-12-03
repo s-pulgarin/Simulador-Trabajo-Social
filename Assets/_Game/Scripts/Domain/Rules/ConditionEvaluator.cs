@@ -23,6 +23,12 @@ namespace TrabajoSocial.Domain
             Register(ConditionOps.FlagEquals, (c, s)=>s.Flags.TryGetValue(c.targetId, out var v)&&v==c.valueString);
             Register(ConditionOps.TimeAtLeast, (c, s)=>s.ElapsedMinutes>=c.valueInt);
             Register(ConditionOps.ReportContains, (c, s)=>s.FinalReport!=null&&s.FinalReport.Contains(c.targetId));
+            Register(ConditionOps.ReportRelates, (c, s) => s.FinalReport != null &&
+                s.FinalReport.Relations.Any(r =>
+                    (r.FromId == c.targetId && r.ToId == c.valueString) ||
+                    (r.FromId == c.valueString && r.ToId == c.targetId)));
+            Register(ConditionOps.ReportPriorityAtMost, (c, s) => s.FinalReport != null &&
+                s.FinalReport.Priorities.Take(c.valueInt).Contains(c.targetId));
             Register(ConditionOps.RecommendationEquals, (c, s)=>s.FinalReport!=null&&
                 s.FinalReport.RecommendationId==c.valueString);
         }

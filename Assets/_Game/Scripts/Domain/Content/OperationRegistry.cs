@@ -17,6 +17,10 @@ namespace TrabajoSocial.Domain
             new OperationSpec(ConditionOps.FlagEquals, false, OperationTarget.Key, OperationValue.String),
             new OperationSpec(ConditionOps.TimeAtLeast, false, OperationTarget.None, OperationValue.ElapsedMinutes),
             new OperationSpec(ConditionOps.ReportContains, false, OperationTarget.ReportItem, OperationValue.None),
+            new OperationSpec(ConditionOps.ReportRelates, false,
+                OperationTarget.ReportRelationEndpoint, OperationValue.ReportEvidenceId),
+            new OperationSpec(ConditionOps.ReportPriorityAtMost, false,
+                OperationTarget.ReportRelationEndpoint, OperationValue.PriorityRank),
             new OperationSpec(ConditionOps.RecommendationEquals, false, OperationTarget.None, OperationValue.Recommendation),
             new OperationSpec(EffectOps.AddFact, true, OperationTarget.Fact, OperationValue.None),
             new OperationSpec(EffectOps.ChangeTrust, true, OperationTarget.Character, OperationValue.Integer),
@@ -43,6 +47,6 @@ namespace TrabajoSocial.Domain
 
         public static bool RequiresInteger(OperationSpec spec) =>
             spec.Value == OperationValue.Integer || spec.Value == OperationValue.TrustThreshold ||
-            spec.Value == OperationValue.ElapsedMinutes;
+            spec.Value == OperationValue.ElapsedMinutes || spec.Value == OperationValue.PriorityRank;
     }
 }

@@ -13,6 +13,7 @@ namespace TrabajoSocial.Editor
         readonly List<MonoBehaviour> consumers = new List<MonoBehaviour>();
         readonly List<SpawnPoint> spawns = new List<SpawnPoint>();
         public SceneComposer Composer { get; }
+        public Transform Root { get; }
         public PlayerController Player { get; private set; }
         ActionMenuPresenter menu;
         NotificationPresenter notifications;
@@ -23,11 +24,17 @@ namespace TrabajoSocial.Editor
         public ProvisionalSceneWiring(SceneComposer composer)
         {
             Composer = composer;
+            Root = composer.transform.parent;
         }
 
         public T Consumer<T>(GameObject root = null) where T : MonoBehaviour
         {
-            var component = (root ?? new GameObject(typeof(T).Name)).AddComponent<T>();
+            if (root == null)
+            {
+                root = new GameObject(typeof(T).Name);
+                root.transform.SetParent(Root, false);
+            }
+            var component = root.AddComponent<T>();
             consumers.Add(component);
             return component;
         }
@@ -44,6 +51,7 @@ namespace TrabajoSocial.Editor
         public void Gameplay()
         {
             var root = new GameObject("Player");
+            root.transform.SetParent(Root, false);
             var controller = root.AddComponent<CharacterController>();
             controller.height = 1.8f;
             controller.radius = 0.3f;

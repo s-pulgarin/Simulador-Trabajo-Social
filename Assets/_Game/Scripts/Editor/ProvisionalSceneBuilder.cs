@@ -49,6 +49,9 @@ namespace TrabajoSocial.Editor
                 if (header == null) throw new InvalidOperationException("El JSON no contiene un caso.");
                 var definition = new JsonCaseRepository(new BuildTextSource(source.text),
                     new ContentValidator()).Load(header.id);
+                var unassigned = ProvisionalScenePlan.UnassignedActions(definition);
+                if (unassigned.Count > 0)
+                    Debug.LogError("Acciones sin ubicación física: " + string.Join(", ", unassigned));
                 if (!EnsureTmp()) return;
                 Folder(SceneFolder);
                 Folder(ArtFolder);
@@ -68,12 +71,13 @@ namespace TrabajoSocial.Editor
                 foreach (var path in paths)
                 {
                     var name = System.IO.Path.GetFileNameWithoutExtension(path);
-                    var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-                    var light = new GameObject("Directional Light").AddComponent<Light>();
-                    light.type = LightType.Directional;
-                    light.transform.rotation = Quaternion.Euler(50f, -30f, 0f);
-                    light.intensity = 1f;
+                    var exists = AssetDatabase.LoadAssetAtPath<SceneAsset>(path) != null;
+                    var scene = exists ? EditorSceneManager.OpenScene(path, OpenSceneMode.Single) :
+                        EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+                    PrepareRoots(scene, !exists);
+                    var functional = new GameObject(ProvisionalScenePartition.GeneratedRoot);
                     var composer = new GameObject("SceneComposer").AddComponent<SceneComposer>();
+                    composer.transform.SetParent(functional.transform, false);
                     SceneBuildSerialization.Set(composer, "fallbackCatalog", catalog);
                     SceneBuildSerialization.Set(composer, "fallbackCaseId", definition.id);
                     SceneBuildSerialization.Set(composer, "fallbackRoutes", routes);
@@ -81,6 +85,7 @@ namespace TrabajoSocial.Editor
                     if (name == "MainMenu")
                     {
                         var root = new GameObject("Bootstrapper").AddComponent<GameBootstrapper>();
+                        root.transform.SetParent(functional.transform, false);
                         SceneBuildSerialization.Set(root, "catalog", catalog);
                         SceneBuildSerialization.Set(root, "caseId", definition.id);
                         SceneBuildSerialization.Set(root, "menuScene", "MainMenu");
@@ -88,7 +93,8 @@ namespace TrabajoSocial.Editor
                         SceneBuildSerialization.Set(root, "homeScene", "Home");
                         SceneBuildSerialization.Set(root, "locationRoutes", routes);
                         SceneBuildSerialization.Set(composer, "bootstrapper", root);
-                        new GameObject("Main Camera", typeof(Camera), typeof(AudioListener));
+                        var camera = new GameObject("Main Camera", typeof(Camera), typeof(AudioListener));
+                        camera.transform.SetParent(functional.transform, false);
                         wiring.Menu();
                     }
                     else
@@ -106,8 +112,7 @@ namespace TrabajoSocial.Editor
                     SceneBuildSerialization.Set(composer, "fallbackCatalog", catalog);
                     if (name == "MainMenu")
                     {
-                        var bootstrap = scene.GetRootGameObjects()
-                            .SelectMany(root => root.GetComponentsInChildren<GameBootstrapper>(true)).Single();
+                        var bootstrap = functional.GetComponentInChildren<GameBootstrapper>(true);
                         SceneBuildSerialization.Set(bootstrap, "catalog", catalog);
                     }
                     VerifyScene(scene, catalog, definition.id);
@@ -133,6 +138,59 @@ namespace TrabajoSocial.Editor
             {
                 if (previousSetup != null) EditorSceneManager.RestoreSceneManagerSetup(previousSetup);
             }
+        }
+
+        static void PrepareRoots(Scene scene, bool firstCreation)
+        {
+            var roots = scene.GetRootGameObjects();
+            if (ProvisionalScenePartition.IsLegacy(roots.Select(root => root.name)))
+            {
+                if (roots.Any(root => root.name != ProvisionalScenePartition.ArtRoot &&
+                    !ProvisionalScenePartition.IsKnownLegacyRoot(root.name)))
+                    throw new InvalidOperationException(scene.path +
+                        ": formato antiguo con raíces desconocidas; protege el arte antes de migrar.");
+                Debug.Log(scene.path + ": migración única del formato antiguo; reconstrucción provisional.");
+                foreach (var root in roots.Where(root => root.name != ProvisionalScenePartition.ArtRoot))
+                    UnityEngine.Object.DestroyImmediate(root);
+                firstCreation = true;
+            }
+            else
+            {
+                foreach (var root in roots.Where(root => ProvisionalScenePartition.IsGenerated(root.name)))
+                    UnityEngine.Object.DestroyImmediate(root);
+            }
+            if (scene.GetRootGameObjects().Any(root => root.name == ProvisionalScenePartition.ArtRoot)) return;
+            var art = new GameObject(ProvisionalScenePartition.ArtRoot);
+            foreach (var category in new[] { "Architecture", "Props", "Lighting", "Characters", "Audio" })
+            {
+                var child = new GameObject(category);
+                child.transform.SetParent(art.transform, false);
+                if (category != "Lighting" || !firstCreation) continue;
+                var light = new GameObject("Directional Light").AddComponent<Light>();
+                light.transform.SetParent(child.transform, false);
+                light.type = LightType.Directional;
+                light.transform.rotation = Quaternion.Euler(50f, -30f, 0f);
+                light.intensity = 1f;
+            }
+        }
+
+        [MenuItem("Tools/Trabajo Social/Toggle Provisional Geometry")]
+        public static void ToggleProvisionalGeometry()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode) return;
+            var scene = SceneManager.GetActiveScene();
+            var targets = scene.GetRootGameObjects()
+                .Where(root => ProvisionalScenePartition.IsGenerated(root.name))
+                .SelectMany(root => root.GetComponentsInChildren<Transform>(true))
+                .Where(item => item.name == "ProvisionalGeometry" || item.name == "ProvisionalVisual")
+                .Select(item => item.gameObject).ToArray();
+            var visible = !targets.Any(target => target.activeSelf);
+            foreach (var target in targets)
+            {
+                Undo.RecordObject(target, "Toggle Provisional Geometry");
+                target.SetActive(visible);
+            }
+            if (targets.Length > 0) EditorSceneManager.MarkSceneDirty(scene);
         }
 
         static bool EnsureTmp()
@@ -221,14 +279,14 @@ namespace TrabajoSocial.Editor
 
         static void VerifyScene(Scene scene, CaseCatalog catalog, string caseId)
         {
-            var composers = scene.GetRootGameObjects()
-                .SelectMany(root => root.GetComponentsInChildren<SceneComposer>(true)).ToArray();
+            var functional = scene.GetRootGameObjects().Single(root =>
+                ProvisionalScenePartition.IsGenerated(root.name));
+            var composers = functional.GetComponentsInChildren<SceneComposer>(true);
             if (composers.Length != 1)
                 throw new InvalidOperationException(scene.path + ": se esperaba un SceneComposer.");
             VerifyBinding(composers[0], "fallbackCatalog", "fallbackCaseId", catalog, caseId, scene.path);
             if (scene.name != "MainMenu") return;
-            var roots = scene.GetRootGameObjects()
-                .SelectMany(root => root.GetComponentsInChildren<GameBootstrapper>(true)).ToArray();
+            var roots = functional.GetComponentsInChildren<GameBootstrapper>(true);
             if (roots.Length != 1)
                 throw new InvalidOperationException(scene.path + ": se esperaba un GameBootstrapper.");
             VerifyBinding(roots[0], "catalog", "caseId", catalog, caseId, scene.path);
@@ -237,17 +295,17 @@ namespace TrabajoSocial.Editor
         static void VerifyActions(Scene scene, CaseDefinition definition)
         {
             if (scene.name == "MainMenu") return;
-            var targets = scene.GetRootGameObjects().SelectMany(root =>
-                root.GetComponentsInChildren<TrabajoSocial.Presentation.Interaction.ActionInteractable>(true))
-                .ToArray();
+            var functional = scene.GetRootGameObjects().Single(root =>
+                ProvisionalScenePartition.IsGenerated(root.name));
+            var targets = functional
+                .GetComponentsInChildren<TrabajoSocial.Presentation.Interaction.ActionInteractable>(true);
             var assigned = new Dictionary<string, string>();
             foreach (var target in targets)
             {
                 if (!target.gameObject.activeInHierarchy || target.GetComponent<Collider>() == null) continue;
                 var serialized = new SerializedObject(target);
                 var ids = serialized.FindProperty("actionIds");
-                var location = target.transform;
-                while (location.parent != null) location = location.parent;
+                var location = target.transform.parent;
                 for (var i = 0; i < ids.arraySize; i++)
                     assigned[ids.GetArrayElementAtIndex(i).stringValue] = location.name;
             }
@@ -257,13 +315,21 @@ namespace TrabajoSocial.Editor
                 .Select(action => action.id).ToArray();
             if (missing.Length > 0)
                 Debug.LogError(scene.path + ": acciones huérfanas: " + string.Join(", ", missing));
+            foreach (var group in targets.GroupBy(target => target.GetType().Name))
+                Debug.Log(scene.name + ": " + group.Key + " = " + group.Count());
+            var plans = definition.locations.Where(location =>
+                    ProvisionalScenePlan.SceneFor(location.id) == scene.name)
+                .SelectMany(location => ProvisionalScenePlan.Interactions(definition, location.id));
+            foreach (var group in plans.GroupBy(plan => plan.Kind))
+                Debug.Log(scene.name + ": " + group.Key + " = " + group.Count() +
+                    ", acciones = " + group.Sum(plan => plan.ActionIds.Length));
             foreach (var location in definition.locations.Where(item =>
                 ProvisionalScenePlan.SceneFor(item.id) == scene.name))
             {
                 foreach (var plan in ProvisionalScenePlan.Interactions(definition, location.id))
                 {
-                    var target = targets.SingleOrDefault(item => item.name == plan.Label &&
-                        item.transform.root.name == location.id);
+                    var target = targets.SingleOrDefault(item => item.name == plan.AnchorName &&
+                        item.transform.parent.name == location.id);
                     if (target == null)
                     {
                         Debug.LogError(scene.path + ": falta " + plan.Kind + ": " + plan.Label);

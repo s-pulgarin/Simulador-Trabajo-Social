@@ -115,7 +115,7 @@ namespace TrabajoSocial.Application
                     draft.FiredEvents.Add(ev.id);
                     draft.PendingEvents.Add(new PendingEvent(ev.id, ev.text, ev.atElapsedMinute));
                 }
-                effects.ValidateConfirmations(draft, definition);
+                effects.ValidateConfirmations(draft, definition, before);
                 draft.History.Add(new HistoryEntry(context.ActionId, context.NodeId, context.ChoiceId,
                     draft.ElapsedMinutes, context.AppliedEffects));
                 if(draft.Status == CaseStatus.Active &&

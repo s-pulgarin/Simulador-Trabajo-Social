@@ -69,15 +69,27 @@ namespace TrabajoSocial.Domain
             return true;
         }
         // Call after the complete effect set and crossed events, before committing the draft.
-        public void ValidateConfirmations(CaseState draft, CaseDefinition definition)
+        public void ValidateConfirmations(CaseState draft, CaseDefinition definition, CaseSnapshot before = null)
         {
-            var snapshot=new CaseSnapshot(draft, definition);
-            foreach(var c in definition.commitments) if(draft.Commitments[c.id].Status==Statuses.Confirmed&&
-                !evaluator.AreAllMet(c.requirements,
-                snapshot))throw new InvalidOperationException("Commitment requirements not met: "+c.id);
-            foreach(var r in definition.resources) if(draft.Resources[r.id].Status==Statuses.Confirmed&&
-                !evaluator.AreAllMet(r.requirements,
-                snapshot))throw new InvalidOperationException("Resource requirements not met: "+r.id);
+            var snapshot = new CaseSnapshot(draft, definition);
+            foreach (var c in definition.commitments)
+            {
+                var status = draft.Commitments[c.id].Status;
+                CheckStatus(status);
+                if (status == Statuses.Confirmed &&
+                    (before == null || before.Commitments[c.id].Status != Statuses.Confirmed) &&
+                    !evaluator.AreAllMet(c.requirements, snapshot))
+                    throw new InvalidOperationException("Commitment requirements not met: " + c.id);
+            }
+            foreach (var r in definition.resources)
+            {
+                var status = draft.Resources[r.id].Status;
+                CheckStatus(status);
+                if (status == Statuses.Confirmed &&
+                    (before == null || before.Resources[r.id].Status != Statuses.Confirmed) &&
+                    !evaluator.AreAllMet(r.requirements, snapshot))
+                    throw new InvalidOperationException("Resource requirements not met: " + r.id);
+            }
         }
     }
 }

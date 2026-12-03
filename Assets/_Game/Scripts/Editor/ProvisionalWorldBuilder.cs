@@ -11,6 +11,10 @@ namespace TrabajoSocial.Editor
         public static void Build(CaseDefinition definition, IList<LocationDef> locations,
             ProvisionalSceneWiring wiring, Material floor, Material wall, Material prop)
         {
+            var geometry = new GameObject("ProvisionalGeometry").transform;
+            geometry.SetParent(wiring.Root, false);
+            var interactables = new GameObject("Interactables").transform;
+            interactables.SetParent(wiring.Root, false);
             var cursor = 0f;
             var playerPlaced = false;
             foreach (var location in locations)
@@ -19,6 +23,9 @@ namespace TrabajoSocial.Editor
                 var width = Mathf.Max(10f, (plans.Count + 1) * 2.5f);
                 var center = new Vector3(cursor + width * 0.5f, 0f, 0f);
                 var room = new GameObject(location.id);
+                room.transform.SetParent(geometry, false);
+                var locationAnchors = new GameObject(location.id).transform;
+                locationAnchors.SetParent(interactables, false);
                 Cube(room.transform, "Suelo", center + new Vector3(0f, -0.15f, 0f),
                     new Vector3(width, 0.3f, 10f), floor);
                 Cube(room.transform, "Pared fondo", center + new Vector3(0f, 1.5f, 5f),
@@ -39,7 +46,7 @@ namespace TrabajoSocial.Editor
                 Cube(room.transform, "Pared pasillo", center + new Vector3(0f, 1.5f, -9f),
                     new Vector3(width, 3f, 0.2f), wall);
                 var zoneRoot = new GameObject("LocationZone " + location.id);
-                zoneRoot.transform.SetParent(room.transform, false);
+                zoneRoot.transform.SetParent(locationAnchors, false);
                 zoneRoot.transform.position = center + Vector3.up * 1.5f;
                 var collider = zoneRoot.AddComponent<BoxCollider>();
                 collider.isTrigger = true;
@@ -48,7 +55,7 @@ namespace TrabajoSocial.Editor
                 SceneBuildSerialization.Set(zone, "locationId", location.id);
                 SceneBuildSerialization.Set(zone, "composer", wiring.Composer);
                 var spawn = center + new Vector3(0f, 0.05f, -2.8f);
-                wiring.Spawn(room.transform, location.id, spawn);
+                wiring.Spawn(locationAnchors, location.id, spawn);
                 if (!playerPlaced || location.id == definition.startLocationId)
                 {
                     wiring.Player.transform.position = spawn;
@@ -60,20 +67,21 @@ namespace TrabajoSocial.Editor
                 {
                     var position = center + new Vector3((i + 1f) * width / (plans.Count + 1f) - width / 2f,
                         0f, 2f);
-                    Prop(room.transform, plans[i], position, wiring, prop);
+                    Prop(locationAnchors, plans[i], position, wiring, prop);
                 }
                 cursor += width;
             }
             if (locations.Count == 0)
             {
-                Cube(null, "Suelo provisional sin ubicaciones", new Vector3(0f, -0.15f, 0f),
+                Cube(geometry, "Suelo provisional sin ubicaciones", new Vector3(0f, -0.15f, 0f),
                     new Vector3(12f, 0.3f, 12f), floor);
                 wiring.Player.transform.position = Vector3.up * 0.05f;
             }
             else
             {
                 foreach (var x in new[] { 0f, cursor })
-                    Cube(null, "Extremo pasillo", new Vector3(x, 1.5f, -7f), new Vector3(0.2f, 3f, 4f), wall);
+                    Cube(geometry, "Extremo pasillo", new Vector3(x, 1.5f, -7f),
+                        new Vector3(0.2f, 3f, 4f), wall);
             }
         }
 
@@ -81,27 +89,34 @@ namespace TrabajoSocial.Editor
             ProvisionalSceneWiring wiring, Material material)
         {
             var character = plan.Kind == ProvisionalInteractionKind.Character;
-            var root = GameObject.CreatePrimitive(character ? PrimitiveType.Capsule : PrimitiveType.Cube);
-            root.name = plan.Label;
+            var root = new GameObject(plan.AnchorName);
             root.transform.SetParent(parent, false);
             root.transform.position = position + Vector3.up;
-            root.transform.localScale = character ? new Vector3(0.75f, 0.9f, 0.75f) :
+            var scale = character ? new Vector3(0.75f, 1.8f, 0.75f) :
                 plan.Kind == ProvisionalInteractionKind.Door ? new Vector3(1f, 2f, 0.3f) :
                 plan.Kind == ProvisionalInteractionKind.Phone ? new Vector3(0.35f, 0.3f, 0.35f) :
                 new Vector3(1.4f, 0.3f, 0.8f);
-            root.GetComponent<Renderer>().sharedMaterial = material;
+            root.AddComponent<BoxCollider>().size = scale;
+            var visual = new GameObject("ProvisionalVisual");
+            visual.transform.SetParent(root.transform, false);
+            var mesh = GameObject.CreatePrimitive(character ? PrimitiveType.Capsule : PrimitiveType.Cube);
+            mesh.name = "Mesh";
+            mesh.transform.SetParent(visual.transform, false);
+            mesh.transform.localScale = character ? new Vector3(scale.x, scale.y * 0.5f, scale.z) : scale;
+            Object.DestroyImmediate(mesh.GetComponent<Collider>());
+            mesh.GetComponent<Renderer>().sharedMaterial = material;
             wiring.Interactable(root, plan);
             if (plan.Kind == ProvisionalInteractionKind.Meeting)
             {
-                Cube(parent, "Silla reunión", position + new Vector3(0f, 0.5f, 1f),
+                Cube(visual.transform, "Silla reunión", position + new Vector3(0f, 0.5f, 1f),
                     new Vector3(0.6f, 0.15f, 0.6f), material);
-                Cube(parent, "Respaldo reunión", position + new Vector3(0f, 0.9f, 1.3f),
+                Cube(visual.transform, "Respaldo reunión", position + new Vector3(0f, 0.9f, 1.3f),
                     new Vector3(0.6f, 0.8f, 0.15f), material);
                 foreach (var side in new[] { -0.5f, 0.5f })
-                    Cube(parent, "Pata escritorio", position + new Vector3(side, 0.45f, 0f),
+                    Cube(visual.transform, "Pata escritorio", position + new Vector3(side, 0.45f, 0f),
                         new Vector3(0.1f, 0.9f, 0.6f), material);
             }
-            Label(parent, plan.Label, position + new Vector3(0f, 2.4f, -0.3f));
+            Label(visual.transform, plan.Label, position + new Vector3(0f, 2.4f, -0.3f));
         }
 
         static GameObject Cube(Transform parent, string name, Vector3 position, Vector3 scale, Material material)

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using TrabajoSocial.Application;
 using TrabajoSocial.Domain;
@@ -43,6 +44,10 @@ namespace TrabajoSocial.Presentation.Ui
                 return;
             }
             speaker.text = view.SpeakerName;
+            var character = Services.Definition.characters.Single(item => item.id == view.SpeakerId);
+            var showTrust = character.role != "Servicio externo simulado" && character.role != "Medicina interna";
+            trustLabel.gameObject.SetActive(showTrust);
+            segments[0].transform.parent.gameObject.SetActive(showTrust);
             trustLabel.text = TrustBarMapper.Label(view.TrustLevel);
             var filled = TrustBarMapper.Segments(view.TrustLevel);
             for (var i = 0; i < segments.Length; i++)
