@@ -34,7 +34,10 @@ namespace TrabajoSocial.Presentation.Composition
             }
             instance = this;
             DontDestroyOnLoad(gameObject);
+            settings.Load(new PlayerPrefsSettingsStore());
+            AudioListener.volume = settings.Volume;
             if (catalog != null) Initialize(catalog, caseId, locationRoutes);
+            else LoadError = "No se ha asignado el catálogo del caso.";
         }
 
         void OnEnable()

@@ -168,7 +168,9 @@ namespace TrabajoSocial.Application
                 !evaluator.IsMet(r, snapshot)).Select(Describe) : Enumerable.Empty<string>())),
                 definition.resources.Where(r => snapshot.Resources.ContainsKey(r.id)).Select(r =>
                 new SupportViewModel(r.id, r.name, snapshot.Resources[r.id].Status,
-                draft.SelectedResourceIds.Contains(r.id), Enumerable.Empty<string>())), draft,
+                draft.SelectedResourceIds.Contains(r.id),
+                snapshot.Resources[r.id].Status == Statuses.Conditional ? r.requirements.Where(c =>
+                !evaluator.IsMet(c, snapshot)).Select(Describe) : Enumerable.Empty<string>())), draft,
                 actions.GetAvailableActions(snapshot, definition), definition.recommendations.Select(r =>
                 new DossierCatalogItem(r.id, r.label)), definition.followUps.Select(f =>
                 new DossierCatalogItem(f.id, f.label)));

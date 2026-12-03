@@ -42,7 +42,6 @@ namespace TrabajoSocial.Presentation.Composition
             if (root.Services == null)
             {
                 Debug.LogError(root.LoadError ?? "Game services have not been configured.", this);
-                return;
             }
             textScale?.Dispose();
             textScale = new UiTextScale(root.Settings);
@@ -51,6 +50,7 @@ namespace TrabajoSocial.Presentation.Composition
                 if (consumer is ModalPresenterBase modal) modal.SetCoordinator(modalCoordinator);
                 if (consumer is IGameServicesConsumer target) target.Bind(root.Services);
                 else Debug.LogError("Scene consumer must implement IGameServicesConsumer.", consumer);
+                if (consumer is IGameContextConsumer context) context.BindContext(root);
                 if (consumer is ITextScaleListener listener) textScale.Register(listener);
             }
         }

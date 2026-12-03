@@ -10,9 +10,13 @@ namespace TrabajoSocial.Presentation.Ui
         [SerializeField] NotificationPresenter notifications;
         ModalCoordinator coordinator;
         IDisposable modalLock;
+        int openedFrame = -1;
+        static int escapeHandledFrame = -1;
+        public static bool EscapeHandledThisFrame => escapeHandledFrame == Time.frameCount;
         protected RectTransform Panel { get; private set; }
         public bool IsOpen { get; private set; }
         public virtual int Priority => 0;
+        protected virtual bool AllowWithoutServices => false;
 
         public void SetCoordinator(ModalCoordinator value)
         {
@@ -32,11 +36,12 @@ namespace TrabajoSocial.Presentation.Ui
 
         public virtual void Open()
         {
-            if (IsOpen || Services == null || !isActiveAndEnabled) return;
+            if (IsOpen || (Services == null && !AllowWithoutServices) || !isActiveAndEnabled) return;
             if (coordinator == null) coordinator = new ModalCoordinator();
             if (!coordinator.TryOpen(this, Priority)) return;
             IsOpen = true;
-            modalLock = Services.Modals.Acquire();
+            openedFrame = Time.frameCount;
+            modalLock = Services?.Modals.Acquire();
             Panel.gameObject.SetActive(true);
             ApplyTextScale(TextScale);
         }
@@ -58,7 +63,12 @@ namespace TrabajoSocial.Presentation.Ui
 
         protected virtual void Update()
         {
-            if (IsOpen && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) Close();
+            if (IsOpen && openedFrame != Time.frameCount && !EscapeHandledThisFrame &&
+                Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+            {
+                escapeHandledFrame = Time.frameCount;
+                Close();
+            }
         }
 
         protected void NotifyError(string error)
