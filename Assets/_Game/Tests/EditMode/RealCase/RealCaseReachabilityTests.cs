@@ -11,7 +11,8 @@ namespace TrabajoSocial.Tests
             "INV01", "INV02", "INV03", "INV04", "INV05", "INV05_MEET", "INV06", "INV07",
             "INV08", "INV08_HOME", "INV09", "INV09_TALK", "MOVE_RETURN", "OBS_FRIDGE",
             "OBS_KITCHEN", "OBS_CANE", "OBS_BATH", "OBS_BED", "INT01", "INT02", "INT03",
-            "INT03_HOME", "INT04", "INT05", "INT05_HOMECARE", "INT05_TEMP", "INT06", "INT07", "INT08"
+            "INT03_HOME", "INT04", "INT05", "INT05_HOMECARE", "INT05_TEMP", "INT06", "INT07", "INT08",
+            "WAIT", "INV05_TAXI"
         };
 
         [Test]
@@ -35,13 +36,18 @@ namespace TrabajoSocial.Tests
                 RealCaseRoutes.InterviewElena(player);
                 RealCaseRoutes.ConsultJoaquin(player);
                 player.Talk("INV05", "D_DAUGHTER_CALL_Q001");
-                player.Talk("INV02", "D_DOCTOR_Q007");
+                player.Talk("INV02", "D_DOCTOR_Q004");
             }
 
             var action = player.Definition.actions.Single(a => a.id == actionId);
             if (actionId == "INV05_MEET")
             {
                 player.AdvanceWithDoctorTo(240);
+            }
+
+            if (actionId == "INV05_TAXI")
+            {
+                player.AdvanceWithDoctorTo(120);
             }
 
             if (action.locationId == "home")

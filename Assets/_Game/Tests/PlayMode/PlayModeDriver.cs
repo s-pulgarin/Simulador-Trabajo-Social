@@ -26,6 +26,7 @@ namespace TrabajoSocial.Tests.PlayMode
         internal CaseSnapshot State => Services.Session.GetSnapshot();
         internal CaseDefinition Definition => Services.Definition;
         internal int TaxiMessages { get; private set; }
+        internal int DischargeMessages { get; private set; }
 
         internal T Presenter<T>() where T : Component
         {
@@ -191,6 +192,7 @@ namespace TrabajoSocial.Tests.PlayMode
 
         internal string TargetLabel(string actionId)
         {
+            if (actionId == "WAIT") return "Escritorio / bandeja de tareas";
             var action = Definition.actions.Single(item => item.id == actionId);
             if (action.locationId == "hospital_office" && !string.IsNullOrEmpty(action.dialogueId) &&
                 actionId != "INV05_MEET") return "Teléfono";
@@ -219,6 +221,11 @@ namespace TrabajoSocial.Tests.PlayMode
             {
                 yield return WaitForModal<DialoguePresenter>();
                 Assert.That(State.ActiveDialogueId, Is.EqualTo(action.dialogueId), "BUG: diálogo " + actionId);
+            }
+
+            if (actionId == "WAIT")
+            {
+                yield return DrainEvents();
             }
         }
 
@@ -269,7 +276,10 @@ namespace TrabajoSocial.Tests.PlayMode
         {
             yield return Do(actionId);
             yield return ChooseDialogue(choices);
-            yield return PressButton("Terminar entrevista", Presenter<DialoguePresenter>(), true);
+            if (!string.IsNullOrEmpty(State.ActiveDialogueId))
+            {
+                yield return PressButton("Terminar entrevista", Presenter<DialoguePresenter>(), true);
+            }
             Assert.That(State.ActiveDialogueId, Is.Null.Or.Empty, "BUG: no terminó " + actionId);
             yield return DrainEvents();
         }
@@ -284,6 +294,8 @@ namespace TrabajoSocial.Tests.PlayMode
             {
                 Assert.That(++guard, Is.LessThan(10), "BUG: mensajes de evento repetidos");
                 if (Texts(eventPresenter).Any(text => text.Contains("taxi"))) TaxiMessages++;
+                var discharge = Definition.events.Single(item => item.id == "EV_DISCHARGE");
+                if (Texts(eventPresenter).Contains(discharge.text)) DischargeMessages++;
                 yield return PressButton("Cerrar", eventPresenter, true);
                 yield return null;
                 yield return null;

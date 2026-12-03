@@ -15,13 +15,12 @@ namespace TrabajoSocial.Tests
             player.SelectSupport(SupportKind.Commitment, "C_S1_EXTERNAL");
             Assert.That(Support(player, "C_S1_EXTERNAL").CountsAsEffectiveSupport, Is.False);
             player.Do("INV06");
-            player.Topic("D_SON1_Q013");
+            player.Topic("D_SON1_Q007");
             Assert.That(player.State.Commitments["C_S1_EXTERNAL"].Status, Is.EqualTo(Statuses.Conditional));
             Assert.That(Support(player, "C_S1_EXTERNAL").OutstandingRequirements, Is.Not.Empty);
-            player.Topic("D_SON1_Q003");
-            player.Choose("D_SON1_Q004");
+            player.Topic("D_SON1_Q002");
             var historyCount = player.State.History.Count;
-            var denied = player.Session.Execute(new SelectChoiceCommand("D_SON1_Q011"));
+            var denied = player.Session.Execute(new SelectChoiceCommand("D_SON1_Q006"));
             Assert.That(denied.Success, Is.False);
             Assert.That(player.State.History.Count, Is.EqualTo(historyCount));
             Assert.That(player.State.Commitments["C_S1_EXTERNAL"].Status, Is.EqualTo(Statuses.Conditional));
@@ -29,12 +28,12 @@ namespace TrabajoSocial.Tests
             player.End();
             player.Talk("INT05_HOMECARE", "D_HOMECARE_Q001");
             Assert.That(player.State.Resources["RE_HOMECARE"].Status, Is.EqualTo(Statuses.Conditional));
-            player.Talk("INV07", "D_SON2_Q003", "D_SON2_Q017");
+            player.Talk("INV07", "D_SON2_Q001", "D_SON2_Q004", "D_SON2_Q011");
             Assert.That(player.State.Commitments["C_S2_EXTERNAL"].Status, Is.EqualTo(Statuses.Confirmed));
             Assert.That(player.State.Commitments["C_S1_EXTERNAL"].Status, Is.EqualTo(Statuses.Conditional));
-            player.Talk("INV06", "D_SON1_Q011");
+            player.Talk("INV06", "D_SON1_Q006");
             Assert.That(Support(player, "C_S1_EXTERNAL").CountsAsEffectiveSupport, Is.True);
-            player.Talk("INT05_HOMECARE", "D_HOMECARE_Q003");
+            player.Talk("INT05_HOMECARE", "D_HOMECARE_Q002");
             Assert.That(player.State.Resources["RE_HOMECARE"].Status, Is.EqualTo(Statuses.Confirmed));
             var evaluator = new ConditionEvaluator();
             foreach (var commitment in player.Definition.commitments.Where(c =>
@@ -53,14 +52,14 @@ namespace TrabajoSocial.Tests
             var player = new RealCasePlayer();
             RealCaseRoutes.InterviewElena(player);
             RealCaseRoutes.ArrangeDaughterMeeting(player);
-            player.Talk("INV05_MEET", "D_DAUGHTER_MEET_Q001", "D_DAUGHTER_MEET_Q019");
+            player.Talk("INV05_MEET", "D_DAUGHTER_MEET_Q003", "D_DAUGHTER_MEET_Q013");
             Assert.That(player.State.Commitments["C_D_FOOD"].Status, Is.EqualTo(Statuses.Confirmed));
             player.SelectSupport(SupportKind.Commitment, "C_D_FOOD");
             player.SelectRecommendation("REC_HOME");
             player.Submit();
             var result = player.Evaluate();
             Assert.That(result.Outcome, Is.EqualTo(Outcome.Insufficient));
-            Assert.That(result.TriggeredCriticalRules.Select(r => r.Id), Does.Contain("CR_HOME_RISK"));
+            Assert.That(result.TriggeredCriticalRules.Select(r => r.Id), Does.Contain("CR_HOME_UNSAFE"));
             Assert.That(result.Dimensions.Single(d => d.DimensionId == "safety").Result,
                 Is.EqualTo(Results.Insufficient));
         }
@@ -87,7 +86,7 @@ namespace TrabajoSocial.Tests
             player.Talk("INT03", "D_NEIGHBOR_SUPPORT_Q001");
             Assert.That(player.State.Commitments.ToDictionary(c => c.Key, c => c.Value.Status),
                 Is.EquivalentTo(agreements));
-            Assert.That(player.State.Commitments.Count, Is.EqualTo(10));
+            Assert.That(player.State.Commitments.Count, Is.EqualTo(11));
             Assert.That(player.State.AppliedOnceKeys, Is.EquivalentTo(keys));
         }
 
@@ -160,6 +159,71 @@ namespace TrabajoSocial.Tests
         {
             return player.Services.Dossier.GetView(player.State, player.Definition)
                 .Commitments.Single(c => c.Id == id);
+        }
+
+        [Test]
+        public void S13_TrustCanRecoverAfterColdOpeningAndSonRefusal()
+        {
+            var player = new RealCasePlayer();
+            player.Do("INV03");
+            player.Topic("D_ELENA_Q003");
+            player.Topic("D_ELENA_Q004");
+            player.Topic("D_ELENA_Q007");
+            player.Topic("D_ELENA_Q020");
+            Assert.That(player.Services.Dialogue.GetView(player.State, player.Definition).Options
+                .Any(o => o.ChoiceId == "D_ELENA_Q_DISCLOSE_F"), Is.False);
+            player.Topic("D_ELENA_Q009");
+            player.Topic("D_ELENA_Q_DISCLOSE_T");
+            Assert.That(player.State.Facts.ContainsKey("F_ABUSE"), Is.True,
+                "CONTENIDO: Elena no recupera confianza para revelar");
+            player.End();
+            player.Talk("INV07", "D_SON2_Q001", "D_SON2_Q004", "D_SON2_Q011");
+            player.Talk("INV06", "D_SON1_Q008", "D_SON1_Q002", "D_SON1_Q001",
+                "D_SON1_Q009", "D_SON1_Q006");
+            Assert.That(player.State.Commitments["C_S1_EXTERNAL"].Status, Is.EqualTo(Statuses.Confirmed),
+                "CONTENIDO: hijo 1 no se recupera tras perder 5 de confianza");
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void DialogueService_FiltersThresholdVariantsWithoutDuplicateVisibleText(bool highTrust)
+        {
+            var player = new RealCasePlayer();
+            RealCaseRoutes.InterviewElena(player);
+            RealCaseRoutes.ArrangeDaughterMeeting(player);
+            player.Do("INV05_MEET");
+            if (highTrust)
+            {
+                player.Topic("D_DAUGHTER_MEET_Q003");
+            }
+
+            player.Topic("D_DAUGHTER_MEET_Q002");
+            AssertOptions(player);
+            var options = player.Services.Dialogue.GetView(player.State, player.Definition).Options;
+            Assert.That(options.Select(o => o.ChoiceId),
+                Does.Contain(highTrust ? "D_DAUGHTER_MEET_Q013" : "D_DAUGHTER_MEET_Q014"));
+            Assert.That(options.Select(o => o.ChoiceId),
+                Does.Not.Contain(highTrust ? "D_DAUGHTER_MEET_Q014" : "D_DAUGHTER_MEET_Q013"));
+            player.End();
+            player.Do("INT06");
+            player.Topic("D_ELENA_PLAN_Q003");
+            AssertOptions(player);
+            Assert.That(player.Services.Dialogue.GetView(player.State, player.Definition).Options
+                .Select(o => o.ChoiceId), Does.Contain("D_ELENA_PLAN_Q019"));
+            player.End();
+        }
+
+        private static void AssertOptions(RealCasePlayer player)
+        {
+            var view = player.Services.Dialogue.GetView(player.State, player.Definition);
+            Assert.That(view.Options.Select(o => o.Text).Distinct().Count(), Is.EqualTo(view.Options.Count),
+                "CONTENIDO: variantes duplican texto visible en " + player.State.ActiveNodeId);
+            var node = player.Definition.dialogues.Single(d => d.id == player.State.ActiveDialogueId)
+                .nodes.Single(n => n.id == player.State.ActiveNodeId);
+            var evaluator = new ConditionEvaluator();
+            Assert.That(view.Options.Select(o => o.ChoiceId), Is.EquivalentTo(node.choices
+                .Where(c => evaluator.AreAllMet(c.conditions, player.State)).Select(c => c.id)),
+                "BUG: DialogueService no filtra exactamente las opciones disponibles");
         }
     }
 }

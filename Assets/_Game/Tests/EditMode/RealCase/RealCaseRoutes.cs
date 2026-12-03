@@ -7,15 +7,16 @@ namespace TrabajoSocial.Tests
     {
         internal static void InterviewElena(RealCasePlayer player)
         {
-            player.Talk("INV03", "D_ELENA_Q001", "D_ELENA_Q004", "D_ELENA_Q012",
-                "D_ELENA_Q018", "D_ELENA_Q026", "D_ELENA_Q028", "D_ELENA_Q036",
-                "D_ELENA_Q040", "D_ELENA_Q048");
+            player.Talk("INV03", "D_ELENA_Q001", "D_ELENA_Q004", "D_ELENA_Q005",
+                "D_ELENA_Q006", "D_ELENA_Q007", "D_ELENA_Q020", "D_ELENA_Q_DISCLOSE_F",
+                "D_ELENA_Q028", "D_ELENA_Q007", "D_ELENA_Q022", "D_ELENA_Q011");
         }
 
         internal static void ConsultJoaquin(RealCasePlayer player)
         {
-            player.Talk("INV04", "D_JOAQUIN_Q001", "D_JOAQUIN_Q006", "D_JOAQUIN_Q008",
-                "D_JOAQUIN_Q010", "D_JOAQUIN_Q012", "D_JOAQUIN_Q014", "D_JOAQUIN_Q018");
+            player.Talk("INV04", "D_JOAQUIN_Q001", "D_JOAQUIN_Q011", "D_JOAQUIN_Q006",
+                "D_JOAQUIN_Q007", "D_JOAQUIN_Q008", "D_JOAQUIN_Q009", "D_JOAQUIN_Q010",
+                "D_JOAQUIN_Q012");
         }
 
         internal static RealCasePlayer ReviewPlan(bool visit = false)
@@ -32,9 +33,9 @@ namespace TrabajoSocial.Tests
             player.Talk("INT03", "D_NEIGHBOR_SUPPORT_Q001");
             player.Talk("INT04", "D_PROTECTION_Q001");
             player.Talk("INT05", "D_MUNICIPAL_Q001");
-            player.Talk("INT07", "D_MEDICAL_PLAN_Q003");
-            player.Talk("INT06", "D_ELENA_PLAN_Q007", "D_ELENA_PLAN_Q009", "D_ELENA_PLAN_Q011");
-            player.Talk("INT08", "D_FOLLOW_Q001", "D_FOLLOW_Q003");
+            player.Talk("INT07", "D_MEDICAL_PLAN_Q001", "D_MEDICAL_PLAN_Q002", "D_MEDICAL_PLAN_Q003");
+            player.Talk("INT06", "D_ELENA_PLAN_Q001", "D_ELENA_PLAN_Q010");
+            player.Talk("INT08", "D_FOLLOW_Q001", "D_FOLLOW_Q002");
             FillReport(player);
             return player;
         }
@@ -45,9 +46,9 @@ namespace TrabajoSocial.Tests
             player.Do("INV09");
             Assert.That(player.State.CurrentLocationId, Is.EqualTo("home"));
             Assert.That(player.State.ElapsedMinutes - before, Is.EqualTo(30));
-            player.Talk("INV09_TALK", "D_JOAQUIN_HOME_Q001", "D_JOAQUIN_HOME_Q002",
-                "D_JOAQUIN_HOME_Q004", "D_JOAQUIN_HOME_Q006", "D_JOAQUIN_HOME_Q008",
-                "D_JOAQUIN_HOME_Q010");
+            player.Talk("INV09_TALK", "D_JOAQUIN_HOME_Q001", "D_JOAQUIN_HOME_Q003",
+                "D_JOAQUIN_HOME_Q004", "D_JOAQUIN_HOME_Q005", "D_JOAQUIN_HOME_Q006",
+                "D_JOAQUIN_HOME_Q007", "D_JOAQUIN_HOME_Q008", "D_JOAQUIN_HOME_Q009");
             foreach (var observation in new[] { "OBS_FRIDGE", "OBS_KITCHEN", "OBS_CANE", "OBS_BATH", "OBS_BED" })
             {
                 player.Do(observation);
@@ -63,24 +64,28 @@ namespace TrabajoSocial.Tests
         internal static void FillReport(RealCasePlayer player)
         {
             foreach (var id in new[] { "F_ABUSE", "F_001", "F_J_FOOD", "F_PENSION",
-                "F_E_MONEY", "F_E_NEAR", "F_J_NEAR" })
+                "F_E_MONEY", "F_E_NEAR", "F_J_NEAR", "F_DISTRESS" })
             {
                 player.SelectFact(id);
             }
 
-            foreach (var id in new[] { "R_ABUSE", "R_E_CARE", "R_J_CARE", "R_ECON" })
+            foreach (var id in new[] { "R_ABUSE", "R_E_CARE", "R_J_CARE", "R_ECON", "R_DISTRESS" })
             {
                 player.SelectRisk(id);
             }
 
             player.SelectSupport(SupportKind.Commitment, "C_N_FOOD");
-            foreach (var id in new[] { "RE_PROTECTION", "RE_REVIEW", "RE_FOOD" })
+            foreach (var id in new[] { "RE_PROTECTION", "RE_REVIEW", "RE_FOOD", "RE_PSYCH" })
             {
                 player.SelectSupport(SupportKind.Resource, id);
             }
 
             player.SelectFollowUp("S_ELENA");
             player.SelectFollowUp("S_JOAQUIN");
+            player.SelectFollowUp("S_PROTECTION");
+            player.Relate("F_ABUSE", "R_ABUSE");
+            player.Relate("F_J_FOOD", "R_J_CARE");
+            player.Prioritize("R_ABUSE", "R_J_CARE", "R_ECON");
             player.SelectRecommendation("REC_REVIEW");
         }
 

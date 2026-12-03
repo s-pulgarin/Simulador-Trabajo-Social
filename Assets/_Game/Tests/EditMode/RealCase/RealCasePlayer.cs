@@ -43,7 +43,19 @@ namespace TrabajoSocial.Tests
 
         internal void Choose(string choiceId)
         {
+            Assert.That(Services.Dialogue.GetView(State, Definition).Options.Any(o => o.ChoiceId == choiceId),
+                Is.True, "CONTENIDO: opcion no disponible " + choiceId + " en " + State.ActiveNodeId);
             Require(Session.Execute(new SelectChoiceCommand(choiceId)), "Opcion " + choiceId);
+        }
+
+        internal void Relate(string first, string second, bool selected = true)
+        {
+            Require(Session.Execute(new SetRelationCommand(first, second, selected)), "Relacion " + first);
+        }
+
+        internal void Prioritize(params string[] ids)
+        {
+            Require(Session.Execute(new SetPrioritiesCommand(ids)), "Prioridades");
         }
 
         // Solo navega por enlaces sin efectos; las decisiones se escriben explicitamente en cada ruta.
@@ -138,7 +150,10 @@ namespace TrabajoSocial.Tests
                 Topic(choice);
             }
 
-            End();
+            if (!string.IsNullOrEmpty(State.ActiveDialogueId))
+            {
+                End();
+            }
         }
 
         internal void AdvanceWithDoctorTo(int minute)
@@ -147,6 +162,47 @@ namespace TrabajoSocial.Tests
             while (State.ElapsedMinutes < minute)
             {
                 Talk("INV02");
+            }
+        }
+
+        internal void AdvanceTo(int minute)
+        {
+            var remaining = minute - State.ElapsedMinutes;
+            var paths = new Dictionary<int, List<string>> { { 0, new List<string>() } };
+            for (var cost = 0; cost <= remaining; cost++)
+            {
+                if (!paths.ContainsKey(cost))
+                {
+                    continue;
+                }
+
+                foreach (var id in new[] { "WAIT", "INV02", "INV05" })
+                {
+                    var action = Definition.actions.Single(a => a.id == id);
+                    if (!new ConditionEvaluator().AreAllMet(action.conditions, State))
+                    {
+                        continue;
+                    }
+
+                    var next = cost + action.costMinutes;
+                    if (next <= remaining && !paths.ContainsKey(next))
+                    {
+                        paths[next] = new List<string>(paths[cost]) { id };
+                    }
+                }
+            }
+
+            Assert.That(paths.ContainsKey(remaining), Is.True, "CONTENIDO: no hay ruta temporal hasta " + minute);
+            foreach (var id in paths[remaining])
+            {
+                if (id == "WAIT")
+                {
+                    Do(id);
+                }
+                else
+                {
+                    Talk(id);
+                }
             }
         }
 

@@ -91,7 +91,8 @@ namespace TrabajoSocial.Tests.PlayMode
             Assert.That(driver.Presenter<ActionMenuPresenter>().IsOpen, Is.False,
                 "BUG: teléfono inicial ofrece acciones sin F_HOME");
             Assert.That(PlayModeDriver.Texts(driver.Presenter<NotificationPresenter>()),
-                Does.Contain("Aún no tienes a quién llamar. Revisa la carpeta médica y habla con Elena."), "BUG: teléfono vacío sin mensaje claro");
+                Does.Contain("Aún no tienes a quién llamar. Revisa la carpeta médica y habla con Elena."),
+                "BUG: teléfono vacío sin mensaje claro");
             yield return driver.Do("INV01");
             Assert.That(driver.State.ElapsedMinutes, Is.EqualTo(10), "BUG: carpeta médica no cobra 10 minutos");
             Assert.That(driver.State.CompletedActions.ContainsKey("INV01"), Is.True, "BUG: INV01 no registrado");
@@ -140,9 +141,9 @@ namespace TrabajoSocial.Tests.PlayMode
             Assert.That(driver.State.ElapsedMinutes, Is.EqualTo(before + 30), "BUG: coste ida");
             foreach (var id in facts)
                 Assert.That(driver.State.Facts.ContainsKey(id), Is.True, "BUG: viaje pierde hecho " + id);
-            yield return driver.Talk("INV09_TALK", "D_JOAQUIN_HOME_Q001", "D_JOAQUIN_HOME_Q002",
-                "D_JOAQUIN_HOME_Q004", "D_JOAQUIN_HOME_Q006", "D_JOAQUIN_HOME_Q008",
-                "D_JOAQUIN_HOME_Q010");
+            yield return driver.Talk("INV09_TALK", "D_JOAQUIN_HOME_Q001", "D_JOAQUIN_HOME_Q003",
+                "D_JOAQUIN_HOME_Q004", "D_JOAQUIN_HOME_Q005", "D_JOAQUIN_HOME_Q006",
+                "D_JOAQUIN_HOME_Q007", "D_JOAQUIN_HOME_Q008", "D_JOAQUIN_HOME_Q009");
             var objects = new HashSet<GameObject>();
             foreach (var id in new[] { "OBS_FRIDGE", "OBS_KITCHEN", "OBS_CANE", "OBS_BATH", "OBS_BED" })
             {
@@ -179,23 +180,34 @@ namespace TrabajoSocial.Tests.PlayMode
                 "BUG: reunión disponible antes de las 12:00");
             Assert.That(PlayModeDriver.Texts(driver.Presenter<NotificationPresenter>()),
                 Does.Contain("Nada que hacer aquí ahora"), "BUG: reunión prematura sin mensaje");
-            // Misma alineación de costes de RealCaseRoutes: llamadas de 15 y entrevistas de 20.
-            while (driver.State.ElapsedMinutes % 20 != 0) yield return driver.Talk("INV05");
-            while (driver.State.ElapsedMinutes < 180)
+            var beforeWait = driver.State.ElapsedMinutes;
+            yield return driver.Do("WAIT");
+            yield return driver.Do("WAIT");
+            Assert.That(driver.State.ElapsedMinutes, Is.EqualTo(beforeWait + 60),
+                "BUG: escritorio no permite WAIT dos veces a 30 min");
+            while (driver.State.ElapsedMinutes < 120)
             {
                 yield return driver.Talk("INV02");
-                Assert.That(driver.TaxiMessages, Is.EqualTo(driver.State.ElapsedMinutes >= 180 ? 1 : 0),
-                    "BUG: mensaje taxi fuera del umbral de las 11:00");
+                Assert.That(driver.TaxiMessages, Is.EqualTo(driver.State.ElapsedMinutes >= 120 ? 1 : 0),
+                    "BUG: mensaje taxi fuera del umbral de las 10:00");
             }
-            Assert.That(driver.State.ElapsedMinutes, Is.EqualTo(180), "BUG: ruta no alcanza umbral taxi exacto");
-            Assert.That(driver.State.FiredEvents.Count(id => id == "EV_TAXI"), Is.EqualTo(1),
+            Assert.That(driver.State.ElapsedMinutes, Is.EqualTo(130), "BUG: ruta no cruza minuto 120 del taxi");
+            Assert.That(driver.State.FiredEvents.Count(id => id == "EV_TAXI_MEET"), Is.EqualTo(1),
                 "BUG: evento taxi duplicado");
+            yield return driver.Talk("INV05_TAXI", "D_TAXI_REPLY_Q002");
+            Assert.That(driver.State.Flags["taxi_replied"], Is.EqualTo("yes"),
+                "BUG: respuesta telefonica al taxi no aplicada");
+            while (driver.State.ElapsedMinutes % 20 != 0) yield return driver.Talk("INV05");
             while (driver.State.ElapsedMinutes < 240) yield return driver.Talk("INV02");
             yield return driver.Talk("INV05_MEET");
             Assert.That(driver.State.CompletedActions.ContainsKey("INV05_MEET"), Is.True,
                 "BUG: no se ejecuta reunión desde mediodía");
             Assert.That(driver.TaxiMessages, Is.EqualTo(1), "BUG: mensaje taxi mostrado más de una vez");
             yield return driver.Talk("INT03", "D_NEIGHBOR_SUPPORT_Q001");
+            while (driver.State.ElapsedMinutes < 300) yield return driver.Talk("INV02");
+            Assert.That(driver.DischargeMessages, Is.EqualTo(1), "BUG: aviso de alta ausente/duplicado");
+            yield return driver.Do("WAIT");
+            Assert.That(driver.DischargeMessages, Is.EqualTo(1), "BUG: aviso de alta se muestra otra vez");
             yield return EditDossier();
             driver.Interact("Informe final");
             yield return driver.WaitForModal<ReportPresenter>();
@@ -274,15 +286,16 @@ namespace TrabajoSocial.Tests.PlayMode
 
         IEnumerator InterviewElena()
         {
-            yield return driver.Talk("INV03", "D_ELENA_Q001", "D_ELENA_Q004", "D_ELENA_Q012",
-                "D_ELENA_Q018", "D_ELENA_Q026", "D_ELENA_Q028", "D_ELENA_Q036",
-                "D_ELENA_Q040", "D_ELENA_Q048");
+            yield return driver.Talk("INV03", "D_ELENA_Q001", "D_ELENA_Q004", "D_ELENA_Q005",
+                "D_ELENA_Q006", "D_ELENA_Q007", "D_ELENA_Q020", "D_ELENA_Q_DISCLOSE_F",
+                "D_ELENA_Q028", "D_ELENA_Q007", "D_ELENA_Q022", "D_ELENA_Q011");
         }
 
         IEnumerator ConsultJoaquin()
         {
-            yield return driver.Talk("INV04", "D_JOAQUIN_Q001", "D_JOAQUIN_Q006", "D_JOAQUIN_Q008",
-                "D_JOAQUIN_Q010", "D_JOAQUIN_Q012", "D_JOAQUIN_Q014", "D_JOAQUIN_Q018");
+            yield return driver.Talk("INV04", "D_JOAQUIN_Q001", "D_JOAQUIN_Q011", "D_JOAQUIN_Q006",
+                "D_JOAQUIN_Q007", "D_JOAQUIN_Q008", "D_JOAQUIN_Q009", "D_JOAQUIN_Q010",
+                "D_JOAQUIN_Q012");
         }
 
         IEnumerator EditDossier()

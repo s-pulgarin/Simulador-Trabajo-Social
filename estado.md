@@ -81,3 +81,13 @@ Corregir asignación de catálogo en el constructor; prueba manual completa Main
 - Corregido: glifo ✓/• ausente en la fuente TMP (ahora ASCII); mensaje del teléfono sin acciones.
 - Iconos azules "T" = gizmos de editor (desaparecen con Gizmos off).
 - Pendiente: integrar docs/case_v2.json cuando el otro agente lo entregue (revalidar, regenerar escenas, repetir pruebas); recorrido visual manual completo (mover jugador con ratón) no hecho: la cobertura es automatizada.
+
+## Actualización 2026-12-03 (integración case v2 + contrato v1.1)
+- Contenido activo: `Assets/_Game/Content/Case01/case.json` = `docs/case_v2.json` + 5 reglas de rúbrica v1.1 (analysis +4, safety +1; insertadas con script; textos de feedback redactados por Claude, pendientes de revisión). La v1 sigue en Git (commit 7ed6f9a). Validación C#: Errors=0, Warnings=0.
+- Contrato JSON v1.1 (`docs/Contrato_JSON_v1.md`): `reportRelates`, `reportPriorityAtMost`; `schemaVersion` sigue en 1. Confirmaciones: los requisitos se validan solo en la transición a `confirmed` (Opción A); un compromiso ya confirmado no se invalida ni bloquea transacciones ajenas.
+- Constructor: escenas con `[GENERATED] Functional` (se regenera) y `[ART] Persistent` (nunca se toca); migración única desde el formato antiguo; anclajes `Anchor_<tipo>_<id>`; menú Toggle Provisional Geometry; documentación en `docs/Ambientacion_Escenas.md`. Verificado: un objeto en `[ART]/Props` sobrevivió a una re-ejecución sin duplicados.
+- Acciones v2 accesibles: INV05_TAXI en el teléfono, WAIT en el escritorio, INV01 carpeta médica, reunión, puertas, 5 observaciones (resumen del constructor en consola; verificación sin huérfanas).
+- Pruebas: 310/310 EditMode, 4/4 PlayMode (escenas reales con v2).
+- Decisión pendiente del usuario: las reglas de relaciones siguen la auditoría literal (evidencias de R_J_CARE: F_J_FOOD, F_N_FOOD, F_J_FOOD_MIN); excluyen F_OBS_FRIDGE/F_J_MOB_SELF.
+- Limitaciones: sin validación profesional externa de la rúbrica; `F_OBS_*` con sourceId joaquin; ocultar la geometría provisional elimina sus colisiones (el arte debe aportar suelo y paredes).
+- Próxima tarea: ambientación (importar assets en `[ART] Persistent`; no importados todavía).
