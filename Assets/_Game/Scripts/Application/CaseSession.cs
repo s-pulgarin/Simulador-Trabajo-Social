@@ -29,6 +29,7 @@ namespace TrabajoSocial.Application
             state=new CaseState(definition);
             effects.ValidateConfirmations(state, definition);
             Register<PerformActionCommand>(PerformAction, ValidateAction);
+            Register<SetLocationCommand>(SetLocationCommand.Apply);
             new DialogueCommands(conditions).Register(this);
             new DossierCommands(conditions).Register(this);
             Register<BeginClosingCommand>((command, context) =>
@@ -89,7 +90,7 @@ namespace TrabajoSocial.Application
         {
             if(executing)return new CommandResult(false, "CommandInProgress", GetSnapshot());
             if (state.Status != CaseStatus.Active && !(state.Status == CaseStatus.Closing &&
-                (command is IDossierCommand || command is EndDialogueCommand ||
+                (command is IDossierCommand || command is SetLocationCommand || command is EndDialogueCommand ||
                 command is SelectChoiceCommand || command is SubmitReportCommand)))
                 return new CommandResult(false, "CaseNotActive", GetSnapshot());
             if(command==null||!handlers.TryGetValue(command.GetType(),

@@ -1,0 +1,102 @@
+using System;
+using System.Collections.Generic;
+using TrabajoSocial.Application;
+using TrabajoSocial.Infrastructure;
+using TrabajoSocial.Presentation.Player;
+using TrabajoSocial.Presentation.Scenes;
+using UnityEngine;
+
+namespace TrabajoSocial.Presentation.Composition
+{
+    public sealed class GameBootstrapper : MonoBehaviour
+    {
+        static GameBootstrapper instance;
+        [SerializeField] CaseCatalog catalog;
+        [SerializeField] string caseId = "case01";
+        [SerializeField] string menuScene = "MainMenu";
+        [SerializeField] string hospitalScene = "Hospital";
+        [SerializeField] string homeScene = "Home";
+        [SerializeField] GameSettings settings = new GameSettings();
+        [SerializeField] List<LocationRoute> locationRoutes = new List<LocationRoute>();
+        InputLock inputLock;
+        LocationRouteMap routeMap;
+        public GameServices Services { get; private set; }
+        public GameFlow Flow { get; private set; }
+        public GameSettings Settings => settings;
+        public string LoadError { get; private set; }
+
+        void Awake()
+        {
+            if (instance != null && instance != this)
+            {
+                Destroy(gameObject);
+                return;
+            }
+            instance = this;
+            DontDestroyOnLoad(gameObject);
+            if (catalog != null) Initialize(catalog, caseId, locationRoutes);
+        }
+
+        void OnEnable()
+        {
+            if (instance == this) GameContext.BindingRequested += BindComposer;
+        }
+
+        void OnDisable()
+        {
+            GameContext.BindingRequested -= BindComposer;
+        }
+
+        void BindComposer(SceneComposer composer) => composer.Initialize(this);
+
+        public void Initialize(CaseCatalog source, string id, IEnumerable<LocationRoute> routes)
+        {
+            if (Services != null) return;
+            try
+            {
+                var definition = new JsonCaseRepository(new TextAssetCaseTextSource(source),
+                    new ContentValidator()).Load(id);
+                var configuredRoutes = new List<LocationRoute>();
+                foreach (var route in routes)
+                {
+                    configuredRoutes.Add(new LocationRoute
+                    {
+                        locationId = route.locationId,
+                        sceneName = route.sceneName == "$hospital" ? hospitalScene :
+                            route.sceneName == "$home" ? homeScene : route.sceneName,
+                        spawnPointId = route.spawnPointId
+                    });
+                }
+                var map = new LocationRouteMap(configuredRoutes);
+                routeMap = map;
+                foreach (var location in definition.locations) map.Resolve(location.id);
+                Services = GameServicesFactory.Create(definition);
+                inputLock = new InputLock(Services.Modals);
+                var transitions = gameObject.AddComponent<SceneFlowController>();
+                transitions.Initialize(Services, map);
+                Flow = new GameFlow(Services, transitions, map, menuScene);
+                settings.Volume = settings.Volume;
+                LoadError = null;
+            }
+            catch (Exception exception)
+            {
+                LoadError = exception.Message;
+                Debug.LogError(LoadError, this);
+            }
+        }
+
+        void OnDestroy()
+        {
+            if (instance != this) return;
+            inputLock?.Dispose();
+            Flow?.Dispose();
+            instance = null;
+        }
+
+        public bool IsLocalLocation(string locationId)
+        {
+            return routeMap.Resolve(locationId).sceneName ==
+                UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+        }
+    }
+}

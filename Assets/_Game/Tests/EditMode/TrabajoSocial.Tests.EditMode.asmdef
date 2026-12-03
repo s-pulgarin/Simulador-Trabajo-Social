@@ -5,6 +5,7 @@
     "TrabajoSocial.Domain",
     "TrabajoSocial.Application",
     "TrabajoSocial.Infrastructure",
+    "TrabajoSocial.Presentation",
     "UnityEngine.TestRunner",
     "UnityEditor.TestRunner"
   ],

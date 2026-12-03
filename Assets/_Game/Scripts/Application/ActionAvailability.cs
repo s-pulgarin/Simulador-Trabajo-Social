@@ -26,6 +26,11 @@ namespace TrabajoSocial.Application
             CostMinutes=action.costMinutes;
             UnavailableReason=reason;
         }
+
+        public static ActionAvailability PresentationEntry(string id, string title)
+        {
+            return new ActionAvailability(new ActionDef { id = id, title = title }, null);
+        }
     }
 }
 
