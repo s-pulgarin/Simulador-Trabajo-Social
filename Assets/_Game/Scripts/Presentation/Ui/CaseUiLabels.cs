@@ -7,6 +7,11 @@ namespace TrabajoSocial.Presentation.Ui
 {
     public static class CaseUiLabels
     {
+        public static string FactSourceLabel(string kind, string characterName)
+        {
+            return kind == FactKinds.Observation ? "Observación directa en vivienda" : characterName;
+        }
+
         public static string Dimension(string id)
         {
             switch (id)

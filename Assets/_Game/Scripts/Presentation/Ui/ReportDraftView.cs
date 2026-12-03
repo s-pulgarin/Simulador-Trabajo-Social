@@ -10,7 +10,11 @@ namespace TrabajoSocial.Presentation.Ui
         {
             var draft = view.Selection;
             UiBuilder.Text(parent, "Evidencias seleccionadas");
-            foreach (var fact in view.Facts.Where(f => f.Selected)) UiBuilder.Text(parent, fact.Fact.Text);
+            foreach (var fact in view.Facts.Where(f => f.Selected))
+            {
+                UiBuilder.Text(parent, fact.Fact.Text + "\nFuente: " +
+                    CaseUiLabels.FactSourceLabel(fact.Fact.Kind, fact.SourceName));
+            }
             UiBuilder.Text(parent, "Riesgos identificados");
             foreach (var risk in view.Risks.Where(r => r.Identified)) UiBuilder.Text(parent, risk.Label);
             var labels = view.Facts.ToDictionary(f => f.Fact.Id, f => f.Fact.Text);

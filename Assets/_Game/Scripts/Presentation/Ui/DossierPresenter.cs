@@ -60,7 +60,8 @@ namespace TrabajoSocial.Presentation.Ui
             {
                 case 0:
                     foreach (var item in view.Facts)
-                        ToggleRow.Create(Content, item.Fact.Text + "\nFuente: " + item.SourceName +
+                        ToggleRow.Create(Content, item.Fact.Text + "\nFuente: " +
+                            CaseUiLabels.FactSourceLabel(item.Fact.Kind, item.SourceName) +
                             " · " + CaseUiLabels.FactKind(item.Fact.Kind) + "\nRelevante", item.Selected,
                             selected => Execute(new SetFactSelectedCommand(item.Fact.Id, selected)));
                     break;

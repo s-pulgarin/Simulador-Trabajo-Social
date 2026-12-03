@@ -32,3 +32,6 @@ sysinfo.txt
 .utmp/
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# Copia cruda de assets descargados (los importados viven en Assets/_Art/Imported)
+Assets trabajo social/

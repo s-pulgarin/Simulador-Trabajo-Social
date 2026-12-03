@@ -9757,6 +9757,16 @@
                   "op": "reportRelates",
                   "targetId": "F_J_FOOD_MIN",
                   "valueString": "R_J_CARE"
+                },
+                {
+                  "op": "reportRelates",
+                  "targetId": "F_OBS_FRIDGE",
+                  "valueString": "R_J_CARE"
+                },
+                {
+                  "op": "reportRelates",
+                  "targetId": "F_J_MOB_SELF",
+                  "valueString": "R_J_CARE"
                 }
               ],
               "negate": true
