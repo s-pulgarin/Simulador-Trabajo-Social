@@ -91,11 +91,12 @@ namespace TrabajoSocial.Editor
                 new Vector3(1.4f, 0.3f, 0.8f);
             root.GetComponent<Renderer>().sharedMaterial = material;
             wiring.Interactable(root, plan);
-            if (plan.Kind == ProvisionalInteractionKind.Computer)
+            if (plan.Kind == ProvisionalInteractionKind.Meeting)
             {
-                var monitor = Cube(parent, "Monitor", position + new Vector3(0f, 1.4f, 0.2f),
-                    new Vector3(0.7f, 0.5f, 0.15f), material);
-                monitor.transform.SetParent(root.transform, true);
+                Cube(parent, "Silla reunión", position + new Vector3(0f, 0.5f, 1f),
+                    new Vector3(0.6f, 0.15f, 0.6f), material);
+                Cube(parent, "Respaldo reunión", position + new Vector3(0f, 0.9f, 1.3f),
+                    new Vector3(0.6f, 0.8f, 0.15f), material);
                 foreach (var side in new[] { -0.5f, 0.5f })
                     Cube(parent, "Pata escritorio", position + new Vector3(side, 0.45f, 0f),
                         new Vector3(0.1f, 0.9f, 0.6f), material);

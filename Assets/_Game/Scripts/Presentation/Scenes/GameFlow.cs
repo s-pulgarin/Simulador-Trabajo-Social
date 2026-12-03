@@ -15,6 +15,7 @@ namespace TrabajoSocial.Presentation.Scenes
         CaseSession observedSession;
         string location;
         IDisposable menuLock;
+        public SessionPresentationState Presentation { get; private set; }
 
         public GameFlow(GameServices services, SceneFlowController scenes, LocationRouteMap routes, string menuScene)
         {
@@ -30,6 +31,7 @@ namespace TrabajoSocial.Presentation.Scenes
 
         void ObserveSession()
         {
+            Presentation = new SessionPresentationState();
             if (observedSession != null) observedSession.StateChanged -= OnStateChanged;
             observedSession = services.Session;
             observedSession.StateChanged += OnStateChanged;

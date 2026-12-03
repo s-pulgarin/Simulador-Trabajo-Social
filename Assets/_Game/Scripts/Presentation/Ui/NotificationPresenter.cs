@@ -27,7 +27,7 @@ namespace TrabajoSocial.Presentation.Ui
         {
             ApplyTextScale(TextScale);
             message.text = value == "InsufficientTime"
-                ? "Tiempo insuficiente: puedes cerrar el caso desde el computador"
+                ? "Tiempo insuficiente: puedes cerrar el caso desde el informe final o el menú de pausa"
                 : value;
             expires = Time.unscaledTime + duration;
             toast.gameObject.SetActive(true);

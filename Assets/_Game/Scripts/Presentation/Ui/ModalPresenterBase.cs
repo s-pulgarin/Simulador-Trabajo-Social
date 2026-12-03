@@ -80,7 +80,7 @@ namespace TrabajoSocial.Presentation.Ui
             }
             notifications.ApplyTextScale(TextScale);
             notifications.Show(error == "InsufficientTime"
-                ? "Tiempo insuficiente: puedes cerrar el caso desde el computador"
+                ? "Tiempo insuficiente: puedes cerrar el caso desde el informe final o el menú de pausa"
                 : "No se pudo completar la acción: " + error);
         }
 

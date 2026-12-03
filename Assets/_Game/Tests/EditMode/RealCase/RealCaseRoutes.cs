@@ -1,0 +1,99 @@
+using NUnit.Framework;
+using TrabajoSocial.Application;
+
+namespace TrabajoSocial.Tests
+{
+    internal static class RealCaseRoutes
+    {
+        internal static void InterviewElena(RealCasePlayer player)
+        {
+            player.Talk("INV03", "D_ELENA_Q001", "D_ELENA_Q004", "D_ELENA_Q012",
+                "D_ELENA_Q018", "D_ELENA_Q026", "D_ELENA_Q028", "D_ELENA_Q036",
+                "D_ELENA_Q040", "D_ELENA_Q048");
+        }
+
+        internal static void ConsultJoaquin(RealCasePlayer player)
+        {
+            player.Talk("INV04", "D_JOAQUIN_Q001", "D_JOAQUIN_Q006", "D_JOAQUIN_Q008",
+                "D_JOAQUIN_Q010", "D_JOAQUIN_Q012", "D_JOAQUIN_Q014", "D_JOAQUIN_Q018");
+        }
+
+        internal static RealCasePlayer ReviewPlan(bool visit = false)
+        {
+            var player = new RealCasePlayer();
+            player.Do("INV01");
+            InterviewElena(player);
+            ConsultJoaquin(player);
+            if (visit)
+            {
+                Visit(player);
+            }
+
+            player.Talk("INT03", "D_NEIGHBOR_SUPPORT_Q001");
+            player.Talk("INT04", "D_PROTECTION_Q001");
+            player.Talk("INT05", "D_MUNICIPAL_Q001");
+            player.Talk("INT07", "D_MEDICAL_PLAN_Q003");
+            player.Talk("INT06", "D_ELENA_PLAN_Q007", "D_ELENA_PLAN_Q009", "D_ELENA_PLAN_Q011");
+            player.Talk("INT08", "D_FOLLOW_Q001", "D_FOLLOW_Q003");
+            FillReport(player);
+            return player;
+        }
+
+        internal static void Visit(RealCasePlayer player)
+        {
+            var before = player.State.ElapsedMinutes;
+            player.Do("INV09");
+            Assert.That(player.State.CurrentLocationId, Is.EqualTo("home"));
+            Assert.That(player.State.ElapsedMinutes - before, Is.EqualTo(30));
+            player.Talk("INV09_TALK", "D_JOAQUIN_HOME_Q001", "D_JOAQUIN_HOME_Q002",
+                "D_JOAQUIN_HOME_Q004", "D_JOAQUIN_HOME_Q006", "D_JOAQUIN_HOME_Q008",
+                "D_JOAQUIN_HOME_Q010");
+            foreach (var observation in new[] { "OBS_FRIDGE", "OBS_KITCHEN", "OBS_CANE", "OBS_BATH", "OBS_BED" })
+            {
+                player.Do(observation);
+            }
+
+            var returnMinute = player.State.ElapsedMinutes;
+            player.Do("MOVE_RETURN");
+            Assert.That(player.State.ElapsedMinutes - returnMinute, Is.EqualTo(30));
+            Assert.That(player.State.ElapsedMinutes - before - 20 - 5 * 4, Is.EqualTo(60));
+            Assert.That(player.State.CurrentLocationId, Is.EqualTo("hospital_office"));
+        }
+
+        internal static void FillReport(RealCasePlayer player)
+        {
+            foreach (var id in new[] { "F_ABUSE", "F_001", "F_J_FOOD", "F_PENSION",
+                "F_E_MONEY", "F_E_NEAR", "F_J_NEAR" })
+            {
+                player.SelectFact(id);
+            }
+
+            foreach (var id in new[] { "R_ABUSE", "R_E_CARE", "R_J_CARE", "R_ECON" })
+            {
+                player.SelectRisk(id);
+            }
+
+            player.SelectSupport(SupportKind.Commitment, "C_N_FOOD");
+            foreach (var id in new[] { "RE_PROTECTION", "RE_REVIEW", "RE_FOOD" })
+            {
+                player.SelectSupport(SupportKind.Resource, id);
+            }
+
+            player.SelectFollowUp("S_ELENA");
+            player.SelectFollowUp("S_JOAQUIN");
+            player.SelectRecommendation("REC_REVIEW");
+        }
+
+        internal static void ArrangeDaughterMeeting(RealCasePlayer player)
+        {
+            player.Talk("INV05", "D_DAUGHTER_CALL_Q001");
+            // INV05 cuesta 15; INV02 cuesta 20. Esta ruta alcanza 240 sin modificar el reloj.
+            while (player.State.ElapsedMinutes % 20 != 0)
+            {
+                player.Talk("INV05");
+            }
+
+            player.AdvanceWithDoctorTo(240);
+        }
+    }
+}

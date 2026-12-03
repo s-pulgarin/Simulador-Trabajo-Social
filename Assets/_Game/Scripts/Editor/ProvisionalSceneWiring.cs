@@ -18,6 +18,7 @@ namespace TrabajoSocial.Editor
         NotificationPresenter notifications;
         DossierPresenter dossier;
         ReportPresenter report;
+        InterconsultaPresenter interconsulta;
 
         public ProvisionalSceneWiring(SceneComposer composer)
         {
@@ -66,6 +67,12 @@ namespace TrabajoSocial.Editor
             Consumer<DialoguePresenter>();
             dossier = Consumer<DossierPresenter>();
             report = Consumer<ReportPresenter>();
+            interconsulta = Consumer<InterconsultaPresenter>();
+            Consumer<EventMessagePresenter>();
+            var context = UnityEditor.AssetDatabase.LoadAssetAtPath<TextAsset>(
+                "Assets/_Game/Content/Case01/interconsulta.txt");
+            if (context == null) throw new System.InvalidOperationException("Falta interconsulta.txt.");
+            SceneBuildSerialization.Set(interconsulta, "interconsulta", context);
             var results = Consumer<ResultsPresenter>();
             var pause = Consumer<PausePresenter>();
             var settings = Consumer<SettingsPresenter>();
@@ -86,14 +93,20 @@ namespace TrabajoSocial.Editor
         public void Interactable(GameObject root, ProvisionalInteraction plan)
         {
             ActionInteractable target;
-            if (plan.Kind == ProvisionalInteractionKind.Computer || plan.Kind == ProvisionalInteractionKind.Phone)
+            if (plan.Kind == ProvisionalInteractionKind.Phone)
             {
                 var tool = Consumer<ToolInteractable>(root);
-                SceneBuildSerialization.Set(tool, "toolKind", (int)(plan.Kind ==
-                    ProvisionalInteractionKind.Computer ? ToolKind.Computer : ToolKind.Phone));
-                SceneBuildSerialization.Set(tool, "dossierPresenter", dossier);
-                SceneBuildSerialization.Set(tool, "closingFlow", report);
+                SceneBuildSerialization.Set(tool, "toolKind", (int)ToolKind.Phone);
                 target = tool;
+            }
+            else if (plan.Kind == ProvisionalInteractionKind.Document)
+            {
+                var document = Consumer<DocumentInteractable>(root);
+                SceneBuildSerialization.Set(document, "documentKind", (int)plan.DocumentKind);
+                SceneBuildSerialization.Set(document, "interconsultaPresenter", interconsulta);
+                SceneBuildSerialization.Set(document, "dossierPresenter", dossier);
+                SceneBuildSerialization.Set(document, "closingFlow", report);
+                target = document;
             }
             else target = Consumer<ActionInteractable>(root);
             SceneBuildSerialization.Set(target, "label", plan.Label);

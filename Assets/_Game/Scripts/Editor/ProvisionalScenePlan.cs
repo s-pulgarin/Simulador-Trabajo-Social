@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using TrabajoSocial.Domain;
+using TrabajoSocial.Presentation.Interaction;
 
 namespace TrabajoSocial.Editor
 {
@@ -9,8 +10,10 @@ namespace TrabajoSocial.Editor
     {
         Character,
         Door,
-        Computer,
-        Phone
+        Document,
+        Phone,
+        Observation,
+        Meeting
     }
 
     public sealed class ProvisionalInteraction
@@ -18,12 +21,15 @@ namespace TrabajoSocial.Editor
         public ProvisionalInteractionKind Kind { get; }
         public string Label { get; }
         public string[] ActionIds { get; }
+        public DocumentKind DocumentKind { get; }
 
-        public ProvisionalInteraction(ProvisionalInteractionKind kind, string label, IEnumerable<string> actions)
+        public ProvisionalInteraction(ProvisionalInteractionKind kind, string label, IEnumerable<string> actions,
+            DocumentKind documentKind = DocumentKind.MedicalFolder)
         {
             Kind = kind;
             Label = label;
             ActionIds = actions.ToArray();
+            DocumentKind = documentKind;
         }
     }
 
@@ -46,7 +52,16 @@ namespace TrabajoSocial.Editor
         {
             var result = new List<ProvisionalInteraction>();
             var actions = definition.actions.Where(action => action.locationId == locationId).ToList();
-            var conversations = actions.Where(action => !string.IsNullOrEmpty(action.dialogueId));
+            var office = locationId == "hospital_office";
+            var meetings = actions.Where(IsMeeting).ToList();
+            foreach (var action in meetings)
+                result.Add(new ProvisionalInteraction(ProvisionalInteractionKind.Meeting,
+                    action.title, new[] { action.id }));
+            var calls = actions.Where(action => !meetings.Contains(action) &&
+                !string.IsNullOrEmpty(action.dialogueId) && (office || IsCall(action.title))).ToList();
+            var conversations = actions.Where(action => !string.IsNullOrEmpty(action.dialogueId) &&
+                string.IsNullOrEmpty(action.moveToLocationId) &&
+                !meetings.Contains(action) && !calls.Contains(action));
             foreach (var group in conversations.GroupBy(action =>
                 definition.dialogues.Single(dialogue => dialogue.id == action.dialogueId).characterId))
             {
@@ -60,20 +75,47 @@ namespace TrabajoSocial.Editor
                 var destination = definition.locations.Single(item => item.id == action.moveToLocationId);
                 var name = string.IsNullOrEmpty(destination.name) ? destination.id : destination.name;
                 result.Add(new ProvisionalInteraction(ProvisionalInteractionKind.Door,
-                    "Salir: " + name, new[] { action.id }));
+                    string.IsNullOrEmpty(action.title) ? "Salir: " + name : action.title, new[] { action.id }));
             }
             var tools = actions.Where(action => string.IsNullOrEmpty(action.dialogueId) &&
-                string.IsNullOrEmpty(action.moveToLocationId)).ToList();
-            result.Add(new ProvisionalInteraction(ProvisionalInteractionKind.Computer,
-                "Usar el computador", tools.Select(action => action.id)));
-            if (locationId == definition.startLocationId && tools.Count == 0)
+                string.IsNullOrEmpty(action.moveToLocationId) && !meetings.Contains(action)).ToList();
+            foreach (var action in tools)
             {
-                var calls = actions.Where(action => IsCall(action.title)).Select(action => action.id).ToArray();
-                if (calls.Length > 0)
-                    result.Add(new ProvisionalInteraction(ProvisionalInteractionKind.Phone,
-                        "Usar el teléfono", calls));
+                var observation = (action.title ?? string.Empty).StartsWith("Observar",
+                    StringComparison.OrdinalIgnoreCase);
+                result.Add(new ProvisionalInteraction(observation ? ProvisionalInteractionKind.Observation :
+                    ProvisionalInteractionKind.Document, action.title, new[] { action.id }));
+            }
+            if (calls.Count > 0)
+                result.Add(new ProvisionalInteraction(ProvisionalInteractionKind.Phone,
+                    "Teléfono", calls.Select(action => action.id)));
+            if (office || locationId == definition.startLocationId)
+            {
+                result.Add(Document("Interconsulta", DocumentKind.Interconsulta));
+                result.Add(Document("Expediente social", DocumentKind.SocialDossier));
+                result.Add(Document("Informe final", DocumentKind.FinalReport));
             }
             return result.AsReadOnly();
+        }
+
+        public static IReadOnlyList<string> UnassignedActions(CaseDefinition definition)
+        {
+            var assigned = new HashSet<string>(definition.locations.SelectMany(location =>
+                Interactions(definition, location.id)).SelectMany(item => item.ActionIds));
+            return definition.actions.Where(action => !assigned.Contains(action.id))
+                .Select(action => action.id).ToList().AsReadOnly();
+        }
+
+        static ProvisionalInteraction Document(string label, DocumentKind kind)
+        {
+            return new ProvisionalInteraction(ProvisionalInteractionKind.Document, label, Array.Empty<string>(), kind);
+        }
+
+        static bool IsMeeting(ActionDef action)
+        {
+            return action.id.EndsWith("_MEET", StringComparison.OrdinalIgnoreCase) ||
+                (action.dialogueId ?? string.Empty).IndexOf("MEET", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                (action.title ?? string.Empty).IndexOf("Reunirse", StringComparison.OrdinalIgnoreCase) >= 0;
         }
 
         static bool IsCall(string title)

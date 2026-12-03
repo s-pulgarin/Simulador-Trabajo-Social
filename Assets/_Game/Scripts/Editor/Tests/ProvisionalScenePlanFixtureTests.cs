@@ -44,7 +44,7 @@ namespace TrabajoSocial.Editor.Tests
         }
 
         [Test]
-        public void SeparatesTravelFromComputerActions()
+        public void SeparatesTravelFromDocumentActions()
         {
             var definition = Fixture();
             var travel = Action("FIXTURE_travel", "FIXTURE_office");
@@ -55,22 +55,21 @@ namespace TrabajoSocial.Editor.Tests
             var result = ProvisionalScenePlan.Interactions(definition, "FIXTURE_office");
             Assert.That(result.Single(item => item.Kind == ProvisionalInteractionKind.Door).ActionIds,
                 Is.EqualTo(new[] { "FIXTURE_travel" }));
-            Assert.That(result.Single(item => item.Kind == ProvisionalInteractionKind.Computer).ActionIds,
+            Assert.That(result.Single(item => item.Kind == ProvisionalInteractionKind.Document &&
+                item.ActionIds.Length > 0).ActionIds,
                 Is.EqualTo(new[] { "FIXTURE_record" }));
             Assert.That(result.Any(item => item.Kind == ProvisionalInteractionKind.Phone), Is.False);
         }
 
         [Test]
-        public void EmptyLocationStillOffersComputerForClosing()
+        public void EmptyNonOfficeLocationHasNoInventedInteractions()
         {
             var result = ProvisionalScenePlan.Interactions(Fixture(), "FIXTURE_home");
-            Assert.That(result.Count, Is.EqualTo(1));
-            Assert.That(result[0].Kind, Is.EqualTo(ProvisionalInteractionKind.Computer));
-            Assert.That(result[0].ActionIds, Is.Empty);
+            Assert.That(result, Is.Empty);
         }
 
         [Test]
-        public void AddsPhoneOnlyAtStartWhenThereAreCallsAndNoOtherToolActions()
+        public void KeepsCallsOnPhoneWhenStartLocationChanges()
         {
             var definition = Fixture();
             definition.characters.Add(new CharacterDef { id = "FIXTURE_person" });
@@ -83,7 +82,7 @@ namespace TrabajoSocial.Editor.Tests
                 Is.EqualTo(new[] { "FIXTURE_call_action" }));
             definition.startLocationId = "FIXTURE_home";
             Assert.That(ProvisionalScenePlan.Interactions(definition, "FIXTURE_office")
-                .Any(item => item.Kind == ProvisionalInteractionKind.Phone), Is.False);
+                .Any(item => item.Kind == ProvisionalInteractionKind.Phone), Is.True);
         }
 
         [Test]

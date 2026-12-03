@@ -26,6 +26,7 @@ namespace TrabajoSocial.Editor
         [MenuItem("Tools/Trabajo Social/Build Provisional Scenes")]
         public static void BuildProvisionalScenes()
         {
+            SceneSetup[] previousSetup = null;
             try
             {
                 if (importingTmp)
@@ -40,6 +41,7 @@ namespace TrabajoSocial.Editor
                     if (SceneManager.GetSceneAt(i).isDirty)
                         throw new InvalidOperationException("Guarda o descarta manualmente las escenas modificadas.");
                 }
+                previousSetup = EditorSceneManager.GetSceneManagerSetup();
                 var source = AssetDatabase.LoadAssetAtPath<TextAsset>(RealJsonPath) ??
                     AssetDatabase.LoadAssetAtPath<TextAsset>(ContentJsonPath);
                 if (source == null) throw new InvalidOperationException("No se encontró el JSON del caso.");
@@ -54,6 +56,8 @@ namespace TrabajoSocial.Editor
                 var wall = MaterialAsset("Wall", new Color(0.72f, 0.76f, 0.74f));
                 var prop = MaterialAsset("Props", new Color(0.17f, 0.43f, 0.53f));
                 var catalog = WriteCatalog(source, definition.id);
+                AssetDatabase.SaveAssets();
+                var catalogGuid = AssetDatabase.AssetPathToGUID(CatalogPath);
                 var routes = definition.locations.Select(location => new LocationRoute
                 {
                     locationId = location.id,
@@ -95,6 +99,18 @@ namespace TrabajoSocial.Editor
                         ProvisionalWorldBuilder.Build(definition, locations, wiring, floor, wall, prop);
                     }
                     wiring.Complete();
+                    AssetDatabase.SaveAssets();
+                    catalog = AssetDatabase.LoadAssetAtPath<CaseCatalog>(
+                        AssetDatabase.GUIDToAssetPath(catalogGuid));
+                    if (catalog == null) throw new InvalidOperationException("No se pudo recargar el catálogo.");
+                    SceneBuildSerialization.Set(composer, "fallbackCatalog", catalog);
+                    if (name == "MainMenu")
+                    {
+                        var bootstrap = scene.GetRootGameObjects()
+                            .SelectMany(root => root.GetComponentsInChildren<GameBootstrapper>(true)).Single();
+                        SceneBuildSerialization.Set(bootstrap, "catalog", catalog);
+                    }
+                    VerifyScene(scene, catalog, definition.id);
                     EditorSceneManager.MarkSceneDirty(scene);
                     if (!EditorSceneManager.SaveScene(scene, path))
                         throw new InvalidOperationException("No se pudo guardar " + name);
@@ -104,14 +120,18 @@ namespace TrabajoSocial.Editor
                 {
                     var saved = EditorSceneManager.OpenScene(path, OpenSceneMode.Single);
                     VerifyScene(saved, catalog, definition.id);
+                    VerifyActions(saved, definition);
                 }
-                EditorSceneManager.OpenScene(paths[0], OpenSceneMode.Single);
                 Debug.Log("Escenas provisionales reconstruidas: MainMenu, Hospital, Home. Caso: " +
                     definition.id + ". JSON: " + AssetDatabase.GetAssetPath(source));
             }
             catch (Exception exception)
             {
                 Debug.LogError("Build Provisional Scenes: " + exception.Message);
+            }
+            finally
+            {
+                if (previousSetup != null) EditorSceneManager.RestoreSceneManagerSetup(previousSetup);
             }
         }
 
@@ -184,8 +204,7 @@ namespace TrabajoSocial.Editor
             entry.FindPropertyRelative("textAsset").objectReferenceValue = source;
             serialized.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(catalog);
-            AssetDatabase.SaveAssetIfDirty(catalog);
-            AssetDatabase.ImportAsset(CatalogPath, ImportAssetOptions.ForceSynchronousImport);
+            AssetDatabase.SaveAssets();
             catalog = AssetDatabase.LoadAssetAtPath<CaseCatalog>(CatalogPath);
             if (catalog == null || !EditorUtility.IsPersistent(catalog))
                 throw new InvalidOperationException("No persiste el catálogo en " + CatalogPath);
@@ -213,6 +232,50 @@ namespace TrabajoSocial.Editor
             if (roots.Length != 1)
                 throw new InvalidOperationException(scene.path + ": se esperaba un GameBootstrapper.");
             VerifyBinding(roots[0], "catalog", "caseId", catalog, caseId, scene.path);
+        }
+
+        static void VerifyActions(Scene scene, CaseDefinition definition)
+        {
+            if (scene.name == "MainMenu") return;
+            var targets = scene.GetRootGameObjects().SelectMany(root =>
+                root.GetComponentsInChildren<TrabajoSocial.Presentation.Interaction.ActionInteractable>(true))
+                .ToArray();
+            var assigned = new Dictionary<string, string>();
+            foreach (var target in targets)
+            {
+                if (!target.gameObject.activeInHierarchy || target.GetComponent<Collider>() == null) continue;
+                var serialized = new SerializedObject(target);
+                var ids = serialized.FindProperty("actionIds");
+                var location = target.transform;
+                while (location.parent != null) location = location.parent;
+                for (var i = 0; i < ids.arraySize; i++)
+                    assigned[ids.GetArrayElementAtIndex(i).stringValue] = location.name;
+            }
+            var missing = definition.actions.Where(action =>
+                ProvisionalScenePlan.SceneFor(action.locationId) == scene.name &&
+                (!assigned.TryGetValue(action.id, out var location) || location != action.locationId))
+                .Select(action => action.id).ToArray();
+            if (missing.Length > 0)
+                Debug.LogError(scene.path + ": acciones huérfanas: " + string.Join(", ", missing));
+            foreach (var location in definition.locations.Where(item =>
+                ProvisionalScenePlan.SceneFor(item.id) == scene.name))
+            {
+                foreach (var plan in ProvisionalScenePlan.Interactions(definition, location.id))
+                {
+                    var target = targets.SingleOrDefault(item => item.name == plan.Label &&
+                        item.transform.root.name == location.id);
+                    if (target == null)
+                    {
+                        Debug.LogError(scene.path + ": falta " + plan.Kind + ": " + plan.Label);
+                        continue;
+                    }
+                    var isPhone = target is TrabajoSocial.Presentation.Interaction.ToolInteractable;
+                    var isDocument = target is TrabajoSocial.Presentation.Interaction.DocumentInteractable;
+                    if ((plan.Kind == ProvisionalInteractionKind.Phone) != isPhone ||
+                        (plan.Kind == ProvisionalInteractionKind.Document) != isDocument)
+                        Debug.LogError(scene.path + ": tipo de interactuable incorrecto: " + plan.Label);
+                }
+            }
         }
 
         static void VerifyBinding(UnityEngine.Object target, string catalogField, string idField,

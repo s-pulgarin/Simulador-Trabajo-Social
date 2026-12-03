@@ -35,7 +35,7 @@ namespace TrabajoSocial.Presentation.Interaction
                 .ToList().AsReadOnly();
         }
 
-        public void Interact()
+        public virtual void Interact()
         {
             if (!CanInteract) return;
             var entries = GetEntries();
