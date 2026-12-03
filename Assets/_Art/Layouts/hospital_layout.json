@@ -4,7 +4,7 @@
   "moduleSize": 2,
   "wallThickness": 0.31,
   "passageWidth": 1.24,
-  "notes": "Metros, X este/Z norte. Posiciones de props: centro horizontal de bounds y base vertical tras rotación; K2 debe compensar pivotes. Rotation aplicada antes de yaw. assetSize viene del inventario sin escala. Muros centrados en contorno; no duplicar compartidos. Pasillo: franja z=.3..1.7 entre x=1..16; banco en extremo este fuera del recorrido. wall/window/door: módulo de 2m hasta techo 3m; passage: columnas y dintel, vano 1.24m x 2.4m, nunca wall_door. Personajes: sustituir pose T por idle en K2; bounds conservadores del prefab.",
+  "notes": "Metros, X este/Z norte. Posiciones de props: centro horizontal de bounds y base vertical tras rotación; K2 debe compensar pivotes. Rotation aplicada antes de yaw. assetSize viene del inventario sin escala. Muros centrados en contorno; no duplicar compartidos. Pasillo: franja z=.3..1.7 entre x=1..16; banco en extremo este fuera del recorrido. wall/window/door: módulo de 2m hasta techo 3m; passage: columnas y dintel, vano 1.24m x 2.4m, nunca wall_door. Personajes: sustituir pose T por idle en K2; bounds conservadores del prefab. M1: yaw denotes functional front; faceTarget overrides yaw; supportId uses real top bounds.",
   "rooms": [
     {
       "id": "corridor",
@@ -1448,7 +1448,7 @@
       "x": 7.3,
       "y": 0,
       "z": 5.1,
-      "yaw": 180,
+      "yaw": 180.0,
       "rotation": {
         "x": 0,
         "y": 0,
@@ -1468,7 +1468,11 @@
       "anchorKey": "",
       "collider": "box",
       "characterIndex": 0,
-      "text": ""
+      "text": "",
+      "faceTarget": {
+        "x": 7.3,
+        "z": 4.25
+      }
     },
     {
       "id": "office_Phone_48",
@@ -1497,7 +1501,8 @@
       "anchorKey": "Tool_Phone",
       "collider": "none",
       "characterIndex": 0,
-      "text": ""
+      "text": "",
+      "supportId": "office_SM_LPI_Office_Desk_01_46"
     },
     {
       "id": "office_SM_LPI_Light_Desk_01_49",
@@ -1526,7 +1531,8 @@
       "anchorKey": "",
       "collider": "none",
       "characterIndex": 0,
-      "text": ""
+      "text": "",
+      "supportId": "office_SM_LPI_Office_Desk_01_46"
     },
     {
       "id": "office_SM_LPI_Ware_Mug_01_50",
@@ -1555,7 +1561,8 @@
       "anchorKey": "",
       "collider": "none",
       "characterIndex": 0,
-      "text": ""
+      "text": "",
+      "supportId": "office_SM_LPI_Office_Desk_01_46"
     },
     {
       "id": "office_Paper Stack_51",
@@ -1584,7 +1591,8 @@
       "anchorKey": "",
       "collider": "none",
       "characterIndex": 0,
-      "text": ""
+      "text": "",
+      "supportId": "office_SM_LPI_Office_Desk_01_46"
     },
     {
       "id": "office_SM_LPI_Table_Dining_01_52",
@@ -1642,7 +1650,8 @@
       "anchorKey": "MedicalFolder",
       "collider": "none",
       "characterIndex": 0,
-      "text": ""
+      "text": "",
+      "supportId": "office_SM_LPI_Table_Dining_01_52"
     },
     {
       "id": "office_Clipboard_54",
@@ -1671,7 +1680,8 @@
       "anchorKey": "Doc_Interconsulta",
       "collider": "none",
       "characterIndex": 0,
-      "text": ""
+      "text": "",
+      "supportId": "office_SM_LPI_Table_Dining_01_52"
     },
     {
       "id": "office_Binder (Blue)_55",
@@ -1700,7 +1710,8 @@
       "anchorKey": "Doc_SocialDossier",
       "collider": "none",
       "characterIndex": 0,
-      "text": ""
+      "text": "",
+      "supportId": "office_SM_LPI_Table_Dining_01_52"
     },
     {
       "id": "office_Paper Stack_56",
@@ -1729,7 +1740,8 @@
       "anchorKey": "Doc_FinalReport",
       "collider": "none",
       "characterIndex": 0,
-      "text": ""
+      "text": "",
+      "supportId": "office_SM_LPI_Table_Dining_01_52"
     },
     {
       "id": "office_Folder_57",
@@ -1758,7 +1770,8 @@
       "anchorKey": "",
       "collider": "none",
       "characterIndex": 0,
-      "text": ""
+      "text": "",
+      "supportId": "office_Paper Stack_56"
     },
     {
       "id": "office_SM_LPI_Table_Coffee_01_58",
@@ -1796,7 +1809,7 @@
       "x": 10.9,
       "y": 0,
       "z": 2.4,
-      "yaw": 0,
+      "yaw": 0.0,
       "rotation": {
         "x": 0,
         "y": 0,
@@ -1816,7 +1829,11 @@
       "anchorKey": "",
       "collider": "box",
       "characterIndex": 0,
-      "text": ""
+      "text": "",
+      "faceTarget": {
+        "x": 10.9,
+        "z": 2.95
+      }
     },
     {
       "id": "office_SM_LPI_Seat_Chair_01_60",
@@ -1825,7 +1842,7 @@
       "x": 10.9,
       "y": 0,
       "z": 3.6,
-      "yaw": 180,
+      "yaw": 180.0,
       "rotation": {
         "x": 0,
         "y": 0,
@@ -1845,7 +1862,11 @@
       "anchorKey": "",
       "collider": "box",
       "characterIndex": 0,
-      "text": ""
+      "text": "",
+      "faceTarget": {
+        "x": 10.9,
+        "z": 2.95
+      }
     },
     {
       "id": "office_File Cabinet (Large)_61",
@@ -1854,7 +1875,7 @@
       "x": 6.55,
       "y": 0,
       "z": 5.45,
-      "yaw": 0,
+      "yaw": 180,
       "rotation": {
         "x": 0,
         "y": 0,
@@ -1880,10 +1901,10 @@
       "id": "office_File Cabinet (Small)_62",
       "type": "prop",
       "room": "office",
-      "x": 7.25,
+      "x": 8.05,
       "y": 0,
       "z": 5.65,
-      "yaw": 0,
+      "yaw": 180,
       "rotation": {
         "x": 0,
         "y": 0,
@@ -1909,10 +1930,10 @@
       "id": "office_Corkboard_63",
       "type": "prop",
       "room": "office",
-      "x": 6.2,
+      "x": 6.170937499348074,
       "y": 1.4,
       "z": 3.4,
-      "yaw": 0,
+      "yaw": 90,
       "rotation": {
         "x": 0,
         "y": 0,
@@ -1932,7 +1953,8 @@
       "anchorKey": "",
       "collider": "none",
       "characterIndex": 0,
-      "text": ""
+      "text": "",
+      "wallMounted": true
     },
     {
       "id": "office_Whiteboard_64",
@@ -1940,8 +1962,8 @@
       "room": "office",
       "x": 9,
       "y": 1.7,
-      "z": 5.8,
-      "yaw": 0,
+      "z": 5.825,
+      "yaw": 180,
       "rotation": {
         "x": 0,
         "y": 0,
@@ -1961,15 +1983,16 @@
       "anchorKey": "",
       "collider": "none",
       "characterIndex": 0,
-      "text": "Agenda"
+      "text": "Agenda",
+      "wallMounted": true
     },
     {
       "id": "office_SM_LPI_Office_Wastebasket_01_65",
       "type": "prop",
       "room": "office",
-      "x": 6.7,
+      "x": 6.55,
       "y": 0,
-      "z": 4.25,
+      "z": 3.85,
       "yaw": 0,
       "rotation": {
         "x": 0,
@@ -2025,9 +2048,9 @@
       "id": "office_SM_LPI_Plant_SnakePlant_01_67",
       "type": "prop",
       "room": "office",
-      "x": 8.1,
+      "x": 11.5,
       "y": 0,
-      "z": 5.6,
+      "z": 5.5,
       "yaw": 0,
       "rotation": {
         "x": 0,
@@ -2066,7 +2089,7 @@
       "asset": "Assets/_Art/Imported/LowPolyHospitalPack/FBX/hospital_bed.fbx",
       "scale": {
         "x": 1,
-        "y": 1,
+        "y": 0.97,
         "z": 1
       },
       "assetSize": {
@@ -2083,9 +2106,9 @@
       "id": "elena_room_bedside_table_69",
       "type": "prop",
       "room": "elena_room",
-      "x": 6.7,
+      "x": 6.78,
       "y": 0,
-      "z": -4,
+      "z": -4.0,
       "yaw": 0,
       "rotation": {
         "x": 0,
@@ -2112,9 +2135,9 @@
       "id": "elena_room_heart_monitor_70",
       "type": "prop",
       "room": "elena_room",
-      "x": 7.25,
-      "y": 0,
-      "z": -4,
+      "x": 6.78,
+      "y": 0.64,
+      "z": -4.0,
       "yaw": 0,
       "rotation": {
         "x": 0,
@@ -2123,9 +2146,9 @@
       },
       "asset": "Assets/_Art/Imported/LowPolyHospitalPack/FBX/heart_monitor.fbx",
       "scale": {
-        "x": 1,
-        "y": 1,
-        "z": 1
+        "x": 0.8,
+        "y": 0.8,
+        "z": 0.8
       },
       "assetSize": {
         "x": 0.550000011920929,
@@ -2135,7 +2158,8 @@
       "anchorKey": "",
       "collider": "box",
       "characterIndex": 0,
-      "text": ""
+      "text": "",
+      "supportId": "elena_room_bedside_table_69"
     },
     {
       "id": "elena_room_iv_stand_71",
@@ -2170,9 +2194,9 @@
       "id": "elena_room_oxygen_tank_72",
       "type": "prop",
       "room": "elena_room",
-      "x": 6.5,
+      "x": 6.4,
       "y": 0,
-      "z": -2,
+      "z": -5.55,
       "yaw": 0,
       "rotation": {
         "x": 0,
@@ -2196,42 +2220,13 @@
       "text": ""
     },
     {
-      "id": "elena_room_wheelchair_73",
-      "type": "prop",
-      "room": "elena_room",
-      "x": 10.7,
-      "y": 0,
-      "z": -5.25,
-      "yaw": 0,
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0
-      },
-      "asset": "Assets/_Art/Imported/LowPolyHospitalPack/FBX/wheelchair.fbx",
-      "scale": {
-        "x": 1,
-        "y": 1,
-        "z": 1
-      },
-      "assetSize": {
-        "x": 0.5800000429153442,
-        "y": 1.0299999713897705,
-        "z": 0.8300000429153442
-      },
-      "anchorKey": "",
-      "collider": "box",
-      "characterIndex": 0,
-      "text": ""
-    },
-    {
       "id": "elena_room_waiting_chair_74",
       "type": "prop",
       "room": "elena_room",
-      "x": 9.5,
+      "x": 8.0,
       "y": 0,
-      "z": -4.7,
-      "yaw": 0,
+      "z": -4.8,
+      "yaw": 340.14478563067894,
       "rotation": {
         "x": 0,
         "y": 0,
@@ -2251,16 +2246,20 @@
       "anchorKey": "",
       "collider": "box",
       "characterIndex": 0,
-      "text": ""
+      "text": "",
+      "faceTarget": {
+        "x": 7.35,
+        "z": -3
+      }
     },
     {
       "id": "elena_room_waiting_chair_75",
       "type": "prop",
       "room": "elena_room",
-      "x": 10.3,
+      "x": 9.05,
       "y": 0,
-      "z": -4.7,
-      "yaw": 0,
+      "z": -4.8,
+      "yaw": 316.6365770416167,
       "rotation": {
         "x": 0,
         "y": 0,
@@ -2280,36 +2279,11 @@
       "anchorKey": "",
       "collider": "box",
       "characterIndex": 0,
-      "text": ""
-    },
-    {
-      "id": "elena_room_SM_LPI_Seat_Armchair_01_76",
-      "type": "prop",
-      "room": "elena_room",
-      "x": 10.8,
-      "y": 0,
-      "z": -3.6,
-      "yaw": 0,
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0
-      },
-      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/04_Seating/SM_LPI_Seat_Armchair_01.prefab",
-      "scale": {
-        "x": 1,
-        "y": 1,
-        "z": 1
-      },
-      "assetSize": {
-        "x": 0.8600000143051147,
-        "y": 0.853600025177002,
-        "z": 0.8399999737739563
-      },
-      "anchorKey": "",
-      "collider": "box",
-      "characterIndex": 0,
-      "text": ""
+      "text": "",
+      "faceTarget": {
+        "x": 7.35,
+        "z": -3
+      }
     },
     {
       "id": "elena_room_medicine_cabinet_77",
@@ -2318,7 +2292,7 @@
       "x": 11.55,
       "y": 0,
       "z": -2.6,
-      "yaw": 90,
+      "yaw": 270,
       "rotation": {
         "x": 0,
         "y": 0,
@@ -2344,10 +2318,10 @@
       "id": "elena_room_wall_sink_78",
       "type": "prop",
       "room": "elena_room",
-      "x": 11.5,
+      "x": 11.632499989271164,
       "y": 0.85,
       "z": -1.2,
-      "yaw": 90,
+      "yaw": 270,
       "rotation": {
         "x": 0,
         "y": 0,
@@ -2367,16 +2341,17 @@
       "anchorKey": "",
       "collider": "box",
       "characterIndex": 0,
-      "text": ""
+      "text": "",
+      "wallMounted": true
     },
     {
       "id": "elena_room_hand_sanitizer_79",
       "type": "prop",
       "room": "elena_room",
       "x": 10.2,
-      "y": 1.3,
-      "z": -0.2,
-      "yaw": 0,
+      "y": 1.2,
+      "z": -0.22250000000000003,
+      "yaw": 180,
       "rotation": {
         "x": 0,
         "y": 0,
@@ -2396,7 +2371,8 @@
       "anchorKey": "",
       "collider": "none",
       "characterIndex": 0,
-      "text": ""
+      "text": "",
+      "wallMounted": true
     },
     {
       "id": "elena_room_SM_LPI_Text_Curtain_01_80",
@@ -2428,42 +2404,13 @@
       "text": ""
     },
     {
-      "id": "elena_room_SM_LPI_Plant_Succulent_01_81",
-      "type": "prop",
-      "room": "elena_room",
-      "x": 6.7,
-      "y": 0.65,
-      "z": -4,
-      "yaw": 0,
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0
-      },
-      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/15_Plants/SM_LPI_Plant_Succulent_01.prefab",
-      "scale": {
-        "x": 1,
-        "y": 1,
-        "z": 1
-      },
-      "assetSize": {
-        "x": 0.18316249549388885,
-        "y": 0.16017523407936096,
-        "z": 0.17717784643173218
-      },
-      "anchorKey": "",
-      "collider": "none",
-      "characterIndex": 0,
-      "text": ""
-    },
-    {
       "id": "elena_room_Character 01_82",
       "type": "character",
       "room": "elena_room",
       "x": 7.02,
       "y": 0,
       "z": -3,
-      "yaw": 33.69,
+      "yaw": 90,
       "rotation": {
         "x": 0,
         "y": 0,
@@ -2521,7 +2468,7 @@
       "x": 13,
       "y": 0,
       "z": 5.6,
-      "yaw": 0,
+      "yaw": 180,
       "rotation": {
         "x": 0,
         "y": 0,
@@ -2550,7 +2497,7 @@
       "x": 14.1,
       "y": 0,
       "z": 5.6,
-      "yaw": 0,
+      "yaw": 180,
       "rotation": {
         "x": 0,
         "y": 0,
@@ -2576,10 +2523,10 @@
       "id": "medical_station_ecg_cart_86",
       "type": "prop",
       "room": "medical_station",
-      "x": 16.5,
+      "x": 17.58,
       "y": 0,
       "z": 5.5,
-      "yaw": 0,
+      "yaw": 270,
       "rotation": {
         "x": 0,
         "y": 0,
@@ -2605,10 +2552,10 @@
       "id": "medical_station_defibrillator_87",
       "type": "prop",
       "room": "medical_station",
-      "x": 16.5,
+      "x": 17.58,
       "y": 1.21,
       "z": 5.5,
-      "yaw": 0,
+      "yaw": 270,
       "rotation": {
         "x": 0,
         "y": 0,
@@ -2628,7 +2575,8 @@
       "anchorKey": "",
       "collider": "none",
       "characterIndex": 0,
-      "text": ""
+      "text": "",
+      "supportId": "medical_station_ecg_cart_86"
     },
     {
       "id": "medical_station_SM_LPI_Office_Desk_01_88",
@@ -2665,8 +2613,8 @@
       "room": "medical_station",
       "x": 16.7,
       "y": 0,
-      "z": 5.1,
-      "yaw": 0,
+      "z": 4.94,
+      "yaw": 180.0,
       "rotation": {
         "x": 0,
         "y": 0,
@@ -2686,7 +2634,11 @@
       "anchorKey": "",
       "collider": "box",
       "characterIndex": 0,
-      "text": ""
+      "text": "",
+      "faceTarget": {
+        "x": 16.7,
+        "z": 4.25
+      }
     },
     {
       "id": "medical_station_Clipboard_90",
@@ -2715,45 +2667,17 @@
       "anchorKey": "",
       "collider": "none",
       "characterIndex": 0,
-      "text": ""
-    },
-    {
-      "id": "medical_station_wall_sink_91",
-      "type": "prop",
-      "room": "medical_station",
-      "x": 17.5,
-      "y": 0.85,
-      "z": 3.2,
-      "yaw": 90,
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0
-      },
-      "asset": "Assets/_Art/Imported/LowPolyHospitalPack/FBX/wall_sink.fbx",
-      "scale": {
-        "x": 1,
-        "y": 1,
-        "z": 1
-      },
-      "assetSize": {
-        "x": 0.6000000238418579,
-        "y": 0.38000011444091797,
-        "z": 0.4150000214576721
-      },
-      "anchorKey": "",
-      "collider": "box",
-      "characterIndex": 0,
-      "text": ""
+      "text": "",
+      "supportId": "medical_station_SM_LPI_Office_Desk_01_88"
     },
     {
       "id": "medical_station_sharps_bin_92",
       "type": "prop",
       "room": "medical_station",
-      "x": 17.5,
-      "y": 0,
+      "x": 17.730000000596046,
+      "y": 1.1,
       "z": 3.8,
-      "yaw": 0,
+      "yaw": 270,
       "rotation": {
         "x": 0,
         "y": 0,
@@ -2773,16 +2697,17 @@
       "anchorKey": "",
       "collider": "box",
       "characterIndex": 0,
-      "text": ""
+      "text": "",
+      "wallMounted": true
     },
     {
       "id": "medical_station_first_aid_kit_93",
       "type": "prop",
       "room": "medical_station",
-      "x": 17.8,
-      "y": 1.3,
+      "x": 17.769999999701977,
+      "y": 1.4,
       "z": 4.9,
-      "yaw": 90,
+      "yaw": 270,
       "rotation": {
         "x": 0,
         "y": 0,
@@ -2802,7 +2727,8 @@
       "anchorKey": "",
       "collider": "none",
       "characterIndex": 0,
-      "text": ""
+      "text": "",
+      "wallMounted": true
     },
     {
       "id": "medical_station_anatomy_skeleton_94",
@@ -2837,7 +2763,7 @@
       "id": "medical_station_eye_chart_95",
       "type": "prop",
       "room": "medical_station",
-      "x": 12.2,
+      "x": 12.18500000037253,
       "y": 1.5,
       "z": 3.4,
       "yaw": 90,
@@ -2860,15 +2786,16 @@
       "anchorKey": "",
       "collider": "none",
       "characterIndex": 0,
-      "text": ""
+      "text": "",
+      "wallMounted": true
     },
     {
       "id": "medical_station_hand_sanitizer_96",
       "type": "prop",
       "room": "medical_station",
       "x": 16.1,
-      "y": 1.3,
-      "z": 2.2,
+      "y": 1.2,
+      "z": 2.2225,
       "yaw": 0,
       "rotation": {
         "x": 0,
@@ -2889,7 +2816,8 @@
       "anchorKey": "",
       "collider": "none",
       "characterIndex": 0,
-      "text": ""
+      "text": "",
+      "wallMounted": true
     },
     {
       "id": "medical_station_Character 02_97",
@@ -3098,9 +3026,9 @@
       "id": "reception_SM_LPI_Plant_FiddleLeaf_01_104",
       "type": "prop",
       "room": "reception",
-      "x": 5.3,
+      "x": 5.55,
       "y": 0,
-      "z": 2.7,
+      "z": 3.9,
       "yaw": 0,
       "rotation": {
         "x": 0,
@@ -3159,7 +3087,7 @@
       "x": 1.7,
       "y": 0,
       "z": 5.2,
-      "yaw": 0,
+      "yaw": 106.69924423399364,
       "rotation": {
         "x": 0,
         "y": 0,
@@ -3179,7 +3107,11 @@
       "anchorKey": "",
       "collider": "box",
       "characterIndex": 0,
-      "text": ""
+      "text": "",
+      "faceTarget": {
+        "x": 3.7,
+        "z": 4.6
+      }
     },
     {
       "id": "reception_SM_LPI_Office_Pinboard_01_107",
@@ -3187,8 +3119,8 @@
       "room": "reception",
       "x": 2.8,
       "y": 1.5,
-      "z": 5.8,
-      "yaw": 0,
+      "z": 5.822499999925494,
+      "yaw": 180,
       "rotation": {
         "x": 0,
         "y": 0,
@@ -3208,7 +3140,8 @@
       "anchorKey": "",
       "collider": "none",
       "characterIndex": 0,
-      "text": ""
+      "text": "",
+      "wallMounted": true
     },
     {
       "id": "reception_Character 03_108",
@@ -3246,7 +3179,7 @@
       "x": 17.45,
       "y": 0,
       "z": 1,
-      "yaw": 90,
+      "yaw": 270,
       "rotation": {
         "x": 0,
         "y": 0,
@@ -3273,8 +3206,8 @@
       "type": "prop",
       "room": "corridor",
       "x": 5,
-      "y": 1.3,
-      "z": 0.2,
+      "y": 1.2,
+      "z": 0.2225,
       "yaw": 0,
       "rotation": {
         "x": 0,
@@ -3295,7 +3228,8 @@
       "anchorKey": "",
       "collider": "none",
       "characterIndex": 0,
-      "text": ""
+      "text": "",
+      "wallMounted": true
     },
     {
       "id": "corridor_SM_LPI_Util_Extinguisher_01_111",
@@ -3303,7 +3237,7 @@
       "room": "corridor",
       "x": 12.5,
       "y": 0.8,
-      "z": 0.2,
+      "z": 0.2288499987125397,
       "yaw": 0,
       "rotation": {
         "x": 0,
@@ -3312,9 +3246,9 @@
       },
       "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/20_Utility/SM_LPI_Util_Extinguisher_01.prefab",
       "scale": {
-        "x": 1,
-        "y": 1,
-        "z": 1
+        "x": 0.9,
+        "y": 0.9,
+        "z": 0.9
       },
       "assetSize": {
         "x": 0.11999999731779099,
@@ -3324,36 +3258,8 @@
       "anchorKey": "",
       "collider": "none",
       "characterIndex": 0,
-      "text": ""
-    },
-    {
-      "id": "corridor_SM_LPI_Plant_Succulent_01_112",
-      "type": "prop",
-      "room": "corridor",
-      "x": 4,
-      "y": 1,
-      "z": 0.2,
-      "yaw": 0,
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0
-      },
-      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/15_Plants/SM_LPI_Plant_Succulent_01.prefab",
-      "scale": {
-        "x": 1,
-        "y": 1,
-        "z": 1
-      },
-      "assetSize": {
-        "x": 0.18316249549388885,
-        "y": 0.16017523407936096,
-        "z": 0.17717784643173218
-      },
-      "anchorKey": "",
-      "collider": "none",
-      "characterIndex": 0,
-      "text": ""
+      "text": "",
+      "wallMounted": true
     },
     {
       "id": "corridor_overhead_light_113",
@@ -3788,7 +3694,8 @@
       "anchorKey": "",
       "collider": "none",
       "characterIndex": 0,
-      "text": ""
+      "text": "",
+      "supportId": "reception_reception_desk_98"
     },
     {
       "id": "reception_k6_clipboard",
@@ -3817,7 +3724,8 @@
       "anchorKey": "",
       "collider": "none",
       "characterIndex": 0,
-      "text": ""
+      "text": "",
+      "supportId": "reception_reception_desk_98"
     },
     {
       "id": "office_k6_documents",
@@ -3846,7 +3754,8 @@
       "anchorKey": "",
       "collider": "none",
       "characterIndex": 0,
-      "text": ""
+      "text": "",
+      "supportId": "office_SM_LPI_Office_Desk_01_46"
     },
     {
       "id": "office_k6_shelf",
@@ -3904,7 +3813,8 @@
       "anchorKey": "",
       "collider": "none",
       "characterIndex": 0,
-      "text": ""
+      "text": "",
+      "supportId": "office_k6_shelf"
     },
     {
       "id": "office_k6_binder_1",
@@ -3933,7 +3843,8 @@
       "anchorKey": "",
       "collider": "none",
       "characterIndex": 0,
-      "text": ""
+      "text": "",
+      "supportId": "office_k6_shelf"
     },
     {
       "id": "reception_k6_information",

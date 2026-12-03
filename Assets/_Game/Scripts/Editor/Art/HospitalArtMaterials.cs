@@ -35,7 +35,7 @@ namespace TrabajoSocial.Editor.Art
             return material;
         }
 
-        static Material Copy(Material source, string name)
+        public static Material Copy(Material source, string name)
         {
             var path = MaterialRoot + name + ".mat";
             EnsureFolder(Path.GetDirectoryName(path));

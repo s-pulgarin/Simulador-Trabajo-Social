@@ -1,6 +1,138 @@
 # Ambientación de escenas
 
+## Vivienda: layout L1 y conexión funcional
+
+Fuente: `Assets/_Art/Layouts/home_layout.json`, esquema 1 compartido con el hospital.
+Metros, X este, Z norte, suelo y=0, módulos Dollhouse de 1 m y techo interior de 2,6 m.
+Las habitaciones son `open_plan` (x=0..9, z=0..6), `bedroom` (0..4, 6..10),
+`bath` (4..6, 6..9) y `exterior` (0..9, -3..0). El exterior no lleva techo.
+Las subzonas decorativas `living` (5×4), `kitchen_dining` (4×4) y `hall` (9×2)
+son rectángulos dentro de `open_plan`: no generan muros ni zonas funcionales adicionales.
+Solo dormitorio y baño tienen cerramientos interiores. Fachada con dos ventanas;
+porche/acera de 9×3 m, cierre bajo y dos fragmentos de fachadas vecinas como fondo.
+
+Campos opcionales nuevos: `scene`, `zones`, `subzones`, `routes`; en elementos,
+`openingWidth/Height`, `interactionSize/Offset` (bounds mundiales, sin aplicar yaw),
+`pose`, `seatId` y `lightRange/Intensity/Temperature`. Los elementos siguen usando
+centro horizontal y base vertical, `assetSize` real del inventario y `scale` por eje.
+Los valores ausentes conservan el comportamiento del hospital. Home declara 89 elementos.
+Puerta de entrada: marco de 1,6 m, vano libre de 1,4×2,15 m; dormitorio y baño:
+marcos de 1,4 m, vanos libres de 1,2×2,15 m, sin hojas interiores para accesibilidad.
+El compositor L2 debe ajustar los módulos por bounds, rellenar antepechos/dinteles de ventanas
+y aplicar crema/beige en materiales propios; las referencias BrickWall no implican ladrillo visto.
+
+Decisión del director técnico aplicada: la entrada permanece ABIERTA. La hoja de retorno
+se sitúa a 90° junto a la jamba exterior, fuera del carril central de 1 m.
+`Door_MOVE_RETURN` corresponde a esa hoja, no al hueco. Spawn: (2,5; 0,05; 1,3), yaw=0.
+Una sola `LocationZone home`, centro (4,5; 1,3; 3,5), tamaño (9,4; 2,6; 13,4),
+cubre interior, porche, acera y vecina. El raycast del Interactor mantiene la línea de visión.
+
+Correspondencias del plan real (nombres bajo `Interactables/home`):
+
+| Anclaje funcional | Clave del layout | Soporte |
+|---|---|---|
+| Anchor_Character_INV09_TALK | Npc_joaquin | Hodaart 08 sentado en joaquin_chair |
+| Anchor_Character_INV08_HOME | Npc_neighbor | Hodaart 07 exterior; agrupa también INT03_HOME |
+| Anchor_Door_MOVE_RETURN | Door_MOVE_RETURN | Hoja exterior abierta |
+| Anchor_Observation_OBS_FRIDGE | Observation_OBS_FRIDGE | Nevera |
+| Anchor_Observation_OBS_KITCHEN | Observation_OBS_KITCHEN | Encimera/placa vacía |
+| Anchor_Observation_OBS_CANE | Observation_OBS_CANE | procedural_cane junto al sillón |
+| Anchor_Observation_OBS_BATH | Observation_OBS_BATH | Lavamanos; sin adaptaciones |
+| Anchor_Observation_OBS_BED | Observation_OBS_BED | Cama doble; paso lateral de unos 0,73 m |
+
+No hay hija ni otros NPC. La alacena solo contiene tres víveres; pan y café en la mesa,
+sin comidas preparadas en la encimera. L2 crea el bastón y el pan procedurales,
+la pose de Joaquín sobre su sillón y las luces según los puntos declarados.
+Los muebles bajos/decorativos pequeños carecen de collider artístico; los anclajes
+mantienen sus BoxCollider independientes, dimensionados en el layout y fuera de los carriles.
+
+Regeneración: **Build Provisional Scenes → Build Home Art → guardar**.
+L2 elimina la dependencia inicial de `_ArtMode` en el constructor funcional: Home usa siempre
+su layout, también con geometría provisional. El compositor crea `[ART] Persistent/_ArtMode`
+y aporta suelo/arquitectura con colisiones antes de caminar. No hace falta una segunda
+regeneración funcional inicial. Abrir Home en modo edición para ejecutar su menú de arte.
+GENERATED y ART siguen separados; el constructor nunca edita el arte persistente.
+
+`HomeRoutes` en GENERATED contiene waypoints por nombre de anclaje, desde el spawn hasta
+un punto de pie libre a ≤2 m. El driver PlayMode vuelve por la ruta anterior y recorre la siguiente,
+falla ante bloqueo físico y verifica raycast al anclaje; la visita incluye el exterior de la vecina.
+Las validaciones EditMode cubren referencias del caso real, cinco observaciones, dimensiones,
+assets, personajes, carriles, espacio de pie, línea de visión, zona y ausencia de muro sala/hall.
+Codex verificó JSON, existencia de assets, bounds y rutas mediante análisis estático;
+compilación, EditMode, PlayMode y revisión visual quedan pendientes en Unity.
+
 K6: recepción orientada al vano y decorada; oficina con repisa, documentos, placa y pizarra blanca mate; médico en (15.20, 0, 4.65), a 0.80 m del escritorio; Elena extiende las piernas en el eje de la cama y valida bounds completos/pies sobre colchón (margen mínimo 0.02 m, altura mínima +0.01 m), con valores reales registrados al regenerar; pruebas EditMode pendientes de ejecución en Unity.
+
+## Compositor de arte de la vivienda
+
+L2: `Tools/Trabajo Social/Art/Build Home Art`, con Home abierta en modo edición.
+Sin diálogos ni guardado automático. El mismo compositor del hospital se parametriza
+por escena/layout y selecciona arquitectura, materiales, detalles e iluminación domésticos.
+El menú del hospital conserva su flujo y sus módulos. Orden: **Build Provisional Scenes →
+Build Home Art → guardar**. Ejecutar dos veces para comprobar idempotencia.
+Solo se sustituye `_Composed`, bajo `[ART] Persistent`, con Architecture, Props, Characters,
+Lighting y Signage. Se conserva el resto de ART y se crea `_ArtMode`.
+GENERATED conserva estructura, posiciones y componentes; únicamente se apagan sus
+ProvisionalGeometry/ProvisionalVisual, como en el hospital. La direccional provisional
+ART/Lighting/Directional Light se desactiva en Home; se conserva el sol nuevo de `_Composed`.
+
+Paredes crema #EADFC8/beige #D8C7A5, zócalos de madera, techo blanco hueso a 2,6 m,
+tablones de roble Dollhouse en baldosas de 1 m alineadas por bounds (cara superior y=0).
+Baño con suelo continuo; acera diferenciada y calle sencilla de asfalto cálido.
+Muros se ajustan por bounds reales; jambas y dinteles usan módulos estructurales Dollhouse,
+con vanos libres explícitos de 1,4 m en entrada y 1,2 m en dormitorio/baño.
+Las ventanas conservan su módulo Open_Window, con antepecho y dintel sólidos y dos postigos
+Open_Shutter abiertos contra fachada. Los vanos llevan moldura Open_Frame sin collider adicional.
+No hay hojas interiores; la hoja exterior queda abierta 90° en su posición L1.
+Los colliders simples siguen el layout; ventanas y paños cierran el perímetro, suelos sostienen
+al jugador, decoraciones y bastón carecen de collider artístico. El anclaje del bastón mantiene
+su collider funcional independiente. No se añaden evidencias ni acciones.
+
+Materiales URP/Lit propios en `Assets/_Art/Materials/Home/`: paleta nombrada y copias por
+categoría/material de origen. Se retira el atlas frío de muebles y muros, conservando en el
+suelo su textura de madera. Vidrio, fotos, plantas y etiquetas pequeñas conservan originales.
+Joaquín y vecina conservan materiales y atlas íntegros. No se editan Imported ni importadores.
+Los materiales se generan al ejecutar el menú; Codex no ha creado archivos .mat a mano.
+
+Detalles: fotos familiares discretas, reloj, cortinas claras, alfombra, libros y cojín;
+televisor apagado sobre TVUnit; alacena con exactamente tres víveres; encimera con placa,
+tabla, cuenco vacío y paño. Cesta con tres panes procedurales, taza con disco de café y
+hervidor sobre la mesa del comedor. Nevera cerrada, baño sin adaptaciones, cama y armario
+en posiciones L1 (paso lateral reducido). Se mantienen las dos fachadas vecinas parciales,
+cierre bajo, felpudo y número de casa TMP 3D; la dirección del layout es utilería ambiental.
+
+Bastón: cilindro de madera de 0,85 m, inclinación 9°, mango curvo de seis segmentos y contera
+oscura apoyada en suelo. A unos 0,58 m del centro del sillón/Joaquín, sin atravesar el sillón
+según bounds de inventario; auditoría de bounds reales al componer.
+Joaquín 08: Idle muestreado, Animator retirado y pose sentada sobre superficie horizontal
+medida del sillón; pelvis a +0,06 m, muslos casi horizontales, rodillas próximas a 90°,
+plantas estimadas a suelo, columna erguida y manos al regazo mediante dos segmentos.
+Vecina 07: Idle muestreado de pie en el exterior, mirando al acceso; sin Animator en runtime.
+Solo dos personajes físicos cubren las tres conversaciones de Home.
+
+Luz: sol suave cálido con sombras al 35%, cielo procedural luminoso, ambiente trilight cálido,
+puntos del layout y rellenos interiores junto a ventanas/lámpara, todos sin sombras.
+Los rellenos compensan la oclusión de techos y muros; no se realiza bake de iluminación.
+Se limpian MonoBehaviours importados antes de añadir TMP y se registra la cuenta eliminada.
+La auditoría M1 compartida informa orientación, bases, soportes, alturas y solapes;
+incluye bastón y pan. La pose informa pelvis/asiento, pies/suelo, rodillas y manos/regazo,
+y avisa si el centro de los muslos atraviesa el asiento. Se resumen objetos y materiales nuevos.
+
+Decisiones L2: mismo orquestador y utilidades, sin duplicar el compositor; arquitectura de Home
+separada por su escala, vanos y ventanas. `update_home_l2.py` reaplica solo supportId,
+wallMounted y faceTarget; no mueve muebles ni rutas. Ajuste mínimo del constructor:
+Home siempre usa su layout, por lo que el flujo pedido funciona desde la primera regeneración.
+
+Verificación de Codex: referencias de assets, nueve acciones/cinco observaciones/tres diálogos,
+dos personajes, paleta y geometría estática sin errores; referencia C# mediante Roslyn sin
+diagnósticos, sin iniciar Unity. Tests EditMode nuevos prueban el plan de composición real,
+paleta, bastón y rig sintético sentado; no se han ejecutado en Unity.
+Limitaciones: el test puro de composición valida datos/dispatch, no instancia todas las mallas.
+La pose utiliza radios de apoyo aproximados y la altura de asiento medida; revisar ropa, manos,
+pies e interpenetración con el sillón real. Los bounds de ensamblajes (horno dentro del mueble,
+objetos en estantes, panes en cesta) pueden producir avisos conservadores de solape.
+Claude debe compilar y ejecutar EditMode/PlayMode, recorrer todos los anclajes, repetir el menú
+y revisar colores, luz/cielo, orientación/poses, bastón, nevera, baño, cama y vano de entrada.
 
 ## Compositor de arte del hospital
 
@@ -40,8 +172,8 @@ Left/RightLeg, Foot, Arm, ForeArm y Hand. K2 sí encontraba el anclaje Npc_elena
 la causa visual exacta no puede confirmarse sin Unity. K3 retira Animator antes de
 posar para evitar restauraciones; resuelve huesos por nombre con cualquier namespace,
 falla ante cadenas incompletas y registra una jerarquía por personaje.
-Elena se sienta alineada con el eje largo de la cama, cerca del cabecero, espalda
-inclinada 12°, muslos elevados 80°, rodillas 10° y manos hacia el regazo.
+M1 sustituye la pose anterior de Elena: mira hacia los pies (+X), cerca del cabecero oeste,
+tronco recostado 27.5°, caderas abiertas 8°, rodillas unos 5.7° y manos hacia el regazo.
 La superficie del colchón se mide por área de triángulos horizontales superiores;
 pelvis a +0.10 m. Se recalculan bounds con BakeMesh y se registran pelvis, colchón,
 cabeza y Renderer.bounds.max.y; se exige margen de cabeza de 0.20 m a las paredes.
@@ -72,6 +204,50 @@ antes de migrar. ART se conserva también en esta migración. Los nombres reserv
 propiedad, por lo que no deben usarse para arte.
 
 ## Contenido generado
+
+### Orientación de modelos: convención yaw = frente, faceTarget, auditoría
+
+En el hospital, `yaw` expresa el frente funcional: hacia dónde mira quien se sienta,
+o desde dónde se utiliza un mueble. `faceTarget: {"x": ..., "z": ...}` es opcional;
+el cargador calcula `atan2(dx,dz)` en grados y prevalece sobre yaw. Un objetivo coincidente
+conserva el yaw declarado. La vivienda conserva su comportamiento y sus datos.
+
+`HospitalArtOrientation` combina vértices de todos los MeshFilters en espacio local de la
+raíz mediante MeshUtility, sin cambiar importadores. Sobre el 55% de la altura compara
+masa alta ponderada por altura y distancia en ±Z y ±X; el desequilibrio dominante marca
+el respaldo. El frente es el contrario y se compensa con un frontOffset cardinal.
+Registra una detección por asset y regeneración. Una malla simétrica sin respaldo usa 0°
+con aviso para revisión visual. Los demás muebles usan tabla por asset, por defecto 0°;
+Corkboard tiene 90° porque su espesor local está sobre X.
+
+`wallMounted` orienta hacia la normal interior del muro más cercano. La colocación final
+usa bounds reales, cara interior del muro y holgura de 0.005 m; el JSON guarda la misma
+colocación calculada por inventario. El médico conserva posición y apariencia.
+El carro ECG se aparca al este, con ≥0.35 m de separación lateral de su silla por inventario.
+`supportId` declara superficies de apoyo: después de instanciar se resuelven en orden,
+incluidas pilas; se alinea la base con el máximo Y real del soporte y se rechazan ciclos.
+El monitor reducido al 80% queda sobre la mesilla, mirando hacia la cama; se retira su planta.
+La cama conserva su huella y reduce solo Y al 97% (altura de inventario 0.994 m),
+dentro del rango de auditoría 0.5–1.0 m; la pose vuelve a medir la superficie del colchón.
+Se eliminan sillón y silla de ruedas de la habitación, lavamanos de la estación médica
+y suculenta flotante del pasillo. Quedan dos sillas de visita separadas 1.05 m entre centros,
+con ≥0.6 m de separación a la cama por bounds de inventario.
+
+La auditoría automática cubre todos los props, incluida recepción, y excluye arquitectura.
+Informa base flotante/enterrada >0.02 m respecto a y o soporte, alturas por categoría y pares
+con solape >0.05 m en los tres ejes tras retraer 0.02 m cada extremo Y.
+Solo admite apoyo declarado a ≤0.02 m y silla orientada hacia mesa/escritorio con penetración
+≤0.30 m. Informa IDs y total; también detecta monitor sin soporte y separación al muro.
+Los bounds son conservadores: revisar los avisos con la geometría real antes de mover props.
+
+Decisiones M1: modificaciones limitadas a Editor, hospital_layout.json y estas dos secciones
+de documentación pedidas expresamente (esta página y Asignacion_Personajes.md).
+`Editor/Art/update_hospital_m1.py` reaplica las correcciones del hospital de forma idempotente;
+`Editor/Tests/verify_hospital_m1.py` verifica estáticamente inventario, assets, carriles,
+spawns, rutas y espacio del médico. Resultado: 132 elementos, cuatro carriles, cero errores.
+No se ejecutó Unity, ni compilación, ni EditMode, ni auditoría de mallas reales.
+La pose mantiene pelvis objetivo +0.10 m (ajuste máximo ±0.04 m), margen de cama ≥0.02 m
+y cuerpo/pies ≥0.01 m sobre colchón; valores reales y avisos de auditoría pendientes de Build Hospital Art.
 
 GENERATED contiene SceneComposer, presenters, jugador y cámara, bootstrapper en MainMenu,
 zonas LocationZone, spawns y los anclajes de interacción. El bootstrapper se desprende de su

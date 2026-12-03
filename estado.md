@@ -109,3 +109,15 @@ Corregir asignación de catálogo en el constructor; prueba manual completa Main
 ### Corrección visual breve del hospital (aprobada por el usuario)
 - Estética, combinación de assets y paleta APROBADAS. Recepcionista orientada al jugador con decoración y cartel; Elena con pies sobre el colchón; oficina con repisa, cuadro/cartel, documentos y pizarra blanca (sin computador); médico con >=0,8 m libres.
 - Pruebas: 370 EditMode y 4 PlayMode en verde. Animaciones, iluminación definitiva y pulido: tras construir ambos escenarios. Vivienda: NO construida (el usuario define distribución y ambientación).
+
+### Correcciones de orientación del hospital (revisión del usuario en Play Mode)
+- Sillas de oficina/reunión y banco del pasillo orientados por detección automática de respaldo (`HospitalArtOrientation`) y `faceTarget`; zona de visita de Elena reducida; monitor sobre soporte; lavamanos de pared de la estación médica eliminado; auditoría sistemática (`HospitalArtAudit`: flotantes, enterrados, intersecciones, escala). Cambios en `hospital_layout.json` y compositor, persisten al regenerar.
+- Elena: mira hacia +X siguiendo el eje largo de la cama, tronco recostado 27.5°, manos al regazo (mejor aproximación con diagnósticos; diagnósticos informativos solo con `HospitalArtPose.VerboseDiagnostics`).
+- Hodaart: sin blendshapes; solo huesos L/R Eye y L/R Eyebrow; animaciones solo corporales (informe, sin implementar).
+
+## Bloque: Vivienda artística (2026-12-03)
+- Layout único `Assets/_Art/Layouts/home_layout.json` (sala 5x4 + comedor-cocina abiertos, dormitorio 4x4 y baño 2x3 con puerta, techo 2.6 m; fachada/entrada/acera pequeñas). Compositor `Tools/Trabajo Social/Art/Build Home Art` (reutiliza el del hospital). Orden: Build Provisional Scenes → cargar Home → Build Home Art → guardar.
+- Paleta crema/beige, madera natural, luz natural; hogar modesto y cuidado. Joaquín (Character 08) sentado con bastón procedural; vecina (07) fuera junto a la entrada; hija ausente.
+- 5 observaciones (nevera, cocina, bastón, baño sin adaptaciones, dormitorio con poco espacio libre) accesibles; conversaciones y regreso al hospital (vano abierto con hoja abierta como anclaje) verificados en PlayMode.
+- Pruebas: 406/406 EditMode, 4/4 PlayMode. Capturas en `docs/capturas/` (cada espacio y vistas aéreas).
+- Pendiente menor: muros con patrón de ladrillo muestran moiré (opción: yeso liso, a decidir por el usuario); intersecciones menores en auditoría (base de la placa, estantería/libros, mesón/horno, despensa/frascos; hospital: escritorio/papelera). Animaciones, audio final y pulido: después.

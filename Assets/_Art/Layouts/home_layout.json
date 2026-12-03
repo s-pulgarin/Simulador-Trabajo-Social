@@ -1,0 +1,2294 @@
+{
+  "schemaVersion": 1,
+  "scene": "Home",
+  "ceilingHeight": 2.6,
+  "moduleSize": 1,
+  "wallThickness": 0.12,
+  "passageWidth": 1.2,
+  "notes": "L1. Metros X este/Z norte; centro horizontal/base vertical. L2: crema/beige sobre copias de materiales; nunca ladrillo visto. Escalar modulos por bounds reales. Puerta exterior abierta 90 grados fuera del vano; interiores sin hoja. Window: completar antepecho y dintel hasta 2.6 m. Floor/ceiling ajustados a rectangulos, exterior sin techo. procedural_cane y procedural_bread creados por L2. Cocina sin platos preparados; pan/cafe solo en mesa. pose seated usa seatId; no reutilizar pose de Elena en cama.",
+  "rooms": [
+    {
+      "id": "open_plan",
+      "locationId": "home",
+      "x0": 0,
+      "x1": 9,
+      "z0": 0,
+      "z1": 6,
+      "spawn": {
+        "x": 4.5,
+        "y": 0,
+        "z": 3.0
+      },
+      "spawnYaw": 0
+    },
+    {
+      "id": "bedroom",
+      "locationId": "home",
+      "x0": 0,
+      "x1": 4,
+      "z0": 6,
+      "z1": 10,
+      "spawn": {
+        "x": 2.0,
+        "y": 0,
+        "z": 8.0
+      },
+      "spawnYaw": 0
+    },
+    {
+      "id": "bath",
+      "locationId": "home",
+      "x0": 4,
+      "x1": 6,
+      "z0": 6,
+      "z1": 9,
+      "spawn": {
+        "x": 5.0,
+        "y": 0,
+        "z": 7.5
+      },
+      "spawnYaw": 0
+    },
+    {
+      "id": "exterior",
+      "locationId": "home",
+      "x0": 0,
+      "x1": 9,
+      "z0": -3,
+      "z1": 0,
+      "spawn": {
+        "x": 4.5,
+        "y": 0,
+        "z": -1.5
+      },
+      "spawnYaw": 0
+    }
+  ],
+  "zones": [
+    {
+      "locationId": "home",
+      "center": {
+        "x": 4.5,
+        "y": 1.3,
+        "z": 3.5
+      },
+      "size": {
+        "x": 9.4,
+        "y": 2.6,
+        "z": 13.4
+      },
+      "spawn": {
+        "x": 2.5,
+        "y": 0.05,
+        "z": 1.3
+      },
+      "spawnYaw": 0
+    }
+  ],
+  "subzones": [
+    {
+      "id": "living",
+      "room": "open_plan",
+      "x0": 0,
+      "x1": 5,
+      "z0": 0,
+      "z1": 4
+    },
+    {
+      "id": "kitchen_dining",
+      "room": "open_plan",
+      "x0": 5,
+      "x1": 9,
+      "z0": 0,
+      "z1": 4
+    },
+    {
+      "id": "hall",
+      "room": "open_plan",
+      "x0": 0,
+      "x1": 9,
+      "z0": 4,
+      "z1": 6
+    }
+  ],
+  "elements": [
+    {
+      "id": "west_open",
+      "type": "wall",
+      "room": "open_plan",
+      "x": 0,
+      "y": 0,
+      "z": 3,
+      "yaw": 90,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/01_Structure/SM_LPI_Struct_BrickWall_01.prefab",
+      "assetSize": {
+        "x": 1.0,
+        "y": 2.700000047683716,
+        "z": 0.11999999731779099
+      },
+      "scale": {
+        "x": 6.0,
+        "y": 0.9629629459564254,
+        "z": 1.0000000223517422
+      },
+      "collider": "box"
+    },
+    {
+      "id": "east_open",
+      "type": "wall",
+      "room": "open_plan",
+      "x": 9,
+      "y": 0,
+      "z": 3,
+      "yaw": 90,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/01_Structure/SM_LPI_Struct_BrickWall_01.prefab",
+      "assetSize": {
+        "x": 1.0,
+        "y": 2.700000047683716,
+        "z": 0.11999999731779099
+      },
+      "scale": {
+        "x": 6.0,
+        "y": 0.9629629459564254,
+        "z": 1.0000000223517422
+      },
+      "collider": "box"
+    },
+    {
+      "id": "north_kitchen",
+      "type": "wall",
+      "room": "open_plan",
+      "x": 7.5,
+      "y": 0,
+      "z": 6,
+      "yaw": 0,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/01_Structure/SM_LPI_Struct_BrickWall_01.prefab",
+      "assetSize": {
+        "x": 1.0,
+        "y": 2.700000047683716,
+        "z": 0.11999999731779099
+      },
+      "scale": {
+        "x": 3.0,
+        "y": 0.9629629459564254,
+        "z": 1.0000000223517422
+      },
+      "collider": "box"
+    },
+    {
+      "id": "bed_west",
+      "type": "wall",
+      "room": "bedroom",
+      "x": 0,
+      "y": 0,
+      "z": 8,
+      "yaw": 90,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/01_Structure/SM_LPI_Struct_BrickWall_01.prefab",
+      "assetSize": {
+        "x": 1.0,
+        "y": 2.700000047683716,
+        "z": 0.11999999731779099
+      },
+      "scale": {
+        "x": 4.0,
+        "y": 0.9629629459564254,
+        "z": 1.0000000223517422
+      },
+      "collider": "box"
+    },
+    {
+      "id": "bed_north",
+      "type": "wall",
+      "room": "bedroom",
+      "x": 2,
+      "y": 0,
+      "z": 10,
+      "yaw": 0,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/01_Structure/SM_LPI_Struct_BrickWall_01.prefab",
+      "assetSize": {
+        "x": 1.0,
+        "y": 2.700000047683716,
+        "z": 0.11999999731779099
+      },
+      "scale": {
+        "x": 4.0,
+        "y": 0.9629629459564254,
+        "z": 1.0000000223517422
+      },
+      "collider": "box"
+    },
+    {
+      "id": "bed_bath_shared",
+      "type": "wall",
+      "room": "bedroom",
+      "x": 4,
+      "y": 0,
+      "z": 8,
+      "yaw": 90,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/01_Structure/SM_LPI_Struct_BrickWall_01.prefab",
+      "assetSize": {
+        "x": 1.0,
+        "y": 2.700000047683716,
+        "z": 0.11999999731779099
+      },
+      "scale": {
+        "x": 4.0,
+        "y": 0.9629629459564254,
+        "z": 1.0000000223517422
+      },
+      "collider": "box"
+    },
+    {
+      "id": "bath_east",
+      "type": "wall",
+      "room": "bath",
+      "x": 6,
+      "y": 0,
+      "z": 7.5,
+      "yaw": 90,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/01_Structure/SM_LPI_Struct_BrickWall_01.prefab",
+      "assetSize": {
+        "x": 1.0,
+        "y": 2.700000047683716,
+        "z": 0.11999999731779099
+      },
+      "scale": {
+        "x": 3.0,
+        "y": 0.9629629459564254,
+        "z": 1.0000000223517422
+      },
+      "collider": "box"
+    },
+    {
+      "id": "bath_north",
+      "type": "wall",
+      "room": "bath",
+      "x": 5,
+      "y": 0,
+      "z": 9,
+      "yaw": 0,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/01_Structure/SM_LPI_Struct_BrickWall_01.prefab",
+      "assetSize": {
+        "x": 1.0,
+        "y": 2.700000047683716,
+        "z": 0.11999999731779099
+      },
+      "scale": {
+        "x": 2.0,
+        "y": 0.9629629459564254,
+        "z": 1.0000000223517422
+      },
+      "collider": "box"
+    },
+    {
+      "id": "bed_south_west",
+      "type": "wall",
+      "room": "bedroom",
+      "x": 0.9,
+      "y": 0,
+      "z": 6,
+      "yaw": 0,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/01_Structure/SM_LPI_Struct_BrickWall_01.prefab",
+      "assetSize": {
+        "x": 1.0,
+        "y": 2.700000047683716,
+        "z": 0.11999999731779099
+      },
+      "scale": {
+        "x": 1.8,
+        "y": 0.9629629459564254,
+        "z": 1.0000000223517422
+      },
+      "collider": "box"
+    },
+    {
+      "id": "bed_south_east",
+      "type": "wall",
+      "room": "bedroom",
+      "x": 3.6,
+      "y": 0,
+      "z": 6,
+      "yaw": 0,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/01_Structure/SM_LPI_Struct_BrickWall_01.prefab",
+      "assetSize": {
+        "x": 1.0,
+        "y": 2.700000047683716,
+        "z": 0.11999999731779099
+      },
+      "scale": {
+        "x": 0.8,
+        "y": 0.9629629459564254,
+        "z": 1.0000000223517422
+      },
+      "collider": "box"
+    },
+    {
+      "id": "bath_south_west",
+      "type": "wall",
+      "room": "bath",
+      "x": 4.15,
+      "y": 0,
+      "z": 6,
+      "yaw": 0,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/01_Structure/SM_LPI_Struct_BrickWall_01.prefab",
+      "assetSize": {
+        "x": 1.0,
+        "y": 2.700000047683716,
+        "z": 0.11999999731779099
+      },
+      "scale": {
+        "x": 0.3,
+        "y": 0.9629629459564254,
+        "z": 1.0000000223517422
+      },
+      "collider": "box"
+    },
+    {
+      "id": "bath_south_east",
+      "type": "wall",
+      "room": "bath",
+      "x": 5.85,
+      "y": 0,
+      "z": 6,
+      "yaw": 0,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/01_Structure/SM_LPI_Struct_BrickWall_01.prefab",
+      "assetSize": {
+        "x": 1.0,
+        "y": 2.700000047683716,
+        "z": 0.11999999731779099
+      },
+      "scale": {
+        "x": 0.3,
+        "y": 0.9629629459564254,
+        "z": 1.0000000223517422
+      },
+      "collider": "box"
+    },
+    {
+      "id": "facade_a",
+      "type": "wall",
+      "room": "open_plan",
+      "x": 0.2,
+      "y": 0,
+      "z": 0,
+      "yaw": 0,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/01_Structure/SM_LPI_Struct_BrickWall_01.prefab",
+      "assetSize": {
+        "x": 1.0,
+        "y": 2.700000047683716,
+        "z": 0.11999999731779099
+      },
+      "scale": {
+        "x": 0.4,
+        "y": 0.9629629459564254,
+        "z": 1.0000000223517422
+      },
+      "collider": "box"
+    },
+    {
+      "id": "facade_b",
+      "type": "wall",
+      "room": "open_plan",
+      "x": 1.55,
+      "y": 0,
+      "z": 0,
+      "yaw": 0,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/01_Structure/SM_LPI_Struct_BrickWall_01.prefab",
+      "assetSize": {
+        "x": 1.0,
+        "y": 2.700000047683716,
+        "z": 0.11999999731779099
+      },
+      "scale": {
+        "x": 0.3,
+        "y": 0.9629629459564254,
+        "z": 1.0000000223517422
+      },
+      "collider": "box"
+    },
+    {
+      "id": "facade_c",
+      "type": "wall",
+      "room": "open_plan",
+      "x": 4.1,
+      "y": 0,
+      "z": 0,
+      "yaw": 0,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/01_Structure/SM_LPI_Struct_BrickWall_01.prefab",
+      "assetSize": {
+        "x": 1.0,
+        "y": 2.700000047683716,
+        "z": 0.11999999731779099
+      },
+      "scale": {
+        "x": 1.6,
+        "y": 0.9629629459564254,
+        "z": 1.0000000223517422
+      },
+      "collider": "box"
+    },
+    {
+      "id": "facade_d",
+      "type": "wall",
+      "room": "open_plan",
+      "x": 7.45,
+      "y": 0,
+      "z": 0,
+      "yaw": 0,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/01_Structure/SM_LPI_Struct_BrickWall_01.prefab",
+      "assetSize": {
+        "x": 1.0,
+        "y": 2.700000047683716,
+        "z": 0.11999999731779099
+      },
+      "scale": {
+        "x": 3.1,
+        "y": 0.9629629459564254,
+        "z": 1.0000000223517422
+      },
+      "collider": "box"
+    },
+    {
+      "id": "entry",
+      "type": "passage",
+      "room": "open_plan",
+      "x": 2.5,
+      "y": 0,
+      "z": 0,
+      "yaw": 0,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/01_Structure/SM_LPI_Struct_Doorway_01.prefab",
+      "assetSize": {
+        "x": 1.0,
+        "y": 2.700000047683716,
+        "z": 0.164000004529953
+      },
+      "scale": {
+        "x": 1.5999999999999999,
+        "y": 0.9629629459564254,
+        "z": 0.9999999723783362
+      },
+      "collider": "box",
+      "openingWidth": 1.4,
+      "openingHeight": 2.15
+    },
+    {
+      "id": "bed_entry",
+      "type": "passage",
+      "room": "bedroom",
+      "x": 2.5,
+      "y": 0,
+      "z": 6,
+      "yaw": 0,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/01_Structure/SM_LPI_Struct_Doorway_01.prefab",
+      "assetSize": {
+        "x": 1.0,
+        "y": 2.700000047683716,
+        "z": 0.164000004529953
+      },
+      "scale": {
+        "x": 1.4,
+        "y": 0.9629629459564254,
+        "z": 0.9999999723783362
+      },
+      "collider": "box",
+      "openingWidth": 1.2,
+      "openingHeight": 2.15
+    },
+    {
+      "id": "bath_entry",
+      "type": "passage",
+      "room": "bath",
+      "x": 5,
+      "y": 0,
+      "z": 6,
+      "yaw": 0,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/01_Structure/SM_LPI_Struct_Doorway_01.prefab",
+      "assetSize": {
+        "x": 1.0,
+        "y": 2.700000047683716,
+        "z": 0.164000004529953
+      },
+      "scale": {
+        "x": 1.4,
+        "y": 0.9629629459564254,
+        "z": 0.9999999723783362
+      },
+      "collider": "box",
+      "openingWidth": 1.2,
+      "openingHeight": 2.15
+    },
+    {
+      "id": "living_window",
+      "type": "window",
+      "room": "open_plan",
+      "x": 0.9,
+      "y": 0.95,
+      "z": 0,
+      "yaw": 0,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/02_Openings/SM_LPI_Open_Window_01.prefab",
+      "assetSize": {
+        "x": 0.6959999799728394,
+        "y": 1.184999942779541,
+        "z": 0.1899999976158142
+      },
+      "scale": {
+        "x": 1.4367816505383002,
+        "y": 1.0000000482873095,
+        "z": 1.0000000125483464
+      },
+      "collider": "box"
+    },
+    {
+      "id": "kitchen_window",
+      "type": "window",
+      "room": "open_plan",
+      "x": 5.4,
+      "y": 0.95,
+      "z": 0,
+      "yaw": 0,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/02_Openings/SM_LPI_Open_Window_01.prefab",
+      "assetSize": {
+        "x": 0.6959999799728394,
+        "y": 1.184999942779541,
+        "z": 0.1899999976158142
+      },
+      "scale": {
+        "x": 1.4367816505383002,
+        "y": 1.0000000482873095,
+        "z": 1.0000000125483464
+      },
+      "collider": "box"
+    },
+    {
+      "id": "open_plan_floor",
+      "type": "floor",
+      "room": "open_plan",
+      "x": 4.5,
+      "y": -0.045,
+      "z": 3.0,
+      "yaw": 0,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/01_Structure/SM_LPI_Struct_Floor_01.prefab",
+      "assetSize": {
+        "x": 1.0,
+        "y": 0.04500000178813934,
+        "z": 1.0
+      },
+      "scale": {
+        "x": 9.0,
+        "y": 0.9999999602635717,
+        "z": 6.0
+      },
+      "collider": "box"
+    },
+    {
+      "id": "open_plan_ceiling",
+      "type": "ceiling",
+      "room": "open_plan",
+      "x": 4.5,
+      "y": 2.6,
+      "z": 3.0,
+      "yaw": 0,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/01_Structure/SM_LPI_Struct_Ceiling_01.prefab",
+      "assetSize": {
+        "x": 1.0,
+        "y": 0.05999999865889549,
+        "z": 1.0
+      },
+      "scale": {
+        "x": 9.0,
+        "y": 1.0000000223517422,
+        "z": 6.0
+      },
+      "collider": "none"
+    },
+    {
+      "id": "bedroom_floor",
+      "type": "floor",
+      "room": "bedroom",
+      "x": 2.0,
+      "y": -0.045,
+      "z": 8.0,
+      "yaw": 0,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/01_Structure/SM_LPI_Struct_Floor_01.prefab",
+      "assetSize": {
+        "x": 1.0,
+        "y": 0.04500000178813934,
+        "z": 1.0
+      },
+      "scale": {
+        "x": 4.0,
+        "y": 0.9999999602635717,
+        "z": 4.0
+      },
+      "collider": "box"
+    },
+    {
+      "id": "bedroom_ceiling",
+      "type": "ceiling",
+      "room": "bedroom",
+      "x": 2.0,
+      "y": 2.6,
+      "z": 8.0,
+      "yaw": 0,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/01_Structure/SM_LPI_Struct_Ceiling_01.prefab",
+      "assetSize": {
+        "x": 1.0,
+        "y": 0.05999999865889549,
+        "z": 1.0
+      },
+      "scale": {
+        "x": 4.0,
+        "y": 1.0000000223517422,
+        "z": 4.0
+      },
+      "collider": "none"
+    },
+    {
+      "id": "bath_floor",
+      "type": "floor",
+      "room": "bath",
+      "x": 5.0,
+      "y": -0.045,
+      "z": 7.5,
+      "yaw": 0,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/01_Structure/SM_LPI_Struct_Floor_01.prefab",
+      "assetSize": {
+        "x": 1.0,
+        "y": 0.04500000178813934,
+        "z": 1.0
+      },
+      "scale": {
+        "x": 2.0,
+        "y": 0.9999999602635717,
+        "z": 3.0
+      },
+      "collider": "box"
+    },
+    {
+      "id": "bath_ceiling",
+      "type": "ceiling",
+      "room": "bath",
+      "x": 5.0,
+      "y": 2.6,
+      "z": 7.5,
+      "yaw": 0,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/01_Structure/SM_LPI_Struct_Ceiling_01.prefab",
+      "assetSize": {
+        "x": 1.0,
+        "y": 0.05999999865889549,
+        "z": 1.0
+      },
+      "scale": {
+        "x": 2.0,
+        "y": 1.0000000223517422,
+        "z": 3.0
+      },
+      "collider": "none"
+    },
+    {
+      "id": "exterior_floor",
+      "type": "floor",
+      "room": "exterior",
+      "x": 4.5,
+      "y": -0.045,
+      "z": -1.5,
+      "yaw": 0,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/01_Structure/SM_LPI_Struct_Floor_10.prefab",
+      "assetSize": {
+        "x": 1.0,
+        "y": 0.04500000178813934,
+        "z": 1.0
+      },
+      "scale": {
+        "x": 9.0,
+        "y": 0.9999999602635717,
+        "z": 3.0
+      },
+      "collider": "box"
+    },
+    {
+      "id": "low_side_enclosure",
+      "type": "wall",
+      "room": "exterior",
+      "x": 0.1,
+      "y": 0,
+      "z": -1.5,
+      "yaw": 90,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/01_Structure/SM_LPI_Struct_BrickWall_01.prefab",
+      "assetSize": {
+        "x": 1.0,
+        "y": 2.700000047683716,
+        "z": 0.11999999731779099
+      },
+      "scale": {
+        "x": 2.8,
+        "y": 0.24074073648910635,
+        "z": 1.0000000223517422
+      },
+      "collider": "box"
+    },
+    {
+      "id": "neighbor_facade_west",
+      "type": "wall",
+      "room": "exterior",
+      "x": 0.8,
+      "y": 0,
+      "z": -2.9,
+      "yaw": 0,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/01_Structure/SM_LPI_Struct_BrickWall_01.prefab",
+      "assetSize": {
+        "x": 1.0,
+        "y": 2.700000047683716,
+        "z": 0.11999999731779099
+      },
+      "scale": {
+        "x": 1.3,
+        "y": 0.9629629459564254,
+        "z": 1.0000000223517422
+      },
+      "collider": "box"
+    },
+    {
+      "id": "neighbor_facade_east",
+      "type": "wall",
+      "room": "exterior",
+      "x": 7.8,
+      "y": 0,
+      "z": -2.9,
+      "yaw": 0,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/01_Structure/SM_LPI_Struct_BrickWall_01.prefab",
+      "assetSize": {
+        "x": 1.0,
+        "y": 2.700000047683716,
+        "z": 0.11999999731779099
+      },
+      "scale": {
+        "x": 2.2,
+        "y": 0.9629629459564254,
+        "z": 1.0000000223517422
+      },
+      "collider": "box"
+    },
+    {
+      "id": "return_open_leaf",
+      "type": "prop",
+      "room": "exterior",
+      "x": 1.67,
+      "y": 0,
+      "z": -0.7,
+      "yaw": 90,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/02_Openings/SM_LPI_Open_DoorLeaf_01.prefab",
+      "assetSize": {
+        "x": 0.9409999847412109,
+        "y": 2.049999952316284,
+        "z": 0.17399999499320984
+      },
+      "scale": {
+        "x": 1.3815090553455422,
+        "y": 1.0000000232603496,
+        "z": 0.689655192258384
+      },
+      "collider": "box",
+      "anchorKey": "Door_MOVE_RETURN",
+      "interactionSize": {
+        "x": 0.18,
+        "y": 2.05,
+        "z": 1.3
+      },
+      "interactionOffset": {
+        "x": 0,
+        "y": 1.025,
+        "z": 0
+      }
+    },
+    {
+      "id": "sofa",
+      "type": "prop",
+      "room": "open_plan",
+      "x": 0.65,
+      "y": 0,
+      "z": 2,
+      "yaw": 90,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/04_Seating/SM_LPI_Seat_Sofa_01.prefab",
+      "assetSize": {
+        "x": 2.0,
+        "y": 0.8316799998283386,
+        "z": 0.8999999761581421
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collider": "box"
+    },
+    {
+      "id": "coffee_table",
+      "type": "prop",
+      "room": "open_plan",
+      "x": 1.7,
+      "y": 0,
+      "z": 2.2,
+      "yaw": 90,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/05_Tables/SM_LPI_Table_Coffee_01.prefab",
+      "assetSize": {
+        "x": 1.100000023841858,
+        "y": 0.41999998688697815,
+        "z": 0.6000000238418579
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collider": "none"
+    },
+    {
+      "id": "joaquin_chair",
+      "type": "prop",
+      "room": "open_plan",
+      "x": 3.9,
+      "y": 0,
+      "z": 3.1,
+      "yaw": 90,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/04_Seating/SM_LPI_Seat_Armchair_01.prefab",
+      "assetSize": {
+        "x": 0.8600000143051147,
+        "y": 0.853600025177002,
+        "z": 0.8399999737739563
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collider": "box"
+    },
+    {
+      "id": "side_table",
+      "type": "prop",
+      "room": "open_plan",
+      "x": 3.9,
+      "y": 0,
+      "z": 1.65,
+      "yaw": 0,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/05_Tables/SM_LPI_Table_Side_01.prefab",
+      "assetSize": {
+        "x": 0.44999998807907104,
+        "y": 0.550000011920929,
+        "z": 0.44999998807907104
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collider": "none"
+    },
+    {
+      "id": "tv_unit",
+      "type": "prop",
+      "room": "open_plan",
+      "x": 0.55,
+      "y": 0,
+      "z": 4.6,
+      "yaw": 90,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/06_Storage/SM_LPI_Storage_TVUnit_01.prefab",
+      "assetSize": {
+        "x": 1.399999976158142,
+        "y": 0.4399999976158142,
+        "z": 0.45499998331069946
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collider": "box"
+    },
+    {
+      "id": "television",
+      "type": "prop",
+      "room": "open_plan",
+      "x": 0.55,
+      "y": 0.44,
+      "z": 4.6,
+      "yaw": 90,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/17_Electronics/SM_LPI_Tech_MonitorWide_01.prefab",
+      "assetSize": {
+        "x": 0.8600000143051147,
+        "y": 0.6096000075340271,
+        "z": 0.20360417664051056
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collider": "none",
+      "supportId": "tv_unit"
+    },
+    {
+      "id": "living_rug",
+      "type": "prop",
+      "room": "open_plan",
+      "x": 1.4,
+      "y": 0.005,
+      "z": 2.4,
+      "yaw": 90,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/16_Textiles/SM_LPI_Text_RugRect_01.prefab",
+      "assetSize": {
+        "x": 2.299999952316284,
+        "y": 0.009999999776482582,
+        "z": 1.600000023841858
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collider": "none"
+    },
+    {
+      "id": "bookshelf",
+      "type": "prop",
+      "room": "open_plan",
+      "x": 0.55,
+      "y": 0,
+      "z": 5.55,
+      "yaw": 0,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/06_Storage/SM_LPI_Storage_Bookcase_01.prefab",
+      "assetSize": {
+        "x": 0.8199999928474426,
+        "y": 1.899999976158142,
+        "z": 0.30000001192092896
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collider": "box"
+    },
+    {
+      "id": "books",
+      "type": "prop",
+      "room": "open_plan",
+      "x": 0.55,
+      "y": 0.85,
+      "z": 5.55,
+      "yaw": 0,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/14_Decor/SM_LPI_Decor_BookRow_01.prefab",
+      "assetSize": {
+        "x": 0.26099997758865356,
+        "y": 0.27000001072883606,
+        "z": 0.2304544746875763
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collider": "none"
+    },
+    {
+      "id": "family_photo",
+      "type": "prop",
+      "room": "open_plan",
+      "x": 3.9,
+      "y": 0.55,
+      "z": 1.65,
+      "yaw": 0,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/14_Decor/SM_LPI_Decor_PhotoFrame_01.prefab",
+      "assetSize": {
+        "x": 0.15000000596046448,
+        "y": 0.20284715294837952,
+        "z": 0.0922604352235794
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collider": "none",
+      "supportId": "side_table"
+    },
+    {
+      "id": "living_picture",
+      "type": "prop",
+      "room": "open_plan",
+      "x": 0.12,
+      "y": 1.6,
+      "z": 2,
+      "yaw": 90,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/14_Decor/SM_LPI_Decor_PictureSet_01.prefab",
+      "assetSize": {
+        "x": 1.159999966621399,
+        "y": 0.5,
+        "z": 0.04399999976158142
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collider": "none",
+      "wallMounted": true
+    },
+    {
+      "id": "curtain_living",
+      "type": "prop",
+      "room": "open_plan",
+      "x": 0.9,
+      "y": 0.12,
+      "z": 0.16,
+      "yaw": 0,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/16_Textiles/SM_LPI_Text_Curtain_01.prefab",
+      "assetSize": {
+        "x": 2.5176000595092773,
+        "y": 2.2950000762939453,
+        "z": 0.18731459975242615
+      },
+      "scale": {
+        "x": 0.55,
+        "y": 1,
+        "z": 1
+      },
+      "collider": "none"
+    },
+    {
+      "id": "plant",
+      "type": "prop",
+      "room": "open_plan",
+      "x": 0.45,
+      "y": 0,
+      "z": 0.6,
+      "yaw": 0,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/15_Plants/SM_LPI_Plant_RubberPlant_01.prefab",
+      "assetSize": {
+        "x": 0.40845614671707153,
+        "y": 1.1762137413024902,
+        "z": 0.41702568531036377
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collider": "none"
+    },
+    {
+      "id": "clock",
+      "type": "prop",
+      "room": "open_plan",
+      "x": 3.9,
+      "y": 2.05,
+      "z": 0.1,
+      "yaw": 0,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/14_Decor/SM_LPI_Decor_WallClock_01.prefab",
+      "assetSize": {
+        "x": 0.3199999928474426,
+        "y": 0.31197690963745117,
+        "z": 0.050999999046325684
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collider": "none",
+      "wallMounted": true
+    },
+    {
+      "id": "floor_lamp",
+      "type": "prop",
+      "room": "open_plan",
+      "x": 4.65,
+      "y": 0,
+      "z": 1.1,
+      "yaw": 0,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/13_Lighting/SM_LPI_Light_Floor_01.prefab",
+      "assetSize": {
+        "x": 0.4399999976158142,
+        "y": 1.5499999523162842,
+        "z": 0.4399999976158142
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collider": "none"
+    },
+    {
+      "id": "cane",
+      "type": "procedural_cane",
+      "room": "open_plan",
+      "x": 4.48,
+      "y": 0,
+      "z": 3.05,
+      "yaw": 0,
+      "asset": "",
+      "assetSize": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "scale": {
+        "x": 0.16,
+        "y": 0.88,
+        "z": 0.16
+      },
+      "collider": "none",
+      "anchorKey": "Observation_OBS_CANE",
+      "interactionSize": {
+        "x": 0.22,
+        "y": 1,
+        "z": 0.22
+      },
+      "interactionOffset": {
+        "x": 0,
+        "y": 0.5,
+        "z": 0
+      }
+    },
+    {
+      "id": "fridge",
+      "type": "prop",
+      "room": "open_plan",
+      "x": 8.5,
+      "y": 0,
+      "z": 3.4,
+      "yaw": 270,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/09_Appliances/SM_LPI_Appl_Fridge_01.prefab",
+      "assetSize": {
+        "x": 0.6000000238418579,
+        "y": 1.7799999713897705,
+        "z": 0.708392322063446
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collider": "box",
+      "anchorKey": "Observation_OBS_FRIDGE"
+    },
+    {
+      "id": "counter",
+      "type": "prop",
+      "room": "open_plan",
+      "x": 8.5,
+      "y": 0,
+      "z": 2.45,
+      "yaw": 270,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/08_Kitchen/SM_LPI_Kitchen_Base_01.prefab",
+      "assetSize": {
+        "x": 0.30000001192092896,
+        "y": 0.8600000143051147,
+        "z": 0.6490000486373901
+      },
+      "scale": {
+        "x": 2.5,
+        "y": 1,
+        "z": 1
+      },
+      "collider": "box",
+      "anchorKey": ""
+    },
+    {
+      "id": "sink",
+      "type": "prop",
+      "room": "open_plan",
+      "x": 8.5,
+      "y": 0,
+      "z": 1.5,
+      "yaw": 270,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/08_Kitchen/SM_LPI_Kitchen_SinkBase_01.prefab",
+      "assetSize": {
+        "x": 0.8159999847412109,
+        "y": 1.2280000448226929,
+        "z": 0.6389999985694885
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collider": "box",
+      "anchorKey": ""
+    },
+    {
+      "id": "worktop",
+      "type": "prop",
+      "room": "open_plan",
+      "x": 8.5,
+      "y": 0.86,
+      "z": 2.45,
+      "yaw": 270,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/08_Kitchen/SM_LPI_Kitchen_Worktop_01.prefab",
+      "assetSize": {
+        "x": 0.4000000059604645,
+        "y": 0.039999961853027344,
+        "z": 0.6200000047683716
+      },
+      "scale": {
+        "x": 1.875,
+        "y": 1,
+        "z": 1
+      },
+      "collider": "none",
+      "anchorKey": "Observation_OBS_KITCHEN",
+      "interactionSize": {
+        "x": 0.72,
+        "y": 0.4,
+        "z": 0.8
+      },
+      "interactionOffset": {
+        "x": 0,
+        "y": 0.15,
+        "z": 0
+      },
+      "supportId": "counter"
+    },
+    {
+      "id": "hob",
+      "type": "prop",
+      "room": "open_plan",
+      "x": 8.5,
+      "y": 0.9,
+      "z": 2.45,
+      "yaw": 270,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/09_Appliances/SM_LPI_Appl_Hob_01.prefab",
+      "assetSize": {
+        "x": 0.5799999833106995,
+        "y": 0.1469999998807907,
+        "z": 0.5
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collider": "none",
+      "anchorKey": "",
+      "supportId": "worktop"
+    },
+    {
+      "id": "oven",
+      "type": "prop",
+      "room": "open_plan",
+      "x": 8.5,
+      "y": 0.15,
+      "z": 2.45,
+      "yaw": 270,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/09_Appliances/SM_LPI_Appl_Oven_01.prefab",
+      "assetSize": {
+        "x": 0.6320000290870667,
+        "y": 0.6000000238418579,
+        "z": 0.6469999551773071
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collider": "none",
+      "anchorKey": ""
+    },
+    {
+      "id": "pantry",
+      "type": "prop",
+      "room": "open_plan",
+      "x": 6.8,
+      "y": 0,
+      "z": 0.45,
+      "yaw": 0,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/06_Storage/SM_LPI_Storage_Shelving_01.prefab",
+      "assetSize": {
+        "x": 0.8759999871253967,
+        "y": 1.8200000524520874,
+        "z": 0.3790000081062317
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collider": "box",
+      "anchorKey": ""
+    },
+    {
+      "id": "cereal",
+      "type": "prop",
+      "room": "open_plan",
+      "x": 6.55,
+      "y": 0.85,
+      "z": 0.45,
+      "yaw": 0,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/11_Food/SM_LPI_Food_CerealBox_01.prefab",
+      "assetSize": {
+        "x": 0.16200000047683716,
+        "y": 0.24500000476837158,
+        "z": 0.06000000238418579
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collider": "none",
+      "anchorKey": ""
+    },
+    {
+      "id": "pasta",
+      "type": "prop",
+      "room": "open_plan",
+      "x": 6.8,
+      "y": 0.85,
+      "z": 0.45,
+      "yaw": 0,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/11_Food/SM_LPI_Food_PastaPacket_01.prefab",
+      "assetSize": {
+        "x": 0.09799999743700027,
+        "y": 0.20800000429153442,
+        "z": 0.04200000315904617
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collider": "none",
+      "anchorKey": ""
+    },
+    {
+      "id": "jar",
+      "type": "prop",
+      "room": "open_plan",
+      "x": 7,
+      "y": 0.85,
+      "z": 0.45,
+      "yaw": 0,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/11_Food/SM_LPI_Food_Jar_01.prefab",
+      "assetSize": {
+        "x": 0.06800000369548798,
+        "y": 0.1019200012087822,
+        "z": 0.0646718442440033
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collider": "none",
+      "anchorKey": ""
+    },
+    {
+      "id": "dining_table",
+      "type": "prop",
+      "room": "open_plan",
+      "x": 6.25,
+      "y": 0,
+      "z": 2.9,
+      "yaw": 90,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/05_Tables/SM_LPI_Table_Dining_01.prefab",
+      "assetSize": {
+        "x": 1.600000023841858,
+        "y": 0.75,
+        "z": 0.8999999761581421
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collider": "box",
+      "anchorKey": ""
+    },
+    {
+      "id": "chair_west",
+      "type": "prop",
+      "room": "open_plan",
+      "x": 5.45,
+      "y": 0,
+      "z": 2.9,
+      "yaw": 90,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/04_Seating/SM_LPI_Seat_Chair_01.prefab",
+      "assetSize": {
+        "x": 0.44999998807907104,
+        "y": 0.9195495843887329,
+        "z": 0.5326166749000549
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collider": "box",
+      "anchorKey": ""
+    },
+    {
+      "id": "chair_east",
+      "type": "prop",
+      "room": "open_plan",
+      "x": 7.05,
+      "y": 0,
+      "z": 2.9,
+      "yaw": 270,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/04_Seating/SM_LPI_Seat_Chair_01.prefab",
+      "assetSize": {
+        "x": 0.44999998807907104,
+        "y": 0.9195495843887329,
+        "z": 0.5326166749000549
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collider": "box",
+      "anchorKey": ""
+    },
+    {
+      "id": "chair_north",
+      "type": "prop",
+      "room": "open_plan",
+      "x": 6.25,
+      "y": 0,
+      "z": 4.05,
+      "yaw": 180,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/04_Seating/SM_LPI_Seat_Chair_01.prefab",
+      "assetSize": {
+        "x": 0.44999998807907104,
+        "y": 0.9195495843887329,
+        "z": 0.5326166749000549
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collider": "box",
+      "anchorKey": ""
+    },
+    {
+      "id": "chair_south",
+      "type": "prop",
+      "room": "open_plan",
+      "x": 6.25,
+      "y": 0,
+      "z": 1.75,
+      "yaw": 0,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/04_Seating/SM_LPI_Seat_Chair_01.prefab",
+      "assetSize": {
+        "x": 0.44999998807907104,
+        "y": 0.9195495843887329,
+        "z": 0.5326166749000549
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collider": "box",
+      "anchorKey": ""
+    },
+    {
+      "id": "bread_basket",
+      "type": "prop",
+      "room": "open_plan",
+      "x": 6.25,
+      "y": 0.75,
+      "z": 3.15,
+      "yaw": 0,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/14_Decor/SM_LPI_Decor_Basket_01.prefab",
+      "assetSize": {
+        "x": 0.3319999873638153,
+        "y": 0.24012435972690582,
+        "z": 0.3319999873638153
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collider": "none",
+      "anchorKey": "",
+      "supportId": "dining_table"
+    },
+    {
+      "id": "coffee_mug",
+      "type": "prop",
+      "room": "open_plan",
+      "x": 6.15,
+      "y": 0.75,
+      "z": 2.65,
+      "yaw": 0,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/10_Kitchenware/SM_LPI_Ware_Mug_01.prefab",
+      "assetSize": {
+        "x": 0.13599085807800293,
+        "y": 0.10921856760978699,
+        "z": 0.08399999886751175
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collider": "none",
+      "anchorKey": "",
+      "supportId": "dining_table"
+    },
+    {
+      "id": "kettle",
+      "type": "prop",
+      "room": "open_plan",
+      "x": 6.4,
+      "y": 0.75,
+      "z": 2.7,
+      "yaw": 0,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/10_Kitchenware/SM_LPI_Ware_Kettle_01.prefab",
+      "assetSize": {
+        "x": 0.2038400024175644,
+        "y": 0.24178001284599304,
+        "z": 0.28466808795928955
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collider": "none",
+      "anchorKey": "",
+      "supportId": "dining_table"
+    },
+    {
+      "id": "bread",
+      "type": "procedural_bread",
+      "room": "open_plan",
+      "x": 6.25,
+      "y": 0.91,
+      "z": 3.15,
+      "yaw": 0,
+      "asset": "",
+      "assetSize": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "scale": {
+        "x": 0.22,
+        "y": 0.12,
+        "z": 0.18
+      },
+      "collider": "none"
+    },
+    {
+      "id": "bed",
+      "type": "prop",
+      "room": "bedroom",
+      "x": 1.3,
+      "y": 0,
+      "z": 8.5,
+      "yaw": 0,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/07_Bedroom/SM_LPI_Bed_Double_01.prefab",
+      "assetSize": {
+        "x": 1.5,
+        "y": 1.0199999809265137,
+        "z": 2.1075000762939453
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collider": "box",
+      "anchorKey": "Observation_OBS_BED"
+    },
+    {
+      "id": "nightstand_west",
+      "type": "prop",
+      "room": "bedroom",
+      "x": 0.3,
+      "y": 0,
+      "z": 9.5,
+      "yaw": 0,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/07_Bedroom/SM_LPI_Bed_Nightstand_01.prefab",
+      "assetSize": {
+        "x": 0.49000000953674316,
+        "y": 0.5600000023841858,
+        "z": 0.4860000014305115
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collider": "box"
+    },
+    {
+      "id": "nightstand_east",
+      "type": "prop",
+      "room": "bedroom",
+      "x": 2.4,
+      "y": 0,
+      "z": 9.5,
+      "yaw": 0,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/07_Bedroom/SM_LPI_Bed_Nightstand_01.prefab",
+      "assetSize": {
+        "x": 0.49000000953674316,
+        "y": 0.5600000023841858,
+        "z": 0.4860000014305115
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collider": "box"
+    },
+    {
+      "id": "wardrobe",
+      "type": "prop",
+      "room": "bedroom",
+      "x": 3.1,
+      "y": 0,
+      "z": 8.55,
+      "yaw": 90,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/06_Storage/SM_LPI_Storage_Wardrobe_01.prefab",
+      "assetSize": {
+        "x": 1.100000023841858,
+        "y": 2.049999952316284,
+        "z": 0.6337941884994507
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collider": "box"
+    },
+    {
+      "id": "bed_rug",
+      "type": "prop",
+      "room": "bedroom",
+      "x": 2.25,
+      "y": 0.005,
+      "z": 7.65,
+      "yaw": 0,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/16_Textiles/SM_LPI_Text_BathMat_01.prefab",
+      "assetSize": {
+        "x": 0.699999988079071,
+        "y": 0.028999999165534973,
+        "z": 0.44999998807907104
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collider": "none"
+    },
+    {
+      "id": "bed_curtain",
+      "type": "prop",
+      "room": "bedroom",
+      "x": 1.2,
+      "y": 0.15,
+      "z": 9.8,
+      "yaw": 180,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/16_Textiles/SM_LPI_Text_Curtain_01.prefab",
+      "assetSize": {
+        "x": 2.5176000595092773,
+        "y": 2.2950000762939453,
+        "z": 0.18731459975242615
+      },
+      "scale": {
+        "x": 0.7,
+        "y": 1,
+        "z": 1
+      },
+      "collider": "none"
+    },
+    {
+      "id": "bed_picture",
+      "type": "prop",
+      "room": "bedroom",
+      "x": 3.85,
+      "y": 1.5,
+      "z": 9.3,
+      "yaw": 270,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/14_Decor/SM_LPI_Decor_Picture_01.prefab",
+      "assetSize": {
+        "x": 0.41999998688697815,
+        "y": 0.5600000023841858,
+        "z": 0.05000000074505806
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collider": "none",
+      "wallMounted": true
+    },
+    {
+      "id": "toilet",
+      "type": "prop",
+      "room": "bath",
+      "x": 4.4,
+      "y": 0,
+      "z": 8.5,
+      "yaw": 0,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/12_Bathroom/SM_LPI_Bath_Toilet_01.prefab",
+      "assetSize": {
+        "x": 0.3765999972820282,
+        "y": 0.7929999828338623,
+        "z": 0.6670000553131104
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collider": "box"
+    },
+    {
+      "id": "basin",
+      "type": "prop",
+      "room": "bath",
+      "x": 5.66,
+      "y": 0,
+      "z": 6.95,
+      "yaw": 270,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/12_Bathroom/SM_LPI_Bath_Basin_01.prefab",
+      "assetSize": {
+        "x": 0.520799994468689,
+        "y": 1.0355000495910645,
+        "z": 0.48350000381469727
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collider": "box",
+      "anchorKey": "Observation_OBS_BATH"
+    },
+    {
+      "id": "tub",
+      "type": "prop",
+      "room": "bath",
+      "x": 5.55,
+      "y": 0,
+      "z": 8.09,
+      "yaw": 90,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/12_Bathroom/SM_LPI_Bath_Tub_01.prefab",
+      "assetSize": {
+        "x": 1.7000000476837158,
+        "y": 0.6700000166893005,
+        "z": 0.7229999899864197
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collider": "box"
+    },
+    {
+      "id": "bath_mirror",
+      "type": "prop",
+      "room": "bath",
+      "x": 5.88,
+      "y": 1.25,
+      "z": 6.95,
+      "yaw": 270,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/12_Bathroom/SM_LPI_Bath_Mirror_01.prefab",
+      "assetSize": {
+        "x": 0.6200000047683716,
+        "y": 0.6044553518295288,
+        "z": 0.03810511901974678
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collider": "none",
+      "wallMounted": true
+    },
+    {
+      "id": "towel",
+      "type": "prop",
+      "room": "bath",
+      "x": 4.14,
+      "y": 1.25,
+      "z": 7.15,
+      "yaw": 90,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/12_Bathroom/SM_LPI_Bath_Towel_01.prefab",
+      "assetSize": {
+        "x": 0.3400000035762787,
+        "y": 0.22499999403953552,
+        "z": 0.2475999891757965
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collider": "none"
+    },
+    {
+      "id": "bath_mat",
+      "type": "prop",
+      "room": "bath",
+      "x": 5,
+      "y": 0.005,
+      "z": 7.5,
+      "yaw": 0,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/16_Textiles/SM_LPI_Text_BathMat_01.prefab",
+      "assetSize": {
+        "x": 0.699999988079071,
+        "y": 0.028999999165534973,
+        "z": 0.44999998807907104
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collider": "none"
+    },
+    {
+      "id": "Npc_joaquin",
+      "type": "character",
+      "room": "open_plan",
+      "x": 3.9,
+      "y": 0,
+      "z": 3.1,
+      "yaw": 90,
+      "asset": "Assets/_Art/Imported/Hodaart/HodaartLowPolyCharacterCollection3/Prefabs/Character 08.prefab",
+      "assetSize": {
+        "x": 1.8723747730255127,
+        "y": 2.0734784603118896,
+        "z": 2.0788984298706055
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collider": "none",
+      "characterIndex": 8,
+      "anchorKey": "Npc_joaquin",
+      "pose": "seated",
+      "seatId": "joaquin_chair",
+      "interactionSize": {
+        "x": 0.65,
+        "y": 1.2,
+        "z": 0.7
+      },
+      "interactionOffset": {
+        "x": 0,
+        "y": 1.05,
+        "z": 0
+      },
+      "faceTarget": {
+        "x": 6.25,
+        "z": 3.1
+      }
+    },
+    {
+      "id": "Npc_neighbor",
+      "type": "character",
+      "room": "exterior",
+      "x": 4,
+      "y": 0,
+      "z": -1.4,
+      "yaw": 270,
+      "asset": "Assets/_Art/Imported/Hodaart/HodaartLowPolyCharacterCollection3/Prefabs/Character 07.prefab",
+      "assetSize": {
+        "x": 1.8723748922348022,
+        "y": 2.1856002807617188,
+        "z": 2.0421009063720703
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collider": "none",
+      "characterIndex": 7,
+      "anchorKey": "Npc_neighbor",
+      "pose": "standing",
+      "seatId": "",
+      "interactionSize": {
+        "x": 0.65,
+        "y": 1.8,
+        "z": 0.65
+      },
+      "interactionOffset": {
+        "x": 0,
+        "y": 0.9,
+        "z": 0
+      },
+      "faceTarget": {
+        "x": 2.5,
+        "z": -1.4
+      }
+    },
+    {
+      "id": "house_number",
+      "type": "sign",
+      "room": "exterior",
+      "x": 3.8,
+      "y": 2.1,
+      "z": -0.1,
+      "yaw": 0,
+      "asset": "",
+      "assetSize": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 0.25,
+        "z": 0.04
+      },
+      "collider": "none",
+      "text": "Cra 12 # 34-56"
+    },
+    {
+      "id": "doormat",
+      "type": "prop",
+      "room": "exterior",
+      "x": 2.5,
+      "y": 0,
+      "z": -0.5,
+      "yaw": 0,
+      "asset": "Assets/_Art/Imported/LowPolyInteriorsFree/Prefabs/14_Decor/SM_LPI_Decor_Doormat_01.prefab",
+      "assetSize": {
+        "x": 0.7400000095367432,
+        "y": 0.03400000184774399,
+        "z": 0.4399999976158142
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collider": "none"
+    },
+    {
+      "id": "window_daylight",
+      "type": "light",
+      "room": "open_plan",
+      "x": 5.4,
+      "y": 2.3,
+      "z": 1,
+      "yaw": 0,
+      "asset": "",
+      "assetSize": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collider": "none",
+      "lightRange": 6,
+      "lightIntensity": 1.1,
+      "lightTemperature": 5500
+    },
+    {
+      "id": "living_warm",
+      "type": "light",
+      "room": "open_plan",
+      "x": 3,
+      "y": 2.3,
+      "z": 3,
+      "yaw": 0,
+      "asset": "",
+      "assetSize": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collider": "none",
+      "lightRange": 6,
+      "lightIntensity": 0.7,
+      "lightTemperature": 3000
+    },
+    {
+      "id": "kitchen_warm",
+      "type": "light",
+      "room": "open_plan",
+      "x": 7,
+      "y": 2.3,
+      "z": 3,
+      "yaw": 0,
+      "asset": "",
+      "assetSize": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collider": "none",
+      "lightRange": 6,
+      "lightIntensity": 0.7,
+      "lightTemperature": 3000
+    },
+    {
+      "id": "bed_warm",
+      "type": "light",
+      "room": "bedroom",
+      "x": 2,
+      "y": 2.3,
+      "z": 8,
+      "yaw": 0,
+      "asset": "",
+      "assetSize": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collider": "none",
+      "lightRange": 6,
+      "lightIntensity": 0.6,
+      "lightTemperature": 3000
+    },
+    {
+      "id": "bath_warm",
+      "type": "light",
+      "room": "bath",
+      "x": 5,
+      "y": 2.3,
+      "z": 7.5,
+      "yaw": 0,
+      "asset": "",
+      "assetSize": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collider": "none",
+      "lightRange": 6,
+      "lightIntensity": 0.6,
+      "lightTemperature": 3500
+    }
+  ],
+  "routes": [
+    {
+      "anchorKey": "Npc_joaquin",
+      "points": [
+        {
+          "x": 2.5,
+          "y": 0.05,
+          "z": 1.3
+        },
+        {
+          "x": 2.5,
+          "y": 0.05,
+          "z": 4.8
+        },
+        {
+          "x": 3.7,
+          "y": 0.05,
+          "z": 4.8
+        },
+        {
+          "x": 4,
+          "y": 0.05,
+          "z": 4.25
+        }
+      ]
+    },
+    {
+      "anchorKey": "Observation_OBS_CANE",
+      "points": [
+        {
+          "x": 2.5,
+          "y": 0.05,
+          "z": 1.3
+        },
+        {
+          "x": 2.5,
+          "y": 0.05,
+          "z": 4.8
+        },
+        {
+          "x": 4.5,
+          "y": 0.05,
+          "z": 4.8
+        },
+        {
+          "x": 4.65,
+          "y": 0.05,
+          "z": 4.2
+        }
+      ]
+    },
+    {
+      "anchorKey": "Observation_OBS_FRIDGE",
+      "points": [
+        {
+          "x": 2.5,
+          "y": 0.05,
+          "z": 1.3
+        },
+        {
+          "x": 2.5,
+          "y": 0.05,
+          "z": 4.8
+        },
+        {
+          "x": 7.7,
+          "y": 0.05,
+          "z": 4.8
+        },
+        {
+          "x": 7.7,
+          "y": 0.05,
+          "z": 3.4
+        }
+      ]
+    },
+    {
+      "anchorKey": "Observation_OBS_KITCHEN",
+      "points": [
+        {
+          "x": 2.5,
+          "y": 0.05,
+          "z": 1.3
+        },
+        {
+          "x": 2.5,
+          "y": 0.05,
+          "z": 4.8
+        },
+        {
+          "x": 7.7,
+          "y": 0.05,
+          "z": 4.8
+        },
+        {
+          "x": 7.7,
+          "y": 0.05,
+          "z": 2.45
+        }
+      ]
+    },
+    {
+      "anchorKey": "Observation_OBS_BED",
+      "points": [
+        {
+          "x": 2.5,
+          "y": 0.05,
+          "z": 1.3
+        },
+        {
+          "x": 2.5,
+          "y": 0.05,
+          "z": 5.1
+        },
+        {
+          "x": 2.5,
+          "y": 0.05,
+          "z": 6.5
+        },
+        {
+          "x": 2.45,
+          "y": 0.05,
+          "z": 7.1
+        }
+      ]
+    },
+    {
+      "anchorKey": "Observation_OBS_BATH",
+      "points": [
+        {
+          "x": 2.5,
+          "y": 0.05,
+          "z": 1.3
+        },
+        {
+          "x": 2.5,
+          "y": 0.05,
+          "z": 5.1
+        },
+        {
+          "x": 5,
+          "y": 0.05,
+          "z": 5.1
+        },
+        {
+          "x": 5,
+          "y": 0.05,
+          "z": 6.75
+        }
+      ]
+    },
+    {
+      "anchorKey": "Npc_neighbor",
+      "points": [
+        {
+          "x": 2.5,
+          "y": 0.05,
+          "z": 1.3
+        },
+        {
+          "x": 2.5,
+          "y": 0.05,
+          "z": -1.4
+        },
+        {
+          "x": 3,
+          "y": 0.05,
+          "z": -1.4
+        }
+      ]
+    },
+    {
+      "anchorKey": "Door_MOVE_RETURN",
+      "points": [
+        {
+          "x": 2.5,
+          "y": 0.05,
+          "z": 1.3
+        },
+        {
+          "x": 2.5,
+          "y": 0.05,
+          "z": -1.4
+        }
+      ]
+    }
+  ],
+  "fallbacks": []
+}

@@ -13,6 +13,10 @@ namespace TrabajoSocial.Editor.Art
         public float wallThickness = 0.31f;
         public float passageWidth = 1.24f;
         public string notes;
+        public string scene;
+        public List<LayoutZoneData> zones = new List<LayoutZoneData>();
+        public List<LayoutSubzoneData> subzones = new List<LayoutSubzoneData>();
+        public List<LayoutRouteData> routes = new List<LayoutRouteData>();
         public List<HospitalRoomData> rooms = new List<HospitalRoomData>();
         public List<HospitalElementData> elements = new List<HospitalElementData>();
         public List<HospitalFallbackData> fallbacks = new List<HospitalFallbackData>();
@@ -46,6 +50,9 @@ namespace TrabajoSocial.Editor.Art
         public float y;
         public float z;
         public float yaw;
+        public LayoutFaceTargetData faceTarget;
+        public string supportId;
+        public bool wallMounted;
         public Vector3 rotation;
         public string asset;
         public Vector3 scale = Vector3.one;
@@ -54,9 +61,19 @@ namespace TrabajoSocial.Editor.Art
         public string collider = "none";
         public int characterIndex;
         public string text;
+        public float openingWidth;
+        public float openingHeight;
+        public Vector3 interactionSize;
+        public Vector3 interactionOffset;
+        public string seatId;
+        public string pose;
+        public float lightRange;
+        public float lightIntensity;
+        public float lightTemperature;
 
         public Vector3 Position => new Vector3(x, y, z);
-        public Quaternion Rotation => Quaternion.Euler(rotation.x, yaw + rotation.y, rotation.z);
+        public Quaternion Rotation => Quaternion.Euler(rotation.x, yaw + rotation.y +
+            (wallMounted ? HospitalArtOrientation.FurnitureOffset(asset) : 0f), rotation.z);
         public Vector3 Size => Vector3.Scale(assetSize, scale);
 
         public Vector3 WorldSize
@@ -78,6 +95,41 @@ namespace TrabajoSocial.Editor.Art
                 Mathf.Abs(a.y) + Mathf.Abs(b.y) + Mathf.Abs(c.y),
                 Mathf.Abs(a.z) + Mathf.Abs(b.z) + Mathf.Abs(c.z));
         }
+    }
+
+    [Serializable]
+    public sealed class LayoutFaceTargetData
+    {
+        public float x;
+        public float z;
+    }
+
+    [Serializable]
+    public sealed class LayoutZoneData
+    {
+        public string locationId;
+        public Vector3 center;
+        public Vector3 size;
+        public Vector3 spawn;
+        public float spawnYaw;
+    }
+
+    [Serializable]
+    public sealed class LayoutSubzoneData
+    {
+        public string id;
+        public string room;
+        public float x0;
+        public float x1;
+        public float z0;
+        public float z1;
+    }
+
+    [Serializable]
+    public sealed class LayoutRouteData
+    {
+        public string anchorKey;
+        public List<Vector3> points = new List<Vector3>();
     }
 
     [Serializable]

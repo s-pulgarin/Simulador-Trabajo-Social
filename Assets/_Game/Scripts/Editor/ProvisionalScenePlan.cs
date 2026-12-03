@@ -95,7 +95,8 @@ namespace TrabajoSocial.Editor
                 var destination = definition.locations.Single(item => item.id == action.moveToLocationId);
                 var name = string.IsNullOrEmpty(destination.name) ? destination.id : destination.name;
                 result.Add(new ProvisionalInteraction(ProvisionalInteractionKind.Door,
-                    string.IsNullOrEmpty(action.title) ? "Salir: " + name : action.title, new[] { action.id }));
+                    string.IsNullOrEmpty(action.title) ? "Salir: " + name : action.title, new[] { action.id },
+                    layoutKey: locationId == "home" ? "Door_" + action.id : "Door_Exit"));
             }
             var tools = actions.Where(action => string.IsNullOrEmpty(action.dialogueId) &&
                 string.IsNullOrEmpty(action.moveToLocationId) && !meetings.Contains(action)).ToList();
@@ -106,7 +107,8 @@ namespace TrabajoSocial.Editor
                 var kind = action.id == "WAIT" ? ProvisionalInteractionKind.Desk :
                     observation ? ProvisionalInteractionKind.Observation : ProvisionalInteractionKind.Document;
                 var label = action.id == "WAIT" ? "Escritorio / bandeja de tareas" : action.title;
-                result.Add(new ProvisionalInteraction(kind, label, new[] { action.id }));
+                result.Add(new ProvisionalInteraction(kind, label, new[] { action.id },
+                    layoutKey: locationId == "home" && observation ? "Observation_" + action.id : null));
             }
             if (calls.Count > 0)
                 result.Add(new ProvisionalInteraction(ProvisionalInteractionKind.Phone,

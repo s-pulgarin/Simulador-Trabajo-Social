@@ -154,6 +154,7 @@ namespace TrabajoSocial.Tests.PlayMode
                 yield return driver.Do(id);
                 Assert.That(driver.State.CompletedActions.ContainsKey(id), Is.True, "BUG: observación " + id);
             }
+            yield return driver.Talk("INV08_HOME");
             var returnMinute = driver.State.ElapsedMinutes;
             yield return driver.Do("MOVE_RETURN");
             yield return driver.WaitForScene("Hospital");

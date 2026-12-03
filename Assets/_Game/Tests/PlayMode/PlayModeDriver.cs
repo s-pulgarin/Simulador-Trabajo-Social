@@ -27,6 +27,7 @@ namespace TrabajoSocial.Tests.PlayMode
         internal CaseDefinition Definition => Services.Definition;
         internal int TaxiMessages { get; private set; }
         internal int DischargeMessages { get; private set; }
+        Vector3[] previousHomeRoute;
 
         internal T Presenter<T>() where T : Component
         {
@@ -231,8 +232,48 @@ namespace TrabajoSocial.Tests.PlayMode
         {
             var action = Definition.actions.Single(item => item.id == actionId);
             yield return WalkTo(action.locationId);
+            if (action.locationId == "home") yield return WalkHomeAction(actionId);
             Interact(TargetLabel(actionId));
             yield return WaitForModal<ActionMenuPresenter>();
+        }
+
+        IEnumerator WalkHomeAction(string actionId)
+        {
+            var scene = SceneManager.GetActiveScene();
+            var artMode = scene.name == "Home" && scene.GetRootGameObjects().Any(root =>
+                root.name == "[ART] Persistent" && root.transform.Find("_ArtMode") != null);
+            if (!artMode)
+            {
+                previousHomeRoute = null;
+                yield break;
+            }
+            var target = InScene<MonoBehaviour>().Single(item => item is IInteractable interactable &&
+                interactable.Prompt == TargetLabel(actionId));
+            var functional = scene.GetRootGameObjects().Single(root => root.name == "[GENERATED] Functional");
+            var routes = functional.GetComponentsInChildren<Transform>(true)
+                .SingleOrDefault(item => item.name == "HomeRoutes");
+            Assert.That(routes, Is.Not.Null, "BUG: Home artistica requiere regenerar anclajes y rutas L1");
+            var route = routes.Find(target.name);
+            Assert.That(route, Is.Not.Null, "BUG: falta ruta Home para " + actionId);
+            var points = Enumerable.Range(0, route.childCount)
+                .Select(index => route.GetChild(index).position).ToArray();
+            Assert.That(points.Length, Is.GreaterThanOrEqualTo(2), "BUG: ruta Home incompleta " + actionId);
+            var player = Presenter<PlayerController>();
+            if (previousHomeRoute != null)
+            {
+                foreach (var point in previousHomeRoute.Reverse().Skip(1)) yield return Walk(player, point);
+            }
+            foreach (var point in points) yield return Walk(player, point);
+            previousHomeRoute = points;
+            yield return null;
+            var box = target.GetComponent<BoxCollider>();
+            var eye = player.transform.position + Vector3.up * 1.6f;
+            Assert.That(Vector3.Distance(eye, box.bounds.ClosestPoint(eye)), Is.LessThanOrEqualTo(2f),
+                "BUG: Home fuera de alcance " + actionId);
+            var direction = box.bounds.center - eye;
+            Assert.That(Physics.Raycast(eye, direction.normalized, out var hit, 2.5f, ~0,
+                QueryTriggerInteraction.Ignore), Is.True, "BUG: Home sin linea de vision " + actionId);
+            Assert.That(hit.collider, Is.EqualTo(box), "BUG: Home obstruccion ante " + actionId);
         }
 
         internal IEnumerator Do(string actionId)

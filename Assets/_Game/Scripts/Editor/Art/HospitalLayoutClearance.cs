@@ -8,6 +8,10 @@ namespace TrabajoSocial.Editor.Art
     {
         public static Bounds InteractionBounds(HospitalElementData item)
         {
+            if (item.interactionSize.sqrMagnitude > 0f)
+            {
+                return new Bounds(item.Position + item.interactionOffset, item.interactionSize);
+            }
             if (item.type == "character")
             {
                 var seated = item.anchorKey == "Npc_elena";
@@ -21,6 +25,7 @@ namespace TrabajoSocial.Editor.Art
 
         public static List<string> Validate(HospitalLayoutData layout)
         {
+            if (layout.scene == "Home") return HomeLayoutClearance.Validate(layout);
             var errors = new List<string>();
             foreach (var item in layout.elements)
             {

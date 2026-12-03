@@ -10,6 +10,14 @@ namespace TrabajoSocial.Editor.Art
         public const string CharacterRoot =
             "Assets/_Art/Imported/Hodaart/HodaartLowPolyCharacterCollection3/";
         public const string ModelRoot = "Assets/_Art/Imported/HospitalAssets_LowPoly/Models/";
+        public const float ElenaPelvisMinimum = 0.06f;
+        public const float ElenaPelvisMaximum = 0.18f;
+        public const float ElenaSupportMinimum = -0.01f;
+        public const float ElenaSupportMaximum = 0.06f;
+        public const float ElenaBedMargin = 0.02f;
+        public const float ElenaPoseTolerance = 0.0001f;
+        public const float ElenaFaceTolerance = 35f;
+        public const float ElenaTrunkAngle = 27.5f;
 
         public static string CharacterPath(int index)
         {

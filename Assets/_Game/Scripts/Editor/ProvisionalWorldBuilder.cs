@@ -15,7 +15,12 @@ namespace TrabajoSocial.Editor
         {
             if (locations.Any(location => ProvisionalScenePlan.SceneFor(location.id) == "Hospital"))
             {
-                BuildHospital(definition, locations, wiring, floor, wall, prop);
+                BuildLayout(definition, locations, wiring, floor, wall, prop, "Hospital");
+                return;
+            }
+            if (locations.Any(location => location.id == "home"))
+            {
+                BuildLayout(definition, locations, wiring, floor, wall, prop, "Home");
                 return;
             }
             var geometry = new GameObject("ProvisionalGeometry").transform;
@@ -75,7 +80,6 @@ namespace TrabajoSocial.Editor
                 {
                     var position = center + new Vector3((i + 1f) * width / (plans.Count + 1f) - width / 2f,
                         0f, 2f);
-                    Debug.LogWarning(location.id + "/" + plans[i].AnchorName + ": fallback provisional Home.");
                     Prop(locationAnchors, plans[i], position, wiring, prop, artMode: artMode);
                 }
                 cursor += width;
@@ -101,10 +105,14 @@ namespace TrabajoSocial.Editor
                 root.name == ProvisionalScenePartition.ArtRoot && root.transform.Find("_ArtMode") != null);
         }
 
-        static void BuildHospital(CaseDefinition definition, IList<LocationDef> locations,
-            ProvisionalSceneWiring wiring, Material floor, Material wall, Material prop)
+        static void BuildLayout(CaseDefinition definition, IList<LocationDef> locations,
+            ProvisionalSceneWiring wiring, Material floor, Material wall, Material prop, string scene)
         {
-            var layout = HospitalLayoutLoader.Load();
+            var path = HospitalLayoutLoader.PathForScene(scene);
+            var layout = HospitalLayoutLoader.Load(path);
+            var errors = HospitalLayoutLoader.ValidatePlan(layout, definition, scene);
+            if (errors.Count > 0)
+                throw new System.IO.InvalidDataException(path + ": " + string.Join("; ", errors));
             var geometry = new GameObject("ProvisionalGeometry").transform;
             geometry.SetParent(wiring.Root, false);
             var interactables = new GameObject("Interactables").transform;
@@ -130,25 +138,38 @@ namespace TrabajoSocial.Editor
                 segment.rotation = Quaternion.Euler(0f, element.yaw, 0f);
                 if (element.type == "passage")
                 {
-                    var side = (layout.moduleSize - layout.passageWidth) / 2f;
+                    var width = element.openingWidth > 0f ? element.openingWidth : layout.passageWidth;
+                    var total = element.openingWidth > 0f ? element.Size.x : layout.moduleSize;
+                    var height = element.openingHeight > 0f ? element.openingHeight : 2.4f;
+                    var side = (total - width) / 2f;
                     foreach (var sign in new[] { -1f, 1f })
-                        LocalWall(segment, new Vector3(sign * (layout.passageWidth + side) / 2f,
+                        LocalWall(segment, new Vector3(sign * (width + side) / 2f,
                             layout.ceilingHeight / 2f, 0f),
                             new Vector3(side, layout.ceilingHeight, layout.wallThickness), wall);
-                    LocalWall(segment, new Vector3(0f, 2.7f, 0f),
-                        new Vector3(layout.passageWidth, 0.6f, layout.wallThickness), wall);
+                    LocalWall(segment, new Vector3(0f, (height + layout.ceilingHeight) / 2f, 0f),
+                        new Vector3(width, layout.ceilingHeight - height, layout.wallThickness), wall);
                 }
                 else
                     LocalWall(segment, Vector3.up * layout.ceilingHeight / 2f,
-                        new Vector3(layout.moduleSize, layout.ceilingHeight, layout.wallThickness), wall);
+                        scene == "Home" ? element.Size :
+                            new Vector3(layout.moduleSize, layout.ceilingHeight, layout.wallThickness), wall);
             }
             var placed = false;
             foreach (var location in locations)
             {
-                var room = layout.rooms.SingleOrDefault(item => item.locationId == location.id);
+                var room = layout.rooms.FirstOrDefault(item => item.locationId == location.id);
+                var zone = layout.zones.SingleOrDefault(item => item.locationId == location.id);
                 var parent = new GameObject(location.id).transform;
                 parent.SetParent(interactables, false);
-                if (room == null)
+                if (zone != null)
+                {
+                    BuildLocation(definition, location, parent, new Vector3(zone.center.x, 0f, zone.center.z),
+                        zone.size.x + 0.4f, zone.size.z + 0.4f, zone.spawn, zone.spawnYaw, wiring, ref placed);
+                    var zoneObject = parent.Find("LocationZone " + location.id);
+                    zoneObject.position = zone.center;
+                    zoneObject.GetComponent<BoxCollider>().size = zone.size;
+                }
+                else if (room == null)
                 {
                     Debug.LogWarning(HospitalLayoutLoader.LayoutPath + ": sin habitación " + location.id +
                         "; se usa distribución provisional.");
@@ -172,12 +193,31 @@ namespace TrabajoSocial.Editor
                         new Vector3((room.x0 + room.x1) / 2f, 0f, (room.z0 + room.z1) / 2f);
                     var position = center + new Vector3((i - (plans.Count - 1) / 2f) * 2.5f, 0f, 2f);
                     if (item == null)
-                        Debug.LogWarning(HospitalLayoutLoader.LayoutPath + ": " + location.id + "/" +
+                        Debug.LogWarning(path + ": " + location.id + "/" +
                             plans[i].AnchorName + ": falta " + plans[i].LayoutKey + "; fallback provisional.");
                     Prop(parent, plans[i], position, wiring, prop, item, artMode);
                 }
             }
+            if (scene == "Home") BuildRoutes(layout, definition, wiring.Root);
             geometry.gameObject.SetActive(!artMode);
+        }
+
+        static void BuildRoutes(HospitalLayoutData layout, CaseDefinition definition, Transform parent)
+        {
+            var routes = new GameObject("HomeRoutes").transform;
+            routes.SetParent(parent, false);
+            foreach (var plan in ProvisionalScenePlan.Interactions(definition, "home"))
+            {
+                var route = layout.routes.Single(item => item.anchorKey == plan.LayoutKey);
+                var root = new GameObject(plan.AnchorName).transform;
+                root.SetParent(routes, false);
+                for (var i = 0; i < route.points.Count; i++)
+                {
+                    var waypoint = new GameObject("Waypoint_" + i).transform;
+                    waypoint.SetParent(root, false);
+                    waypoint.position = route.points[i];
+                }
+            }
         }
 
         static void LocalWall(Transform parent, Vector3 position, Vector3 size, Material material)

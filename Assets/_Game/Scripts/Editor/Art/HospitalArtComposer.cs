@@ -17,20 +17,34 @@ namespace TrabajoSocial.Editor.Art
         [MenuItem("Tools/Trabajo Social/Art/Build Hospital Art")]
         public static void BuildHospitalArt()
         {
+            BuildSceneArt("Hospital");
+        }
+
+        [MenuItem("Tools/Trabajo Social/Art/Build Home Art")]
+        public static void BuildHomeArt()
+        {
+            BuildSceneArt("Home");
+        }
+
+        static void BuildSceneArt(string sceneName)
+        {
+            var home = sceneName == "Home";
             var scene = SceneManager.GetActiveScene();
-            if (scene.name != "Hospital" || EditorApplication.isPlayingOrWillChangePlaymode)
+            if (scene.name != sceneName || EditorApplication.isPlayingOrWillChangePlaymode)
             {
-                Debug.LogError("Build Hospital Art: abrir Hospital en modo edición.");
+                Debug.LogError("Build " + sceneName + " Art: abrir " + sceneName + " en modo edición.");
                 return;
             }
-            var layout = HospitalLayoutLoader.Load();
+            var layout = HospitalLayoutLoader.Load(HospitalLayoutLoader.PathForScene(sceneName));
             ValidateAssets(layout);
             if (Shader.Find("Universal Render Pipeline/Lit") == null || TMP_Settings.defaultFontAsset == null)
             {
-                Debug.LogError("Hospital Art: faltan shader URP Lit o fuente TMP predeterminada.");
+                Debug.LogError(sceneName + " Art: faltan shader URP Lit o fuente TMP predeterminada.");
                 return;
             }
             HospitalArtMaterials.BeginBuild();
+            HospitalArtOrientation.BeginBuild();
+            if (home) HomeArtMaterials.GeneratePalette();
             var persistent = scene.GetRootGameObjects().SingleOrDefault(root => root.name == ArtRoot);
             if (persistent == null)
             {
@@ -58,15 +72,25 @@ namespace TrabajoSocial.Editor.Art
             var signage = HospitalArtGeometry.Group("Signage", composed);
             try
             {
-                BuildArchitecture(layout, architecture);
-                foreach (var item in layout.elements.Where(item => item.type == "prop"))
+                if (home) HomeArtArchitecture.Build(layout, architecture);
+                else BuildArchitecture(layout, architecture);
+                foreach (var item in layout.elements.Where(IsComposedProp))
                 {
                     var anchor = HospitalArtGeometry.Group("Prop_" + item.id, props);
                     anchor.position = item.Position;
-                    var instance = string.IsNullOrEmpty(item.asset) ? HospitalArtDetails.Build(item, anchor) :
+                    var instance = string.IsNullOrEmpty(item.asset) ?
+                        (home ? HomeArtDetails.Build(item, anchor) : HospitalArtDetails.Build(item, anchor)) :
                         HospitalArtGeometry.Instantiate(item.asset, anchor, "Visual",
-                            item.Position, item.Rotation, item.scale);
-                    HospitalArtMaterials.FinishBoard(item, instance);
+                            item.Position, HospitalArtOrientation.Rotation(item), item.scale);
+                    if (item.wallMounted)
+                    {
+                        var room = layout.rooms.Single(candidate => candidate.id == item.room);
+                        var target = HospitalArtOrientation.MountPosition(room, item.Position,
+                            HospitalArtGeometry.Bounds(instance).size, layout.wallThickness);
+                        HospitalArtGeometry.AlignBase(instance, target);
+                    }
+                    if (home) HomeArtMaterials.Apply(item, instance);
+                    else HospitalArtMaterials.FinishBoard(item, instance);
                     if (item.collider != "none")
                     {
                         HospitalArtGeometry.Box(instance);
@@ -76,24 +100,33 @@ namespace TrabajoSocial.Editor.Art
                         HospitalArtGeometry.Group("AnchorMark_" + item.anchorKey, anchor);
                     }
                 }
+                PlaceSupportedProps(layout, props);
                 foreach (var item in layout.elements.Where(item => item.type == "character"))
                 {
                     HospitalArtCharacters.Build(item, layout, characters, props);
                 }
-                BuildLighting(layout, lighting);
+                if (home)
+                {
+                    HomeArtDetails.Finish(layout, props);
+                    HomeArtLighting.Build(layout, lighting);
+                }
+                else BuildLighting(layout, lighting);
                 DiagnoseShaders(composed);
                 var removed = HospitalArtGeometry.CleanScripts(composed);
                 // TMP es el componente de presentación solicitado; se añade tras limpiar scripts importados.
                 foreach (var item in layout.elements.Where(item => item.type == "sign"))
                 {
-                    BuildSign(item, signage);
+                    if (home) HomeArtDetails.BuildSign(item, signage);
+                    else BuildSign(item, signage);
                 }
                 HospitalArtGeometry.MakeStatic(architecture);
-                DisableProvisional(scene);
+                DisableProvisional(scene, composed);
+                HospitalArtAudit.Report(layout, props);
+                if (home) HomeArtDetails.Audit(layout, props);
                 var groups = new[] { architecture, props, characters, lighting, signage };
-                Debug.Log("Hospital Art K3 terminado: " + string.Join("; ", groups.Select(group =>
+                Debug.Log(sceneName + " Art terminado: " + string.Join("; ", groups.Select(group =>
                     group.name + "=" + (group.GetComponentsInChildren<Transform>(true).Length - 1))) +
-                    ". Personajes=" + characters.childCount + "; alturas: ver logs Character/Elena. " +
+                    ". Personajes=" + characters.childCount + "; alturas: ver logs Character/pose. " +
                     "MonoBehaviours de terceros eliminados=" + removed + ". " +
                     "Materiales/texturas nuevos=" + HospitalArtMaterials.CreatedAssets.Count + ": " +
                     string.Join(", ", HospitalArtMaterials.CreatedAssets) + ". Escena pendiente de guardar.");
@@ -102,6 +135,40 @@ namespace TrabajoSocial.Editor.Art
             {
                 EditorSceneManager.MarkSceneDirty(scene);
             }
+        }
+
+        public static bool IsComposedProp(HospitalElementData item)
+        {
+            return item.type == "prop" || item.type == "procedural_cane" || item.type == "procedural_bread";
+        }
+
+        static void PlaceSupportedProps(HospitalLayoutData layout, Transform props)
+        {
+            var done = new System.Collections.Generic.HashSet<string>();
+            foreach (var item in layout.elements.Where(item => item.type == "prop"))
+            {
+                PlaceSupportedProp(item, layout, props, done,
+                    new System.Collections.Generic.HashSet<string>());
+            }
+        }
+
+        static void PlaceSupportedProp(HospitalElementData item, HospitalLayoutData layout, Transform props,
+            System.Collections.Generic.HashSet<string> done, System.Collections.Generic.HashSet<string> pending)
+        {
+            if (done.Contains(item.id)) return;
+            if (!pending.Add(item.id)) throw new InvalidOperationException(item.id + ": ciclo de soportes");
+            if (!string.IsNullOrEmpty(item.supportId))
+            {
+                var support = layout.elements.Single(candidate => candidate.id == item.supportId);
+                PlaceSupportedProp(support, layout, props, done, pending);
+                var visual = props.Find("Prop_" + item.id).Find("Visual").gameObject;
+                var surface = HospitalArtGeometry.Bounds(props.Find("Prop_" + support.id).gameObject);
+                var target = item.Position;
+                target.y = surface.max.y;
+                HospitalArtGeometry.AlignBase(visual, target);
+            }
+            pending.Remove(item.id);
+            done.Add(item.id);
         }
 
         public static void ValidateAssets(HospitalLayoutData layout)
@@ -118,6 +185,11 @@ namespace TrabajoSocial.Editor.Art
                 {
                     throw new InvalidOperationException(item.id + ": no existe el personaje aprobado");
                 }
+            }
+            if (layout.scene == "Home")
+            {
+                HomeArtArchitecture.Validate(layout);
+                return;
             }
             foreach (var path in new[] { "wall_1.fbx", "wall_column.fbx", "floor_1.fbx" })
             {
@@ -307,7 +379,7 @@ namespace TrabajoSocial.Editor.Art
             }
         }
 
-        static void DisableProvisional(Scene scene)
+        static void DisableProvisional(Scene scene, Transform composed)
         {
             foreach (var root in scene.GetRootGameObjects())
             {
@@ -323,7 +395,10 @@ namespace TrabajoSocial.Editor.Art
                 }
                 foreach (var light in root.GetComponentsInChildren<Light>(true))
                 {
-                    if (light.type == LightType.Directional)
+                    var provisional = root.name == ArtRoot && light.name == "Directional Light" &&
+                        light.transform.parent != null && light.transform.parent.name == "Lighting";
+                    if (light.type == LightType.Directional && !light.transform.IsChildOf(composed) &&
+                        (scene.name != "Home" || provisional))
                     {
                         light.enabled = false;
                     }

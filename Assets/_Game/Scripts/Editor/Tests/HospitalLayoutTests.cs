@@ -167,9 +167,7 @@ namespace TrabajoSocial.Editor.Tests
                 Is.LessThanOrEqualTo(bed.WorldSize.x / 2f + 0.001f));
             Assert.That(Mathf.Abs(box.center.z - bed.z) + box.extents.z,
                 Is.LessThanOrEqualTo(bed.WorldSize.z / 2f + 0.001f));
-            var door = layout.elements.Single(item => item.type == "passage" && item.room == elena.room);
-            Assert.That(Vector3.Angle(elena.Rotation * Vector3.forward,
-                (door.Position - elena.Position).normalized), Is.LessThan(1f));
+            Assert.That(Vector3.Angle(elena.Rotation * Vector3.forward, Vector3.right), Is.LessThan(1f));
             var doctor = HospitalLayoutLoader.Anchor(layout, "medical_station", "Npc_doctor");
             doctor.assetSize = Vector3.one * 100f;
             Assert.That(HospitalLayoutClearance.InteractionBounds(doctor).size,
