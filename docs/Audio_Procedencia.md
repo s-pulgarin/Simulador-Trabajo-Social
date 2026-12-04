@@ -11,3 +11,11 @@
 - CC0: libre uso comercial y redistribución sin atribución; se acredita igualmente a Kenney por cortesía.
 - Los pasos y la apertura/cierre del expediente sustituyen a las versiones procedurales aprobadas como «golpes de martillo» y «relincho» en QA manual. No se regeneraron el resto de sonidos (ambientes y botones aprobados).
 - Sin música ni voces.
+
+## Narrativa v3 (añadidos)
+
+| Archivo | Origen | Licencia |
+|---|---|---|
+| `blip_1.wav` … `blip_3.wav`, `phone_ringback.wav`, `phone_connect.wav`, `phone_hangup.wav`, `notify_progress.wav` | Generados proceduralmente con `tools/generate_audio_v3.py` (síntesis aditiva + ruido filtrado; sin muestras ni voces de terceros) | Obra original del proyecto; sin atribución necesaria |
+
+- Los blips usan tres tonos base; el tono por personaje se obtiene con `AudioSource.pitch` en tiempo de ejecución.

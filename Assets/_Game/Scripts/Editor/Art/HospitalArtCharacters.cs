@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using TrabajoSocial.Presentation.Characters;
 using UnityEditor;
 using UnityEngine;
 
@@ -74,6 +75,14 @@ namespace TrabajoSocial.Editor.Art
                 capsule.radius = 0.3f;
                 capsule.isTrigger = false;
                 HospitalArtIdle.Attach(model, avatar, item.characterIndex);
+            }
+            if ((item.characterIndex == 9 && item.room == "elena_room") ||
+                (item.anchorKey == "Npc_joaquin" && item.pose == "seated"))
+            {
+                var breathing = model.GetComponent<BreathingIdle>();
+                if (breathing == null) breathing = model.AddComponent<BreathingIdle>();
+                breathing.PeriodSeconds = item.characterIndex == 9 ? 4.8f : 4f;
+                breathing.Phase = item.characterIndex == 9 ? 0f : 1.3f;
             }
             if (item.characterIndex == 6)
             {

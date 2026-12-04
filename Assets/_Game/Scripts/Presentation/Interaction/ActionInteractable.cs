@@ -95,7 +95,21 @@ namespace TrabajoSocial.Presentation.Interaction
         protected virtual void Select(string id)
         {
             if (Services.Modals.MovementBlocked) return;
+            var before = Services.Session.GetSnapshot();
             LocalActionExecution.Execute(Services, bootstrapper, id, Notify);
+            var after = Services.Session.GetSnapshot();
+            var action = Services.Definition.actions.SingleOrDefault(item => item.id == id);
+            if (action == null || !string.IsNullOrEmpty(action.dialogueId) ||
+                !string.IsNullOrEmpty(action.moveToLocationId)) return;
+            var facts = action.effects.Where(effect => effect.op == "addFact" &&
+                !before.Facts.ContainsKey(effect.targetId) && after.Facts.ContainsKey(effect.targetId))
+                .Select(effect => Services.Definition.facts.Single(fact => fact.id == effect.targetId))
+                .Where(fact => fact.kind == "observation" || fact.id.StartsWith("F_OBS_", StringComparison.Ordinal))
+                .ToList();
+            if (facts.Count == 0) return;
+            var shortText = facts.Select(fact => fact.text).FirstOrDefault(text =>
+                !string.IsNullOrWhiteSpace(text) && text.Length <= 160 && !text.Contains("\n"));
+            Notify("Nueva observación registrada" + (shortText == null ? string.Empty : "\n" + shortText));
         }
 
         protected void Notify(string message)

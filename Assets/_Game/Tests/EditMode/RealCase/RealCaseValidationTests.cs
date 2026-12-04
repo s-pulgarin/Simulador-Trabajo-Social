@@ -68,9 +68,9 @@ namespace TrabajoSocial.Tests
             var nodes = definition.dialogues.SelectMany(dialogue => dialogue.nodes).ToList();
             var choices = nodes.Sum(node => node.choices.Count);
 
-            Assert.AreEqual(22, definition.dialogues.Count, "CONTENIDO: Diálogos v2");
-            Assert.AreEqual(177, nodes.Count, "CONTENIDO: Nodos v2");
-            Assert.AreEqual(495, choices, "CONTENIDO: Opciones v2");
+            Assert.AreEqual(22, definition.dialogues.Count, "CONTENIDO: Dialogos v3");
+            Assert.AreEqual(323, nodes.Count, "CONTENIDO: Nodos v3");
+            Assert.AreEqual(905, choices, "CONTENIDO: Opciones v3");
             Assert.AreEqual(31, definition.actions.Count, "CONTENIDO: Acciones v2");
             Assert.AreEqual(41, definition.facts.Count, "CONTENIDO: Hechos v2");
             Assert.AreEqual(11, definition.commitments.Count, "CONTENIDO: Compromisos v2");

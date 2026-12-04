@@ -113,8 +113,11 @@ namespace TrabajoSocial.Tests.PlayMode
                     .Any(text => text.StartsWith(Title(id))), Is.True, "BUG: expediente no lista " + id);
             yield return driver.PressButton("Cerrar expediente", driver.Presenter<DossierPresenter>(), true);
             var before = driver.State.ElapsedMinutes;
+            var reopenedBefore = driver.ReopenedMinutes;
             yield return ConsultJoaquin();
-            Assert.That(driver.State.ElapsedMinutes - before, Is.EqualTo(15), "BUG: coste llamada INV04");
+            // v3 may require another paid call before Joaquín grants permission to visit.
+            Assert.That(driver.State.ElapsedMinutes - before,
+                Is.EqualTo(15 + driver.ReopenedMinutes - reopenedBefore), "BUG: coste llamada INV04");
             yield return driver.OpenActions("INV09");
             Assert.That(driver.HasButton(Title("INV09"), driver.Presenter<ActionMenuPresenter>()), Is.True,
                 "BUG: permiso de visita no actualiza menú de puerta");

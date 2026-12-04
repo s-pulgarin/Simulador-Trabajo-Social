@@ -152,9 +152,13 @@ namespace TrabajoSocial.Tests.PlayMode
         IEnumerator TalkPhysical(string id, params string[] choices)
         {
             yield return DoPhysical(id);
-            yield return driver.ChooseDialogue(choices);
+            foreach (var choice in choices)
+            {
+                yield return driver.PrepareTopic(id, choice);
+                yield return driver.ChooseDialogue(choice);
+            }
             if (!string.IsNullOrEmpty(driver.State.ActiveDialogueId))
-                yield return driver.PressButton("Terminar entrevista", driver.Presenter<DialoguePresenter>(), true);
+                yield return driver.EndDialogue();
             Assert.That(driver.State.ActiveDialogueId, Is.Null.Or.Empty, "BUG: no termina diálogo físico " + id);
             yield return driver.DrainEvents();
         }

@@ -37,11 +37,18 @@ namespace TrabajoSocial.Application
         public IReadOnlyList<ActionAvailability> GetUnlockedActions(CaseSnapshot snapshot,
             CaseDefinition definition)
         {
-            return definition.actions.Where(a => GetAccess(a, snapshot) == ActionAccess.Available)
+            return definition.actions.Where(a => IsMovementVisible(a, snapshot) &&
+                GetAccess(a, snapshot) == ActionAccess.Available)
                 .Select(a => new ActionAvailability(a, null))
                 .ToList().AsReadOnly();
         }
+        public bool IsMovementVisible(ActionDef action, CaseSnapshot snapshot)
+        {
+            return string.IsNullOrEmpty(action.moveToLocationId) ||
+                snapshot.CurrentLocationId == action.locationId;
+        }
         public bool IsUnlocked(ActionDef action, CaseSnapshot snapshot)=>snapshot.Status==CaseStatus.Active&&
+            IsMovementVisible(action, snapshot) &&
             string.IsNullOrEmpty(snapshot.ActiveDialogueId)&& (string.IsNullOrEmpty(action.locationId)||
             action.locationId==snapshot.CurrentLocationId)&& (action.repeatable||
             !snapshot.CompletedActions.TryGetValue(action.id, out var count)||count==0)&&

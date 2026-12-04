@@ -42,10 +42,13 @@ namespace TrabajoSocial.Tests
             var action = player.Definition.actions.Single(a => a.id == actionId);
             if (actionId == "INV05_MEET")
             {
-                player.AdvanceWithDoctorTo(240);
+                if (player.State.ElapsedMinutes < 240)
+                {
+                    player.AdvanceWithDoctorTo(240);
+                }
             }
 
-            if (actionId == "INV05_TAXI")
+            if (actionId == "INV05_TAXI" && player.State.ElapsedMinutes < 120)
             {
                 player.AdvanceWithDoctorTo(120);
             }
@@ -68,41 +71,23 @@ namespace TrabajoSocial.Tests
         }
 
         [Test]
-        public void EveryDialogueNode_HasAnUnconditionalExitPath()
+        public void EveryDialogueNode_HasAnUnconditionalExitCommand()
         {
             var player = new RealCasePlayer();
             foreach (var dialogue in player.Definition.dialogues)
             {
                 foreach (var start in dialogue.nodes)
                 {
-                    var visited = new HashSet<string>();
-                    var queue = new Queue<string>();
-                    var canExit = false;
-                    queue.Enqueue(start.id);
-                    while (queue.Count > 0 && !canExit)
-                    {
-                        var id = queue.Dequeue();
-                        if (!visited.Add(id))
-                        {
-                            continue;
-                        }
-
-                        var node = dialogue.nodes.Single(n => n.id == id);
-                        foreach (var choice in node.choices.Where(c => c.conditions.Count == 0))
-                        {
-                            if (choice.endDialogue)
-                            {
-                                canExit = true;
-                            }
-                            else
-                            {
-                                queue.Enqueue(choice.nextNodeId);
-                            }
-                        }
-                    }
-
-                    Assert.That(canExit, Is.True,
-                        "CONTENIDO: sin salida incondicional en " + dialogue.id + "/" + start.id);
+                    // v3 exposes an unconditional EndDialogue command, including at auto FIN nodes.
+                    var session = V3TestNavigation.AtNode(player.Session, player.Definition, dialogue.id, start.id);
+                    var before = session.GetSnapshot();
+                    var view = player.Services.Dialogue.GetView(before, player.Definition);
+                    Assert.That(view.CanExit, Is.True, dialogue.id + "/" + start.id);
+                    var result = session.Execute(new TrabajoSocial.Application.EndDialogueCommand());
+                    Assert.That(result.Success, Is.True, "CONTENIDO: sin salida en " + dialogue.id + "/" + start.id);
+                    Assert.That(result.Snapshot.ActiveDialogueId, Is.Null);
+                    Assert.That(result.Snapshot.ElapsedMinutes, Is.EqualTo(before.ElapsedMinutes));
+                    Assert.That(result.Snapshot.Facts, Is.EquivalentTo(before.Facts));
                 }
             }
         }

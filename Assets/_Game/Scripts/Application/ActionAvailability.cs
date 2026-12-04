@@ -11,6 +11,10 @@ namespace TrabajoSocial.Application
         {
             get;
         }
+        public string Description
+        {
+            get;
+        }
         public string LocationId
         {
             get;
@@ -28,6 +32,7 @@ namespace TrabajoSocial.Application
             Id=action.id;
             LocationId = action.locationId;
             Title=action.title;
+            Description = action.description;
             CostMinutes=action.costMinutes;
             UnavailableReason=reason;
         }

@@ -24,6 +24,7 @@ namespace TrabajoSocial.Presentation.Interaction
     public interface INotificationPresenter
     {
         void Show(string message);
+        void ShowQueued(IReadOnlyList<string> messages);
     }
 
     public interface IDossierPresenter

@@ -27,6 +27,11 @@ namespace TrabajoSocial.Domain
         internal HashSet<string> AppliedOnceKeys=new HashSet<string>();
         internal HashSet<string> FiredEvents=new HashSet<string>();
         internal Dictionary<string, HashSet<string>> DialogueProgress=new Dictionary<string, HashSet<string>>();
+        internal Dictionary<string, int> DialogueSessions = new Dictionary<string, int>();
+        internal HashSet<string> SessionVisitedNodes = new HashSet<string>();
+        internal HashSet<string> SessionTakenChoices = new HashSet<string>();
+        internal Dictionary<string, string> TakenChoices = new Dictionary<string, string>();
+        internal HashSet<string> TrustLossCharacters = new HashSet<string>();
         internal List<HistoryEntry> History=new List<HistoryEntry>();
         internal List<PendingEvent> PendingEvents=new List<PendingEvent>();
         internal CaseState(CaseDefinition d)
@@ -54,6 +59,11 @@ namespace TrabajoSocial.Domain
             copy.AppliedOnceKeys=new HashSet<string>(AppliedOnceKeys);
             copy.FiredEvents=new HashSet<string>(FiredEvents);
             copy.DialogueProgress=DialogueProgress.ToDictionary(p=>p.Key, p=>new HashSet<string>(p.Value));
+            copy.DialogueSessions = new Dictionary<string, int>(DialogueSessions);
+            copy.SessionVisitedNodes = new HashSet<string>(SessionVisitedNodes);
+            copy.SessionTakenChoices = new HashSet<string>(SessionTakenChoices);
+            copy.TakenChoices = new Dictionary<string, string>(TakenChoices);
+            copy.TrustLossCharacters = new HashSet<string>(TrustLossCharacters);
             copy.History=new List<HistoryEntry>(History);
             copy.PendingEvents=new List<PendingEvent>(PendingEvents);
             return copy;

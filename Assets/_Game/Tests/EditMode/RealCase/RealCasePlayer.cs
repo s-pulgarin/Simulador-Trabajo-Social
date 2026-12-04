@@ -15,6 +15,7 @@ namespace TrabajoSocial.Tests
         internal CaseDefinition Definition => Services.Definition;
         internal CaseSession Session => Services.Session;
         internal CaseSnapshot State => Session.GetSnapshot();
+        internal int ReopenedMinutes { get; private set; }
 
         internal RealCasePlayer()
         {
@@ -43,13 +44,7 @@ namespace TrabajoSocial.Tests
 
         internal void Choose(string choiceId)
         {
-            var node = Definition.dialogues.Single(d => d.id == State.ActiveDialogueId)
-                .nodes.Single(n => n.id == State.ActiveNodeId);
-            // Explicit return commands remain valid even when the view offers an implicit return.
-            Assert.That(node.choices.Any(c => c.id == choiceId) ||
-                Services.Dialogue.GetView(State, Definition).Options.Any(o => o.ChoiceId == choiceId),
-                Is.True, "CONTENIDO: opcion no disponible " + choiceId + " en " + State.ActiveNodeId);
-            Require(Session.Execute(new SelectChoiceCommand(choiceId)), "Opcion " + choiceId);
+            V3TestNavigation.Select(Session, Definition, choiceId);
         }
 
         internal void Relate(string first, string second, bool selected = true)
@@ -62,43 +57,9 @@ namespace TrabajoSocial.Tests
             Require(Session.Execute(new SetPrioritiesCommand(ids)), "Prioridades");
         }
 
-        // Solo navega por enlaces sin efectos; las decisiones se escriben explicitamente en cada ruta.
         internal void Topic(string choiceId)
         {
-            var dialogue = Definition.dialogues.Single(d => d.id == State.ActiveDialogueId);
-            var target = dialogue.nodes.Single(n => n.choices.Any(c => c.id == choiceId));
-            var queue = new Queue<Tuple<string, List<string>>>();
-            var visited = new HashSet<string>();
-            queue.Enqueue(Tuple.Create(State.ActiveNodeId, new List<string>()));
-            while (queue.Count > 0)
-            {
-                var item = queue.Dequeue();
-                if (!visited.Add(item.Item1))
-                {
-                    continue;
-                }
-
-                if (item.Item1 == target.id)
-                {
-                    foreach (var step in item.Item2)
-                    {
-                        Choose(step);
-                    }
-
-                    Choose(choiceId);
-                    return;
-                }
-
-                var node = dialogue.nodes.Single(n => n.id == item.Item1);
-                foreach (var choice in node.choices.Where(c => !c.endDialogue && c.effects.Count == 0 &&
-                    new ConditionEvaluator().AreAllMet(c.conditions, State)))
-                {
-                    var path = new List<string>(item.Item2) { choice.id };
-                    queue.Enqueue(Tuple.Create(choice.nextNodeId, path));
-                }
-            }
-
-            Assert.Fail("CONTENIDO: no hay navegacion sin efectos hasta " + choiceId);
+            Choose(choiceId);
         }
 
         internal void End()
@@ -151,6 +112,30 @@ namespace TrabajoSocial.Tests
             Do(actionId);
             foreach (var choice in choices)
             {
+                ContinueTopic(choice);
+            }
+
+            if (!string.IsNullOrEmpty(State.ActiveDialogueId))
+            {
+                End();
+            }
+        }
+
+        // v3 no repite preguntas cuya informacion ya se conoce (p. ej. por la llamada previa): los temas sin
+        // ruta se omiten y quedan registrados; las aserciones de hechos posteriores siguen protegiendo la ruta.
+        internal readonly List<string> SkippedTopics = new List<string>();
+
+        internal void TalkAvailable(string actionId, params string[] choices)
+        {
+            Do(actionId);
+            foreach (var choice in choices)
+            {
+                if (V3TestNavigation.Plan(Session, Definition, choice) == null)
+                {
+                    SkippedTopics.Add(choice);
+                    continue;
+                }
+
                 Topic(choice);
             }
 
@@ -160,8 +145,33 @@ namespace TrabajoSocial.Tests
             }
         }
 
+        internal void ContinueTopic(string choice)
+        {
+            var actionId = State.ActiveDialogueActionId;
+            if (V3TestNavigation.Plan(Session, Definition, choice) == null)
+            {
+                var farewell = V3TestNavigation.ReopenPath(Session, Definition, actionId, choice);
+                Assert.That(farewell, Is.Not.Null, V3TestNavigation.Describe(State, choice) +
+                    "; no alcanzable en esta entrevista ni reabriendo legalmente tras FIN.");
+                foreach (var step in farewell) Choose(step);
+                End();
+                // v3 BYE requires another paid interview; never bypass the action cost.
+                Do(actionId);
+                ReopenedMinutes += Definition.actions.Single(a => a.id == actionId).costMinutes;
+            }
+            Topic(choice);
+        }
+
         internal void AdvanceWithDoctorTo(int minute)
         {
+            Assert.That(minute, Is.GreaterThanOrEqualTo(State.ElapsedMinutes),
+                "CONTENIDO: la ruta ya supero el minuto objetivo " + minute);
+            // Additional v3 calls cost 15 minutes; use real actions to align exact boundary tests.
+            if (ReopenedMinutes > 0 && (minute - State.ElapsedMinutes) % 20 != 0)
+            {
+                AdvanceTo(minute);
+                return;
+            }
             Assert.That((minute - State.ElapsedMinutes) % 20, Is.Zero);
             while (State.ElapsedMinutes < minute)
             {

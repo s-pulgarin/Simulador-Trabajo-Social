@@ -37,10 +37,15 @@ namespace TrabajoSocial.Application
         {
             get;
         }
-        internal DialogueOptionViewModel(ChoiceDef choice)
+        public int Index
+        {
+            get;
+        }
+        internal DialogueOptionViewModel(ChoiceDef choice, string text, int index)
         {
             ChoiceId = choice.id;
-            Text = choice.text;
+            Text = text;
+            Index = index;
         }
     }
     public sealed class DialogueViewModel
@@ -66,14 +71,39 @@ namespace TrabajoSocial.Application
             get;
         }
         public bool CanExit => true;
+        public string DialogueId
+        {
+            get;
+        }
+        public string NodeId
+        {
+            get;
+        }
+        public bool IsReentry
+        {
+            get;
+        }
+        public bool AutoClose
+        {
+            get;
+        }
         internal DialogueViewModel(CharacterDef speaker, NodeDef node, TrustLevel level,
-            IEnumerable<ChoiceDef> options)
+            IEnumerable<ChoiceDef> options, DialogueDef dialogue, CaseSnapshot snapshot,
+            IConditionEvaluator evaluator, bool usesBranches)
         {
             SpeakerId = speaker.id;
             SpeakerName = speaker.name;
-            Text = node.text;
+            Text = usesBranches
+                ? DialogueBranches.ResolveText(node.text, node.textVariants, snapshot, evaluator) : node.text;
             TrustLevel = level;
-            Options = options.Select(x => new DialogueOptionViewModel(x)).ToList().AsReadOnly();
+            DialogueId = dialogue.id;
+            NodeId = node.id;
+            IsReentry = usesBranches && !string.IsNullOrEmpty(dialogue.reentryNodeId) &&
+                snapshot.DialogueSessions.TryGetValue(dialogue.id, out var sessions) && sessions > 1;
+            Options = options.Select((x, index) => new DialogueOptionViewModel(x, usesBranches
+                ? DialogueBranches.ResolveText(x.text, x.textVariants, snapshot, evaluator) : x.text, index))
+                .ToList().AsReadOnly();
+            AutoClose = Options.Count == 0;
         }
     }
     public sealed class DialogueService
@@ -91,9 +121,11 @@ namespace TrabajoSocial.Application
             var dialogue = definition.dialogues.Single(x => x.id == snapshot.ActiveDialogueId);
             var node = dialogue.nodes.Single(x => x.id == snapshot.ActiveNodeId);
             var speaker = definition.characters.Single(x => x.id == dialogue.characterId);
-            var navigation = new DialogueNavigation(dialogue);
+            var usesBranches = DialogueBranches.UsesBranches(dialogue);
+            var options = usesBranches ? DialogueBranches.VisibleChoices(dialogue, node, snapshot, evaluator)
+                : new DialogueNavigation(dialogue).VisibleChoices(node, snapshot, evaluator);
             return new DialogueViewModel(speaker, node, scale.GetLevel(snapshot.TrustByCharacter[speaker.id]),
-                navigation.VisibleChoices(node, snapshot, evaluator));
+                options, dialogue, snapshot, evaluator, usesBranches);
         }
     }
 }

@@ -1,3 +1,5 @@
+using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -102,6 +104,26 @@ namespace TrabajoSocial.Domain
         {
             get;
         }
+        public IReadOnlyDictionary<string, int> DialogueSessions
+        {
+            get;
+        }
+        public ISet<string> SessionVisitedNodes
+        {
+            get;
+        }
+        public ISet<string> SessionTakenChoices
+        {
+            get;
+        }
+        public IReadOnlyDictionary<string, string> TakenChoices
+        {
+            get;
+        }
+        public ISet<string> TrustLossCharacters
+        {
+            get;
+        }
         public IReadOnlyList<HistoryEntry> History
         {
             get;
@@ -109,6 +131,38 @@ namespace TrabajoSocial.Domain
         public IReadOnlyList<PendingEvent> PendingEvents
         {
             get;
+        }
+        sealed class SnapshotSet : ISet<string>
+        {
+            readonly HashSet<string> values;
+            internal SnapshotSet(IEnumerable<string> values)
+            {
+                this.values = new HashSet<string>(values);
+            }
+            public int Count => values.Count;
+            public bool IsReadOnly => true;
+            public bool Contains(string item) => values.Contains(item);
+            public void CopyTo(string[] array, int arrayIndex) => values.CopyTo(array, arrayIndex);
+            public IEnumerator<string> GetEnumerator() => values.GetEnumerator();
+            IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+            public bool IsSubsetOf(IEnumerable<string> other) => values.IsSubsetOf(other);
+            public bool IsSupersetOf(IEnumerable<string> other) => values.IsSupersetOf(other);
+            public bool IsProperSubsetOf(IEnumerable<string> other) => values.IsProperSubsetOf(other);
+            public bool IsProperSupersetOf(IEnumerable<string> other) => values.IsProperSupersetOf(other);
+            public bool Overlaps(IEnumerable<string> other) => values.Overlaps(other);
+            public bool SetEquals(IEnumerable<string> other) => values.SetEquals(other);
+            public bool Add(string item) => throw new NotSupportedException("Snapshot is read-only.");
+            void ICollection<string>.Add(string item) => throw new NotSupportedException("Snapshot is read-only.");
+            public bool Remove(string item) => throw new NotSupportedException("Snapshot is read-only.");
+            public void Clear() => throw new NotSupportedException("Snapshot is read-only.");
+            public void UnionWith(IEnumerable<string> other) =>
+                throw new NotSupportedException("Snapshot is read-only.");
+            public void IntersectWith(IEnumerable<string> other) =>
+                throw new NotSupportedException("Snapshot is read-only.");
+            public void ExceptWith(IEnumerable<string> other) =>
+                throw new NotSupportedException("Snapshot is read-only.");
+            public void SymmetricExceptWith(IEnumerable<string> other) =>
+                throw new NotSupportedException("Snapshot is read-only.");
         }
         internal CaseSnapshot(CaseState s, CaseDefinition d)
         {
@@ -140,6 +194,11 @@ namespace TrabajoSocial.Domain
             DialogueProgress=new ReadOnlyDictionary<string,
                 IReadOnlyList<string>>(s.DialogueProgress.ToDictionary(p=>p.Key, p=>
                 (IReadOnlyList<string>)p.Value.ToList().AsReadOnly()));
+            DialogueSessions = new ReadOnlyDictionary<string, int>(new Dictionary<string, int>(s.DialogueSessions));
+            SessionVisitedNodes = new SnapshotSet(s.SessionVisitedNodes);
+            SessionTakenChoices = new SnapshotSet(s.SessionTakenChoices);
+            TakenChoices = new ReadOnlyDictionary<string, string>(new Dictionary<string, string>(s.TakenChoices));
+            TrustLossCharacters = new SnapshotSet(s.TrustLossCharacters);
             History=s.History.ToList().AsReadOnly();
             PendingEvents=s.PendingEvents.ToList().AsReadOnly();
         }

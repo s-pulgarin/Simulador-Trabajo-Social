@@ -65,6 +65,8 @@ namespace TrabajoSocial.Application
                 Reference(x.locationId, locations, p + ".locationId");
                 if (!string.IsNullOrEmpty(x.moveToLocationId)) Reference(x.moveToLocationId, locations,
                     p + ".moveToLocationId");
+                if (x.channel != "" && x.channel != "call" && x.channel != "message" && x.channel != "meeting")
+                    Error(p + ".channel", $"Invalid action channel '{x.channel}'.");
                 if (x.costMinutes < 0) Error(p + ".costMinutes", "Cost cannot be negative.");
                 if (!string.IsNullOrEmpty(x.dialogueId))
                 {

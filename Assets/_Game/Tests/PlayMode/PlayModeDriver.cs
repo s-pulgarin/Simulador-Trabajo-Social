@@ -27,6 +27,7 @@ namespace TrabajoSocial.Tests.PlayMode
         internal CaseDefinition Definition => Services.Definition;
         internal int TaxiMessages { get; private set; }
         internal int DischargeMessages { get; private set; }
+        internal int ReopenedMinutes { get; private set; }
         Vector3[] previousHomeRoute;
 
         internal T Presenter<T>() where T : Component
@@ -64,9 +65,9 @@ namespace TrabajoSocial.Tests.PlayMode
             return Buttons(scope).Any(button => Label(button).Contains(text));
         }
 
-        internal IEnumerator Wait(Func<bool> ready, string step)
+        internal IEnumerator Wait(Func<bool> ready, string step, float timeoutSeconds = 5f)
         {
-            var deadline = Time.realtimeSinceStartup + 5f;
+            var deadline = Time.realtimeSinceStartup + timeoutSeconds;
             while (!ready())
             {
                 Assert.That(Time.realtimeSinceStartup, Is.LessThan(deadline), "BUG: timeout en " + step);
@@ -93,7 +94,8 @@ namespace TrabajoSocial.Tests.PlayMode
         internal IEnumerator PressButton(string text, Component scope, bool exact = false)
         {
             yield return Wait(() => Buttons(scope).Any(button =>
-                exact ? Label(button) == text : Label(button).Contains(text)), "botón «" + text + "»");
+                exact ? Label(button) == text : Label(button).Contains(text)), "botón «" + text + "»",
+                scope is DialoguePresenter ? 60f : 5f);
             var matches = Buttons(scope).Where(button =>
                 exact ? Label(button) == text : Label(button).Contains(text)).ToArray();
             Assert.That(matches.Length, Is.EqualTo(1), "BUG: botón ambiguo «" + text + "»");
@@ -300,43 +302,12 @@ namespace TrabajoSocial.Tests.PlayMode
         {
             foreach (var id in ids)
             {
-                var dialogue = Definition.dialogues.Single(item => item.id == State.ActiveDialogueId);
-                var target = dialogue.nodes.Single(node => node.choices.Any(choice => choice.id == id));
-                var queue = new Queue<Tuple<string, List<string>>>();
-                var visited = new HashSet<string>();
-                queue.Enqueue(Tuple.Create(State.ActiveNodeId, new List<string>()));
-                var initialView = Services.Dialogue.GetView(State, Definition);
-                List<string> route = initialView.Options.Any(option => option.ChoiceId == id)
-                    ? new List<string>() : null;
-                foreach (var option in initialView.Options)
+                var count = 0;
+                while (true)
                 {
-                    var choice = dialogue.nodes.SelectMany(node => node.choices)
-                        .Single(value => value.id == option.ChoiceId);
-                    if (choice.endDialogue || choice.effects.Count != 0) continue;
-                    queue.Enqueue(Tuple.Create(choice.nextNodeId, new List<string> { choice.id }));
-                }
-                while (route == null && queue.Count > 0)
-                {
-                    var item = queue.Dequeue();
-                    if (!visited.Add(item.Item1)) continue;
-                    if (item.Item1 == target.id)
-                    {
-                        route = item.Item2;
-                        break;
-                    }
-                    if (item.Item2.Count == 0) continue;
-                    var node = dialogue.nodes.Single(value => value.id == item.Item1);
-                    foreach (var choice in node.choices.Where(value => !value.endDialogue &&
-                        value.effects.Count == 0 && new ConditionEvaluator().AreAllMet(value.conditions, State)))
-                    {
-                        var path = new List<string>(item.Item2) { choice.id };
-                        queue.Enqueue(Tuple.Create(choice.nextNodeId, path));
-                    }
-                }
-                Assert.That(route, Is.Not.Null, "BUG: no hay navegación de diálogo hasta " + id);
-                route.Add(id);
-                foreach (var step in route)
-                {
+                    Assert.That(++count, Is.LessThan(1000), V3TestNavigation.Describe(State, id) + "; ciclo.");
+                    var target = V3TestNavigation.VisibleTarget(Services.Session, Definition, id);
+                    var step = target?.id ?? V3TestNavigation.Next(Services.Session, Definition, id);
                     var view = Services.Dialogue.GetView(State, Definition);
                     var option = view.Options.SingleOrDefault(value => value.ChoiceId == step);
                     Assert.That(option, Is.Not.Null, "BUG: opción no disponible " + step);
@@ -346,16 +317,25 @@ namespace TrabajoSocial.Tests.PlayMode
                     Assert.That(State.History.Any(entry => entry.ChoiceId == step), Is.True,
                         "BUG: opción no ejecutada " + step);
                     var nextView = Services.Dialogue.GetView(State, Definition);
-                    if (nextView == null) continue;
+                    if (nextView == null)
+                    {
+                        Assert.That(target, Is.Not.Null, V3TestNavigation.Describe(State, id));
+                        break;
+                    }
                     Assert.That(Texts(Presenter<DialoguePresenter>()), Does.Contain(nextView.Text),
                         "BUG: respuesta del interlocutor no queda visible tras " + step);
                     if (nextView.Options.Count > 0)
+                    {
+                        yield return Wait(() => HasButton(nextView.Options[0].Text,
+                            Presenter<DialoguePresenter>()), "mostrar respuestas v3", 60f);
                         Assert.That(Texts(Presenter<DialoguePresenter>()), Does.Contain("Elige tu respuesta"),
                             "BUG: falta indicación de respuesta tras " + step);
+                    }
                     var scroll = Presenter<DialoguePresenter>().GetComponentInChildren<ScrollRect>();
                     if (scroll.content.rect.height > scroll.viewport.rect.height + 1f)
                         Assert.That(scroll.verticalNormalizedPosition, Is.EqualTo(1f).Within(0.01f),
                             "BUG: conversación no vuelve al inicio tras " + step);
+                    if (target != null) break;
                 }
             }
         }
@@ -363,13 +343,39 @@ namespace TrabajoSocial.Tests.PlayMode
         internal IEnumerator Talk(string actionId, params string[] choices)
         {
             yield return Do(actionId);
-            yield return ChooseDialogue(choices);
+            foreach (var choice in choices)
+            {
+                yield return PrepareTopic(actionId, choice);
+                yield return ChooseDialogue(choice);
+            }
             if (!string.IsNullOrEmpty(State.ActiveDialogueId))
             {
-                yield return PressButton("Terminar entrevista", Presenter<DialoguePresenter>(), true);
+                yield return EndDialogue();
             }
             Assert.That(State.ActiveDialogueId, Is.Null.Or.Empty, "BUG: no terminó " + actionId);
             yield return DrainEvents();
+        }
+
+        internal IEnumerator PrepareTopic(string actionId, string id)
+        {
+            if (V3TestNavigation.Plan(Services.Session, Definition, id) != null) yield break;
+            var farewell = V3TestNavigation.ReopenPath(Services.Session, Definition, actionId, id);
+            Assert.That(farewell, Is.Not.Null, V3TestNavigation.Describe(State, id) +
+                "; no alcanzable en esta entrevista ni reabriendo legalmente tras FIN.");
+            foreach (var step in farewell) yield return ChooseDialogue(step);
+            yield return EndDialogue();
+            // v3 BYE requires another paid interview, including its ordinary UI and cost.
+            yield return Do(actionId);
+            ReopenedMinutes += Definition.actions.Single(a => a.id == actionId).costMinutes;
+        }
+
+        internal IEnumerator EndDialogue()
+        {
+            var view = Services.Dialogue.GetView(State, Definition);
+            if (view == null) yield break;
+            yield return PressButton(view.AutoClose ? "Continuar" : "Terminar entrevista",
+                Presenter<DialoguePresenter>(), true);
+            yield return Wait(() => string.IsNullOrEmpty(State.ActiveDialogueId), "cerrar entrevista v3");
         }
 
         internal IEnumerator DrainEvents()

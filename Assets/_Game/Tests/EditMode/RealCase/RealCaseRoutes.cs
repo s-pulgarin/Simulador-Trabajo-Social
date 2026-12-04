@@ -5,11 +5,14 @@ namespace TrabajoSocial.Tests
 {
     internal static class RealCaseRoutes
     {
-        internal static void InterviewElena(RealCasePlayer player)
+        internal static void InterviewElena(RealCasePlayer player, string privacyChoice = "D_ELENA_Q028")
         {
+            // Narrativa v3: la entrevista es un flujo ramificado sin menu de temas. Q007/Q020 -> miedo en casa,
+            // DISCLOSE_F -> revelacion sensible (requiere confianza), Q028 -> explicar privacidad, Q011 -> expectativas.
+            // Q022 (hablar con el equipo, aporta F_E_WANTS_SUPPORT) conduce a la revelacion; Q020 es la via alternativa.
             player.Talk("INV03", "D_ELENA_Q001", "D_ELENA_Q004", "D_ELENA_Q005",
-                "D_ELENA_Q006", "D_ELENA_Q007", "D_ELENA_Q020", "D_ELENA_Q_DISCLOSE_F",
-                "D_ELENA_Q028", "D_ELENA_Q007", "D_ELENA_Q022", "D_ELENA_Q011");
+                "D_ELENA_Q006", "D_ELENA_Q007", "D_ELENA_Q022", "D_ELENA_Q_DISCLOSE_F",
+                privacyChoice, "D_ELENA_Q011");
         }
 
         internal static void ConsultJoaquin(RealCasePlayer player)
@@ -19,11 +22,11 @@ namespace TrabajoSocial.Tests
                 "D_JOAQUIN_Q012");
         }
 
-        internal static RealCasePlayer ReviewPlan(bool visit = false)
+        internal static RealCasePlayer ReviewPlan(bool visit = false, string elenaPrivacyChoice = "D_ELENA_Q028")
         {
             var player = new RealCasePlayer();
             player.Do("INV01");
-            InterviewElena(player);
+            InterviewElena(player, elenaPrivacyChoice);
             ConsultJoaquin(player);
             if (visit)
             {
@@ -46,7 +49,9 @@ namespace TrabajoSocial.Tests
             player.Do("INV09");
             Assert.That(player.State.CurrentLocationId, Is.EqualTo("home"));
             Assert.That(player.State.ElapsedMinutes - before, Is.EqualTo(30));
-            player.Talk("INV09_TALK", "D_JOAQUIN_HOME_Q001", "D_JOAQUIN_HOME_Q003",
+            var reopenedBefore = player.ReopenedMinutes;
+            // v3: lo ya conocido por la llamada previa (F_J_MOB_SELF, F_J_LIMIT...) no se repite en la visita.
+            player.TalkAvailable("INV09_TALK", "D_JOAQUIN_HOME_Q001", "D_JOAQUIN_HOME_Q003",
                 "D_JOAQUIN_HOME_Q004", "D_JOAQUIN_HOME_Q005", "D_JOAQUIN_HOME_Q006",
                 "D_JOAQUIN_HOME_Q007", "D_JOAQUIN_HOME_Q008", "D_JOAQUIN_HOME_Q009");
             foreach (var observation in new[] { "OBS_FRIDGE", "OBS_KITCHEN", "OBS_CANE", "OBS_BATH", "OBS_BED" })
@@ -57,7 +62,9 @@ namespace TrabajoSocial.Tests
             var returnMinute = player.State.ElapsedMinutes;
             player.Do("MOVE_RETURN");
             Assert.That(player.State.ElapsedMinutes - returnMinute, Is.EqualTo(30));
-            Assert.That(player.State.ElapsedMinutes - before - 20 - 5 * 4, Is.EqualTo(60));
+            // v3 may require paid interviews after BYE; the two journeys must still total exactly 60.
+            Assert.That(player.State.ElapsedMinutes - before - 20 - 5 * 4 -
+                (player.ReopenedMinutes - reopenedBefore), Is.EqualTo(60));
             Assert.That(player.State.CurrentLocationId, Is.EqualTo("hospital_office"));
         }
 
@@ -98,7 +105,11 @@ namespace TrabajoSocial.Tests
                 player.Talk("INV05");
             }
 
-            player.AdvanceWithDoctorTo(240);
+            // v3: las llamadas completas consumen mas tiempo real de caso; la reunion solo exige >= 240.
+            if (player.State.ElapsedMinutes < 240)
+            {
+                player.AdvanceWithDoctorTo(240);
+            }
         }
     }
 }

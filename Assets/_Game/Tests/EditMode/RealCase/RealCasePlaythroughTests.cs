@@ -13,7 +13,9 @@ namespace TrabajoSocial.Tests
         {
             var player = RealCaseRoutes.ReviewPlan(visit);
             Assert.That(player.State.CompletedActions.ContainsKey("INV09"), Is.EqualTo(visit));
-            Assert.That(player.State.ElapsedMinutes, Is.EqualTo(visit ? 280 : 180), "CONTENIDO: coste ruta REVIEW");
+            // v3 closes subtopics at BYE; each legal reopening adds the action's ordinary cost.
+            Assert.That(player.State.ElapsedMinutes, Is.EqualTo((visit ? 280 : 180) + player.ReopenedMinutes),
+                "CONTENIDO: coste ruta REVIEW, incluidas reaperturas v3");
             player.BeginClosing();
             player.Submit();
             var result = player.Evaluate();
@@ -202,10 +204,11 @@ namespace TrabajoSocial.Tests
         [TestCase("S18")]
         public void ReportAndAutonomyRegressions(string scenario)
         {
-            var player = RealCaseRoutes.ReviewPlan();
+            // v3: la falsa promesa (Q030) es la respuesta a la revelacion; se elige en la entrevista, no en una segunda.
+            var player = RealCaseRoutes.ReviewPlan(false,
+                scenario == "S12" || scenario == "S12b" ? "D_ELENA_Q030" : "D_ELENA_Q028");
             if (scenario == "S12" || scenario == "S12b")
             {
-                player.Talk("INV03", "D_ELENA_Q001", "D_ELENA_Q_DISCLOSE_T", "D_ELENA_Q030");
                 if (scenario == "S12b")
                 {
                     player.Talk("INT06", "D_ELENA_PLAN_Q006");
@@ -285,16 +288,19 @@ namespace TrabajoSocial.Tests
             var player = RealCaseRoutes.ReviewPlan();
             RealCaseRoutes.ArrangeDaughterMeeting(player);
             player.Do("INV05_MEET");
-            player.Topic("D_DAUGHTER_MEET_Q003");
-            player.Topic("D_DAUGHTER_MEET_Q004");
+            player.ContinueTopic("D_DAUGHTER_MEET_Q003");
+            player.ContinueTopic("D_DAUGHTER_MEET_Q004");
             Assert.That(player.State.TrustByCharacter["daughter"], Is.EqualTo(50),
                 "CONTENIDO: S08b requiere confianza 50 antes de confirmar comida");
-            player.Topic("D_DAUGHTER_MEET_Q013");
+            player.ContinueTopic("D_DAUGHTER_MEET_Q013");
             Assert.That(player.State.Commitments["C_D_FOOD"].Status, Is.EqualTo(Statuses.Confirmed));
-            player.Topic("D_DAUGHTER_MEET_Q010");
+            // v3: tras acordar la comida la entrevista no ofrece la revelacion; se reabre (coste real) y se mide
+            // el efecto propio de la revelacion (-15) sobre la confianza inmediatamente anterior.
+            var trustBefore = player.State.TrustByCharacter["daughter"];
+            player.ContinueTopic("D_DAUGHTER_MEET_Q010");
             Assert.That(player.State.Flags["unsafe_disclosure"], Is.EqualTo("yes"),
                 "BUG: revelacion grave revertida tras confirmar C_D_FOOD");
-            Assert.That(player.State.TrustByCharacter["daughter"], Is.EqualTo(35));
+            Assert.That(player.State.TrustByCharacter["daughter"], Is.EqualTo(trustBefore - 15));
             Assert.That(player.State.Commitments["C_D_FOOD"].Status, Is.EqualTo(Statuses.Confirmed));
             player.End();
             var result = AssertOutcome(player, Outcome.Insufficient);
@@ -368,21 +374,21 @@ namespace TrabajoSocial.Tests
         {
             var player = RealCaseRoutes.ReviewPlan();
             player.Do("INT05_TEMP");
-            player.Topic("D_TEMP_Q001");
+            player.ContinueTopic("D_TEMP_Q001");
             player.End();
             player.Do("INT06");
-            player.Topic("D_ELENA_PLAN_Q002");
+            player.ContinueTopic("D_ELENA_PLAN_Q002");
             Assert.That(player.State.Preferences["elena_plan"], Is.EqualTo("review"),
                 "CONTENIDO: explorar TEMP cambia el acuerdo");
-            player.Topic("D_ELENA_PLAN_Q014");
+            player.ContinueTopic("D_ELENA_PLAN_Q014");
             Assert.That(player.State.Preferences["elena_plan"], Is.EqualTo("review"),
                 "CONTENIDO: TEMP sin contacto debe rechazarse");
-            player.Topic("D_ELENA_PLAN_Q004");
-            player.Topic("D_ELENA_PLAN_Q002");
-            Assert.That(player.Services.Dialogue.GetView(player.State, player.Definition).Options
-                .Select(o => o.ChoiceId), Does.Not.Contain("D_ELENA_PLAN_Q012"),
+            player.ContinueTopic("D_ELENA_PLAN_Q004");
+            player.ContinueTopic("D_ELENA_PLAN_Q002");
+            Assert.That(V3TestNavigation.VisibleTarget(player.Session, player.Definition,
+                "D_ELENA_PLAN_Q012"), Is.Null,
                 "CONTENIDO: cambiar acuerdo exige opcion explicita");
-            player.Topic("D_ELENA_PLAN_Q013");
+            player.ContinueTopic("D_ELENA_PLAN_Q013");
             Assert.That(player.State.Preferences["elena_plan"], Is.EqualTo("temporary"));
             player.End();
             player.Submit();

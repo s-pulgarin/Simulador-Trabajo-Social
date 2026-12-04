@@ -211,6 +211,11 @@ namespace TrabajoSocial.Presentation.Ui
             var title = UiBuilder.Text(row, action.Title, UiTheme.Body - 1f, UiTheme.Ink, true);
             UiBuilder.Size(title, -1f, -1f, 1f);
             UiBuilder.Chip(row, action.CostMinutes + " min", UiTheme.SecondaryTint, UiTheme.Secondary, UiIcon.Clock);
+            if (!string.IsNullOrWhiteSpace(action.Description))
+            {
+                var description = UiBuilder.Text(card, action.Description, UiTheme.Small, UiTheme.InkSoft);
+                UiBuilder.Size(description, -1f, -1f, 1f);
+            }
         }
 
         void RenderRelations(DossierViewModel view)

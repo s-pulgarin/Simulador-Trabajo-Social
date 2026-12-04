@@ -1,4 +1,5 @@
 using System.Linq;
+using System.Collections.Generic;
 using TMPro;
 using TrabajoSocial.Application;
 using TrabajoSocial.Domain;
@@ -17,6 +18,13 @@ namespace TrabajoSocial.Presentation.Ui
         TextMeshProUGUI message;
         float expires;
         GameBootstrapper bootstrapper;
+        readonly Queue<string> queued = new Queue<string>();
+        readonly Queue<string> deferred = new Queue<string>();
+        float nextQueued;
+        bool normalToast;
+        bool dialogueWasActive;
+        bool pendingHomeNotice;
+        CaseSession session;
 
         public void BindContext(GameBootstrapper value)
         {
@@ -26,10 +34,27 @@ namespace TrabajoSocial.Presentation.Ui
 
         protected override void StateChanged(CaseSnapshot snapshot)
         {
+            if (session != Services.Session)
+            {
+                session = Services.Session;
+                queued.Clear();
+                deferred.Clear();
+                dialogueWasActive = false;
+                pendingHomeNotice = false;
+                if (toast != null) toast.gameObject.SetActive(false);
+            }
+            var endedConversation = dialogueWasActive && string.IsNullOrEmpty(snapshot.ActiveDialogueId);
+            dialogueWasActive = !string.IsNullOrEmpty(snapshot.ActiveDialogueId);
+            if (dialogueWasActive) return;
             var presentation = bootstrapper?.Flow?.Presentation;
             if (presentation == null || presentation.HomeVisitNoticeShown) return;
             var visit = Services.Definition.actions.SingleOrDefault(action => action.id == "INV09");
             if (visit == null || Services.Actions.GetAccess(visit, snapshot) != ActionAccess.Available) return;
+            if (endedConversation)
+            {
+                pendingHomeNotice = true;
+                return;
+            }
             presentation.MarkHomeVisitNoticeShown();
             Show("Visita domiciliaria autorizada: sal por la puerta del hospital.");
         }
@@ -57,7 +82,30 @@ namespace TrabajoSocial.Presentation.Ui
 
         public void Show(string value)
         {
+            if (Services != null && !string.IsNullOrEmpty(Services.Session.GetSnapshot().ActiveDialogueId))
+            {
+                deferred.Enqueue(value);
+                return;
+            }
             Audio.PlayEffect(AudioCueId.Notify);
+            normalToast = true;
+            Display(value);
+        }
+
+        public void ShowQueued(IReadOnlyList<string> messages)
+        {
+            if (messages == null) return;
+            foreach (var value in messages)
+            {
+                if (string.IsNullOrWhiteSpace(value)) continue;
+                if (value == ConversationOutcome.VisitText && queued.Contains(value)) continue;
+                queued.Enqueue(value);
+            }
+            nextQueued = Mathf.Max(nextQueued, Time.unscaledTime + 0.1f);
+        }
+
+        void Display(string value)
+        {
             ApplyTextScale(TextScale);
             message.text = value == "InsufficientTime"
                 ? "Tiempo insuficiente: puedes cerrar el caso desde el informe final o el menú de pausa"
@@ -69,11 +117,39 @@ namespace TrabajoSocial.Presentation.Ui
         void Update()
         {
             if (toast.gameObject.activeSelf && Time.unscaledTime >= expires) toast.gameObject.SetActive(false);
+            if (Services != null && !string.IsNullOrEmpty(Services.Session.GetSnapshot().ActiveDialogueId)) return;
+            if (pendingHomeNotice)
+            {
+                pendingHomeNotice = false;
+                ShowQueued(new[] { ConversationOutcome.VisitText });
+            }
+            if (normalToast && toast.gameObject.activeSelf) return;
+            if (deferred.Count > 0)
+            {
+                Show(deferred.Dequeue());
+                return;
+            }
+            if (queued.Count == 0 || Time.unscaledTime < nextQueued) return;
+            var value = queued.Dequeue();
+            if (value == ConversationOutcome.VisitText &&
+                bootstrapper?.Flow?.Presentation?.HomeVisitNoticeShown == true) return;
+            if (value == ConversationOutcome.VisitText)
+            {
+                bootstrapper?.Flow?.Presentation?.MarkHomeVisitNoticeShown();
+                value = "Visita domiciliaria autorizada: sal por la puerta del hospital.";
+            }
+            normalToast = false;
+            Audio.PlayEffect(AudioCueId.NotifyProgress);
+            Display(value);
+            nextQueued = Time.unscaledTime + 1.4f;
         }
 
         protected override void OnDisable()
         {
             if (toast != null) toast.gameObject.SetActive(false);
+            queued.Clear();
+            deferred.Clear();
+            pendingHomeNotice = false;
             base.OnDisable();
         }
     }

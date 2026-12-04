@@ -22,13 +22,21 @@ namespace TrabajoSocial.Presentation.Audio
         PhoneRing,
         PhonePickup,
         Interact,
-        Transition
+        Transition,
+        PhoneRingback,
+        PhoneConnect,
+        PhoneHangup,
+        NotifyProgress
     }
 
     public interface IAudioService
     {
         void PlayEffect(AudioCueId cue);
         void SetAmbience(AudioAmbience ambience);
+        void PlayBlip(string speakerId);
+        void StopBlips();
+        void StartRingback();
+        void StopRingback();
     }
 
     public interface IAudioConsumer
@@ -38,6 +46,22 @@ namespace TrabajoSocial.Presentation.Audio
 
     public sealed class NullAudioService : IAudioService
     {
+        public void PlayBlip(string speakerId)
+        {
+        }
+
+        public void StopBlips()
+        {
+        }
+
+        public void StartRingback()
+        {
+        }
+
+        public void StopRingback()
+        {
+        }
+
         public void PlayEffect(AudioCueId cue)
         {
         }

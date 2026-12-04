@@ -54,10 +54,18 @@ namespace TrabajoSocial.Presentation.Ui
                 UiBuilder.Size(title, -1f, -1f, 1f);
                 UiBuilder.Chip(row, entry.CostMinutes + " min", UiTheme.WithAlpha(UiTheme.Paper, 0.14f),
                     available ? UiTheme.Accent : UiTheme.OnDarkSoft, UiIcon.Clock);
+                if (!string.IsNullOrWhiteSpace(entry.Description))
+                {
+                    var description = UiBuilder.Text(button.transform, entry.Description,
+                        UiTheme.Small, UiTheme.OnDarkSoft);
+                    UiBuilder.Size(description, -1f, -1f, 1f);
+                }
             }
             FooterButton("Cerrar", Close, Skin.Secondary);
             // Altura según el número de acciones (con tope; si hay más, el cuerpo hace scroll).
             var pixels = HeaderHeight + FooterHeight + ContentPadding * 2f + actions.Count * 90f;
+            foreach (var action in actions)
+                if (!string.IsNullOrWhiteSpace(action.Description)) pixels += 40f;
             var fraction = Mathf.Clamp(pixels * TextScale / 1080f, 0.3f, 0.8f);
             Panel.anchorMin = new Vector2(0.29f, 0.5f - fraction / 2f);
             Panel.anchorMax = new Vector2(0.71f, 0.5f + fraction / 2f);
