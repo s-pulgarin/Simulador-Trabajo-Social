@@ -80,7 +80,7 @@ El juego es **individual, sin conexión y sin IA en tiempo de ejecución**: todo
 1. Instala **Unity Hub** y el editor **6000.6.11f1**.
 2. Clona el repositorio:
    ```bash
-   git clone https://github.com/<usuario>/Simulador-Trabajo-Social.git
+   git clone https://github.com/s-pulgarin/Simulador-Trabajo-Social.git
    ```
 3. En Unity Hub: *Add → Add project from disk* y selecciona la carpeta. La primera apertura importa todos los recursos y puede tardar.
 4. **Incorpora los recursos 3D que no se publican** (sección siguiente). Sin ellos el proyecto compila y la lógica funciona, pero las escenas aparecerán sin mobiliario ni personajes.
