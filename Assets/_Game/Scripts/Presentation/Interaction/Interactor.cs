@@ -1,18 +1,21 @@
 using System;
 using TrabajoSocial.Application;
+using TrabajoSocial.Presentation.Audio;
 using TrabajoSocial.Presentation.Composition;
 using TrabajoSocial.Presentation.Player;
 using UnityEngine;
 
 namespace TrabajoSocial.Presentation.Interaction
 {
-    public sealed class Interactor : MonoBehaviour, IGameServicesConsumer
+    public sealed class Interactor : MonoBehaviour, IGameServicesConsumer, IAudioConsumer
     {
         [SerializeField] Camera viewCamera;
         [SerializeField] PlayerInputReader input;
         [SerializeField] float maximumDistance = 2.5f;
         [SerializeField] LayerMask layers = ~0;
         GameServices services;
+        IAudioService audioService = new NullAudioService();
+        public void BindAudio(IAudioService value) => audioService = value ?? new NullAudioService();
         readonly Collider[] overlapBuffer = new Collider[16];
         public IInteractable CurrentTarget { get; private set; }
         public event Action<IInteractable> TargetChanged;
@@ -32,7 +35,11 @@ namespace TrabajoSocial.Presentation.Interaction
                 }
             }
             SetTarget(target);
-            if (target != null && input != null && input.InteractPressed) target.Interact();
+            if (target != null && input != null && input.InteractPressed)
+            {
+                target.Interact();
+                audioService.PlayEffect(AudioCueId.Interact);
+            }
         }
 
         bool TryHit(out RaycastHit hit)

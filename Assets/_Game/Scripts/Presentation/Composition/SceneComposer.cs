@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using TrabajoSocial.Infrastructure;
+using TrabajoSocial.Presentation.Audio;
 using TrabajoSocial.Presentation.Player;
 using TrabajoSocial.Presentation.Scenes;
 using TrabajoSocial.Presentation.Ui;
@@ -46,6 +47,11 @@ namespace TrabajoSocial.Presentation.Composition
                 return;
             }
             bootstrapper = root;
+            foreach (var sceneRoot in gameObject.scene.GetRootGameObjects())
+            {
+                foreach (var behaviour in sceneRoot.GetComponentsInChildren<MonoBehaviour>(true))
+                    if (behaviour is IAudioConsumer audioConsumer) audioConsumer.BindAudio(root.Audio);
+            }
             if (root.Services == null)
             {
                 Debug.LogError(root.LoadError ?? "Game services have not been configured.", this);

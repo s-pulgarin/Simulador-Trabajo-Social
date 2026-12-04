@@ -20,7 +20,7 @@ namespace TrabajoSocial.Presentation.Ui
         bool selecting;
         public override int Priority => 100;
         protected override Vector2 PanelMin => new Vector2(0.07f, 0.03f);
-        protected override Vector2 PanelMax => new Vector2(0.93f, 0.43f);
+        protected override Vector2 PanelMax => new Vector2(0.93f, 0.37f);
         protected override bool ShowBackdrop => false;
 
         protected override void BuildPanel()

@@ -121,7 +121,7 @@ namespace TrabajoSocial.Presentation.Ui
             UiButtonKind kind = UiButtonKind.Secondary)
         {
             var button = (UiButton)UiBuilder.Button(Header, label, action, kind);
-            UiBuilder.Size(button, 320f, 54f);
+            UiBuilder.Size(button, 250f, 54f);
             return button;
         }
 

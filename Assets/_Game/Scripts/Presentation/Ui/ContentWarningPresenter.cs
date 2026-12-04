@@ -24,7 +24,7 @@ namespace TrabajoSocial.Presentation.Ui
             HeaderTitle("Advertencia de contenido", "Antes de comenzar");
             var row = UiBuilder.RowOf(Content, "Aviso", 24f, TextAnchor.UpperLeft);
             UiBuilder.Icon(row, UiIcon.Exclaim, 56f, UiTheme.Accent);
-            var text = Write("[Texto provisional] Esta simulación educativa aborda temas de " +
+            var text = Write("Esta simulación educativa aborda temas de " +
                 "violencia familiar y situaciones de vulnerabilidad.");
             text.transform.SetParent(row, false);
             UiBuilder.Size(text, -1f, -1f, 1f);

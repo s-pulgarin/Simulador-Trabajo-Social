@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using TrabajoSocial.Application;
+using TrabajoSocial.Presentation.Audio;
 using TrabajoSocial.Presentation.Composition;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -8,9 +9,19 @@ using UnityEngine.UI;
 
 namespace TrabajoSocial.Presentation.Scenes
 {
-    public sealed class SceneFlowController : MonoBehaviour
+    public sealed class SceneFlowController : MonoBehaviour, IAudioConsumer
     {
         GameServices services;
+        IAudioService audioService = new NullAudioService();
+        string hospitalScene = "Hospital";
+        string homeScene = "Home";
+        public void BindAudio(IAudioService value) => audioService = value ?? new NullAudioService();
+
+        public void ConfigureAudioScenes(string hospital, string home)
+        {
+            hospitalScene = hospital;
+            homeScene = home;
+        }
         CanvasGroup curtain;
         IDisposable transitionLock;
         public bool IsTransitioning { get; private set; }
@@ -51,6 +62,10 @@ namespace TrabajoSocial.Presentation.Scenes
                 return;
             }
             IsTransitioning = true;
+            var currentScene = SceneManager.GetActiveScene().name;
+            if ((currentScene == hospitalScene && sceneName == homeScene) ||
+                (currentScene == homeScene && sceneName == hospitalScene))
+                audioService.PlayEffect(AudioCueId.Transition);
             transitionLock = services.Modals.Acquire(true, false);
             StartCoroutine(Transition(sceneName, spawnId));
         }

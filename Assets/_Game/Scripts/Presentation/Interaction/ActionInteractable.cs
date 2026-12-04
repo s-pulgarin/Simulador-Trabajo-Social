@@ -2,19 +2,22 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using TrabajoSocial.Application;
+using TrabajoSocial.Presentation.Audio;
 using TrabajoSocial.Presentation.Composition;
 using TrabajoSocial.Presentation.Ui;
 using UnityEngine;
 
 namespace TrabajoSocial.Presentation.Interaction
 {
-    public class ActionInteractable : MonoBehaviour, IInteractable, IGameServicesConsumer
+    public class ActionInteractable : MonoBehaviour, IInteractable, IGameServicesConsumer, IAudioConsumer
     {
         [SerializeField] string label;
         [SerializeField] string[] actionIds = Array.Empty<string>();
         [SerializeField] MonoBehaviour actionMenuPresenter;
         [SerializeField] MonoBehaviour notificationPresenter;
         protected GameServices Services { get; private set; }
+        protected IAudioService Audio { get; private set; } = new NullAudioService();
+        public void BindAudio(IAudioService audio) => Audio = audio ?? new NullAudioService();
         IActionMenuPresenter menu;
         INotificationPresenter notifications;
         IDisposable modal;
@@ -81,6 +84,7 @@ namespace TrabajoSocial.Presentation.Interaction
             if (presenter == null)
             {
                 var fallback = gameObject.AddComponent<NotificationPresenter>();
+                fallback.BindAudio(Audio);
                 fallback.Bind(Services);
                 notifications = fallback;
                 presenter = fallback;

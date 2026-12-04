@@ -2,17 +2,20 @@ using System.Collections.Generic;
 using TMPro;
 using TrabajoSocial.Application;
 using TrabajoSocial.Domain;
+using TrabajoSocial.Presentation.Audio;
 using TrabajoSocial.Presentation.Composition;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace TrabajoSocial.Presentation.Ui
 {
-    public abstract class UiPresenterBase : MonoBehaviour, IGameServicesConsumer, ITextScaleListener
+    public abstract class UiPresenterBase : MonoBehaviour, IGameServicesConsumer, ITextScaleListener, IAudioConsumer
     {
         [SerializeField] Canvas canvas;
         readonly Dictionary<TextMeshProUGUI, float> fontSizes = new Dictionary<TextMeshProUGUI, float>();
         CaseSession observedSession;
+        protected IAudioService Audio { get; private set; } = new NullAudioService();
+        public void BindAudio(IAudioService audio) => Audio = audio ?? new NullAudioService();
         bool subscribed;
         protected GameServices Services { get; private set; }
         protected RectTransform Root { get; private set; }

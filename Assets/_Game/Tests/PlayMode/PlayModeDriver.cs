@@ -133,7 +133,7 @@ namespace TrabajoSocial.Tests.PlayMode
             Assert.That(State.FiredEvents, Is.Empty, "BUG: eventos residuales al iniciar");
             Assert.That(State.ReportDraft.SelectedFactIds, Is.Empty, "BUG: informe residual al iniciar");
             Assert.That(State.CurrentLocationId, Is.EqualTo("hospital_office"), "BUG: ubicación inicial");
-            yield return PressButton("Comenzar/Cerrar", Presenter<InterconsultaPresenter>(), true);
+            yield return PressButton("Comenzar intervención", Presenter<InterconsultaPresenter>(), true);
             Assert.That(Texts(Presenter<HudPresenter>()), Does.Contain("08:00"), "BUG: HUD inicial");
         }
 

@@ -3,6 +3,7 @@ using System.Linq;
 using TMPro;
 using TrabajoSocial.Application;
 using TrabajoSocial.Domain;
+using TrabajoSocial.Presentation.Audio;
 using TrabajoSocial.Presentation.Interaction;
 using TrabajoSocial.Presentation.Player;
 using TrabajoSocial.Presentation.Ui.Widgets;
@@ -23,6 +24,8 @@ namespace TrabajoSocial.Presentation.Ui
         };
 
         protected override UiSkin Skin => UiSkin.Paper;
+        protected override AudioCueId? OpenCue => AudioCueId.DocOpen;
+        protected override AudioCueId? CloseCue => AudioCueId.DocClose;
         protected override Vector2 PanelMin => new Vector2(0.05f, 0.04f);
         protected override Vector2 PanelMax => new Vector2(0.95f, 0.96f);
         protected override float HeaderHeight => 100f;

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using TrabajoSocial.Application;
 using TrabajoSocial.Infrastructure;
+using TrabajoSocial.Presentation.Audio;
 using TrabajoSocial.Presentation.Player;
 using TrabajoSocial.Presentation.Scenes;
 using UnityEngine;
@@ -19,6 +20,7 @@ namespace TrabajoSocial.Presentation.Composition
         [SerializeField] GameSettings settings = new GameSettings();
         [SerializeField] List<LocationRoute> locationRoutes = new List<LocationRoute>();
         InputLock inputLock;
+        public IAudioService Audio { get; private set; } = new NullAudioService();
         LocationRouteMap routeMap;
         public static GameBootstrapper Active => instance;
         public bool IsDuplicate { get; private set; }
@@ -41,6 +43,9 @@ namespace TrabajoSocial.Presentation.Composition
             DontDestroyOnLoad(gameObject);
             settings.Load(new PlayerPrefsSettingsStore());
             AudioListener.volume = settings.Volume;
+            var audioService = gameObject.AddComponent<AudioService>();
+            audioService.Initialize(path => Resources.Load<AudioClip>(path));
+            Audio = audioService;
             if (catalog != null) Initialize(catalog, caseId, locationRoutes);
             else LoadError = "No se ha asignado el catálogo del caso.";
         }
@@ -50,11 +55,29 @@ namespace TrabajoSocial.Presentation.Composition
             if (IsDuplicate || instance != this) return;
             GameContext.BindingRequested -= BindComposer;
             GameContext.BindingRequested += BindComposer;
+            TrabajoSocial.Presentation.Ui.UiButton.Activated += PlayButton;
+            UnityEngine.SceneManagement.SceneManager.activeSceneChanged += SceneChanged;
+            UpdateAmbience(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
         }
 
         void OnDisable()
         {
             GameContext.BindingRequested -= BindComposer;
+            TrabajoSocial.Presentation.Ui.UiButton.Activated -= PlayButton;
+            UnityEngine.SceneManagement.SceneManager.activeSceneChanged -= SceneChanged;
+        }
+
+        void PlayButton(AudioCueId cue) => Audio.PlayEffect(cue);
+
+        void SceneChanged(UnityEngine.SceneManagement.Scene previous, UnityEngine.SceneManagement.Scene next)
+        {
+            UpdateAmbience(next.name);
+        }
+
+        void UpdateAmbience(string sceneName)
+        {
+            Audio.SetAmbience(sceneName == hospitalScene ? AudioAmbience.Hospital :
+                sceneName == homeScene ? AudioAmbience.Home : AudioAmbience.None);
         }
 
         void BindComposer(SceneComposer composer) => composer.Initialize(this);
@@ -83,6 +106,8 @@ namespace TrabajoSocial.Presentation.Composition
                 Services = GameServicesFactory.Create(definition);
                 inputLock = new InputLock(Services.Modals);
                 var transitions = gameObject.AddComponent<SceneFlowController>();
+                transitions.BindAudio(Audio);
+                transitions.ConfigureAudioScenes(hospitalScene, homeScene);
                 transitions.Initialize(Services, map);
                 Flow = new GameFlow(Services, transitions, map, menuScene);
                 settings.Volume = settings.Volume;

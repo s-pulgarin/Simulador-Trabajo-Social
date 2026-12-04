@@ -1,4 +1,5 @@
 using TMPro;
+using TrabajoSocial.Presentation.Audio;
 using TrabajoSocial.Presentation.Interaction;
 using UnityEngine;
 using UnityEngine.UI;
@@ -35,6 +36,7 @@ namespace TrabajoSocial.Presentation.Ui
 
         public void Show(string value)
         {
+            Audio.PlayEffect(AudioCueId.Notify);
             ApplyTextScale(TextScale);
             message.text = value == "InsufficientTime"
                 ? "Tiempo insuficiente: puedes cerrar el caso desde el informe final o el menú de pausa"

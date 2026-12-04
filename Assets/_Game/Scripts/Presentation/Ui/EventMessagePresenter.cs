@@ -1,4 +1,5 @@
 using TrabajoSocial.Domain;
+using TrabajoSocial.Presentation.Audio;
 using UnityEngine;
 
 namespace TrabajoSocial.Presentation.Ui
@@ -6,6 +7,7 @@ namespace TrabajoSocial.Presentation.Ui
     public sealed class EventMessagePresenter : ScrollModalPresenter
     {
         PendingEvent current;
+        protected override AudioCueId? OpenCue => AudioCueId.Event;
         public override int Priority => 10;
         protected override Vector2 PanelMin => new Vector2(0.31f, 0.26f);
         protected override Vector2 PanelMax => new Vector2(0.69f, 0.74f);

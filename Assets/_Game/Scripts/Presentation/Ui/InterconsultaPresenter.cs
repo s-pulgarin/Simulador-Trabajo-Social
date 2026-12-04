@@ -1,4 +1,5 @@
 using TrabajoSocial.Presentation.Composition;
+using TrabajoSocial.Presentation.Audio;
 using UnityEngine;
 
 namespace TrabajoSocial.Presentation.Ui
@@ -8,6 +9,8 @@ namespace TrabajoSocial.Presentation.Ui
         [SerializeField] TextAsset interconsulta;
         public override int Priority => 20;
         protected override UiSkin Skin => UiSkin.Paper;
+        protected override AudioCueId? OpenCue => AudioCueId.DocOpen;
+        protected override AudioCueId? CloseCue => AudioCueId.DocClose;
         protected override Vector2 PanelMin => new Vector2(0.27f, 0.06f);
         protected override Vector2 PanelMax => new Vector2(0.73f, 0.94f);
         protected override float HeaderHeight => 118f;
@@ -18,7 +21,7 @@ namespace TrabajoSocial.Presentation.Ui
         {
             HeaderTitle("Hoja de interconsulta", "Documento clínico");
             Write(interconsulta != null ? interconsulta.text : string.Empty);
-            FooterButton("Comenzar/Cerrar", Close, Skin.Primary);
+            FooterButton("Comenzar intervención", Close, Skin.Primary);
         }
 
         public override void BindContext(GameBootstrapper root)

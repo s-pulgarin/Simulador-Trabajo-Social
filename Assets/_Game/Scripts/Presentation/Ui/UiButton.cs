@@ -1,5 +1,8 @@
 using System.Collections.Generic;
 using TMPro;
+using System;
+using TrabajoSocial.Presentation.Audio;
+using UnityEngine.EventSystems;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -20,6 +23,23 @@ namespace TrabajoSocial.Presentation.Ui
     // Botón con estados propios: normal, hover, pulsado, foco (teclado), seleccionado (toggle) y deshabilitado.
     public sealed class UiButton : Button
     {
+        // Evento específico: los botones dinámicos no necesitan resolver el composition root.
+        public static event Action<AudioCueId> Activated;
+        public AudioCueId ClickCue { get; set; } = AudioCueId.UiClick;
+
+        public override void OnPointerClick(PointerEventData eventData)
+        {
+            if (eventData.button == PointerEventData.InputButton.Left && IsActive() && IsInteractable())
+                Activated?.Invoke(ClickCue);
+            base.OnPointerClick(eventData);
+        }
+
+        public override void OnSubmit(BaseEventData eventData)
+        {
+            if (IsActive() && IsInteractable()) Activated?.Invoke(ClickCue);
+            base.OnSubmit(eventData);
+        }
+
         Image back;
         Image ring;
         Image bar;

@@ -85,7 +85,7 @@ namespace TrabajoSocial.Tests.PlayMode
             yield return driver.StartCase();
             driver.Interact("Interconsulta");
             yield return driver.WaitForModal<InterconsultaPresenter>();
-            yield return driver.PressButton("Comenzar/Cerrar", driver.Presenter<InterconsultaPresenter>(), true);
+            yield return driver.PressButton("Comenzar intervención", driver.Presenter<InterconsultaPresenter>(), true);
             driver.Interact("Teléfono");
             yield return null;
             Assert.That(driver.Presenter<ActionMenuPresenter>().IsOpen, Is.False,

@@ -1,5 +1,6 @@
 using System;
 using TrabajoSocial.Application;
+using TrabajoSocial.Presentation.Audio;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -23,6 +24,8 @@ namespace TrabajoSocial.Presentation.Ui
         public bool IsOpen { get; private set; }
         public virtual int Priority => 0;
         protected virtual bool AllowWithoutServices => false;
+        protected virtual AudioCueId? OpenCue => null;
+        protected virtual AudioCueId? CloseCue => null;
 
         public void SetCoordinator(ModalCoordinator value)
         {
@@ -64,6 +67,7 @@ namespace TrabajoSocial.Presentation.Ui
             if (coordinator == null) coordinator = new ModalCoordinator();
             if (!coordinator.TryOpen(this, Priority)) return;
             IsOpen = true;
+            if (OpenCue.HasValue) Audio.PlayEffect(OpenCue.Value);
             openedFrame = Time.frameCount;
             modalLock = Services?.Modals.Acquire();
             SetVisible(true);
@@ -72,6 +76,7 @@ namespace TrabajoSocial.Presentation.Ui
 
         public virtual void Close()
         {
+            if (IsOpen && CloseCue.HasValue) Audio.PlayEffect(CloseCue.Value);
             IsOpen = false;
             SetVisible(false);
             modalLock?.Dispose();
@@ -100,6 +105,7 @@ namespace TrabajoSocial.Presentation.Ui
             if (notifications == null)
             {
                 notifications = gameObject.AddComponent<NotificationPresenter>();
+                notifications.BindAudio(Audio);
                 notifications.Bind(Services);
             }
             notifications.ApplyTextScale(TextScale);

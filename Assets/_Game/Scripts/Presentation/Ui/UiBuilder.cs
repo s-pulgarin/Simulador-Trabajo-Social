@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using TrabajoSocial.Presentation.Audio;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
@@ -197,6 +198,8 @@ namespace TrabajoSocial.Presentation.Ui
             var button = UiButton.Create(parent, kind);
             button.onClick.AddListener(selected);
             var group = Column(button.GetComponent<RectTransform>(), 0f);
+            if (title == "Confirmar" || title == "Presentar informe" || title == "Comenzar intervención")
+                button.ClickCue = AudioCueId.UiConfirm;
             var big = kind == UiButtonKind.Menu;
             group.padding = new RectOffset(big ? 28 : 24, 24, big ? 12 : 10, big ? 12 : 10);
             group.childAlignment = kind == UiButtonKind.Primary || kind == UiButtonKind.Danger || kind == UiButtonKind.Secondary ||

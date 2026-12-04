@@ -1,5 +1,6 @@
 using TrabajoSocial.Application;
 using TrabajoSocial.Domain;
+using TrabajoSocial.Presentation.Audio;
 using TrabajoSocial.Presentation.Interaction;
 using TrabajoSocial.Presentation.Ui.Widgets;
 using UnityEngine;
@@ -16,6 +17,8 @@ namespace TrabajoSocial.Presentation.Ui
         bool submitting;
 
         protected override UiSkin Skin => UiSkin.Paper;
+        protected override AudioCueId? OpenCue => AudioCueId.DocOpen;
+        protected override AudioCueId? CloseCue => AudioCueId.DocClose;
         protected override Vector2 PanelMin => new Vector2(0.1f, 0.04f);
         protected override Vector2 PanelMax => new Vector2(0.9f, 0.96f);
         protected override float HeaderHeight => 100f;
