@@ -67,7 +67,7 @@ namespace TrabajoSocial.Application
             var action=definition.actions.SingleOrDefault(a=>
                 a.id==command.ActionId)??throw new InvalidOperationException("UnknownAction: "+command.ActionId);
             if(!actions.IsUnlocked(action,
-                snapshot))throw new InvalidOperationException("ActionUnavailable: "+action.id);
+                snapshot, definition))throw new InvalidOperationException("ActionUnavailable: "+action.id);
             if(action.costMinutes<0)throw new InvalidOperationException("InvalidActionCost: "+action.id);
             if(action.costMinutes>snapshot.RemainingMinutes)throw new InvalidOperationException("InsufficientTime");
         }

@@ -29,7 +29,8 @@ namespace TrabajoSocial.Application
             }
         }
 
-        public static bool IsMet(string guard, string dialogueId, string destination, CaseSnapshot snapshot)
+        public static bool IsMet(string guard, string dialogueId, string destination, CaseSnapshot snapshot,
+            bool freshInterview = false)
         {
             switch (guard ?? string.Empty)
             {
@@ -37,7 +38,8 @@ namespace TrabajoSocial.Application
                 case "destinationNotVisitedEver":
                     return !snapshot.DialogueProgress.TryGetValue(dialogueId, out var visited) ||
                         !visited.Contains(destination);
-                case "destinationNotVisitedSession": return !snapshot.SessionVisitedNodes.Contains(destination);
+                case "destinationNotVisitedSession":
+                    return freshInterview || !snapshot.SessionVisitedNodes.Contains(destination);
                 case "notAbuseKnown": return !snapshot.Facts.ContainsKey("F_ABUSE");
                 case "priorElenaTrustLoss": return snapshot.TrustLossCharacters.Contains("elena");
                 case "initialElenaTopicsPending": return !ElenaTopicsComplete(snapshot);

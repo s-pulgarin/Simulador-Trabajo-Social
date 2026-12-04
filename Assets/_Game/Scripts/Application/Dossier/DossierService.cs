@@ -183,7 +183,7 @@ namespace TrabajoSocial.Application
                 .Where(a => actions.IsMovementVisible(definition.actions.Single(d => d.id == a.Id), snapshot));
             var timeBlocked = definition.actions.Where(a =>
                 actions.IsMovementVisible(a, snapshot) &&
-                actions.GetAccess(a, snapshot) == ActionAccess.Waiting &&
+                actions.GetAccess(a, snapshot, definition) == ActionAccess.Waiting &&
                 a.costMinutes > snapshot.RemainingMinutes && evaluator.AreAllMet(a.conditions, snapshot))
                 .Select(a => new ActionAvailability(a, "InsufficientTime"));
             return unlocked.Concat(timeBlocked).ToList().AsReadOnly();

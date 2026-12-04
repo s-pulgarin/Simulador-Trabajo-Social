@@ -280,7 +280,8 @@ namespace TrabajoSocial.Tests
             var node = player.Definition.dialogues.Single(d => d.id == player.State.ActiveDialogueId)
                 .nodes.Single(n => n.id == player.State.ActiveNodeId);
             Assert.That(view.Options.Select(o => o.ChoiceId), Is.EquivalentTo(node.choices
-                .Where(c => V3TestNavigation.IsVisible(c, view.DialogueId, player.State)).Select(c => c.id)),
+                .Where(c => V3TestNavigation.IsVisible(c, player.Definition.dialogues
+                    .Single(d => d.id == view.DialogueId), player.State)).Select(c => c.id)),
                 "BUG: DialogueService no filtra exactamente las opciones disponibles");
         }
     }

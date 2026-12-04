@@ -56,8 +56,15 @@ namespace TrabajoSocial.Tests
                 DialogueGuards.IsMet(b.guard, dialogueId, b.to, state));
         }
 
-        internal static bool IsVisible(ChoiceDef choice, string dialogueId, CaseSnapshot state)
+        internal static bool IsVisible(ChoiceDef choice, DialogueDef dialogue, CaseSnapshot state)
         {
+            var source = dialogue.nodes.Single(n => n.choices.Contains(choice));
+            return IsVisible(choice, dialogue, state, new HashSet<string> { source.id });
+        }
+
+        static bool IsVisible(ChoiceDef choice, DialogueDef dialogue, CaseSnapshot state, HashSet<string> seen)
+        {
+            var dialogueId = dialogue.id;
             var evaluator = new ConditionEvaluator();
             var eligible = choice.branches.Select(b => evaluator.AreAllMet(b.conditions, state) &&
                 DialogueGuards.IsMet(b.guard, dialogueId, b.to, state)).ToList();
@@ -67,7 +74,20 @@ namespace TrabajoSocial.Tests
             var key = dialogueId + "/" + choice.id;
             if (choice.repeat == "onceSession" && state.SessionTakenChoices.Contains(key)) return false;
             var signature = first + ":" + string.Concat(eligible.Select(value => value ? "1" : "0"));
-            return !state.TakenChoices.TryGetValue(key, out var previous) || previous != signature;
+            if (!state.TakenChoices.TryGetValue(key, out var previous) || previous != signature) return true;
+            if (state.SessionTakenChoices.Contains(key)) return false;
+            var branch = choice.branches[first];
+            if (branch.effects.Count > 0) return false;
+            var node = dialogue.nodes.Single(n => n.id == branch.to);
+            if (node.@auto == "FIN" || !seen.Add(node.id)) return false;
+            try
+            {
+                return node.choices.Any(c => c.repeat != "always" && IsVisible(c, dialogue, state, seen));
+            }
+            finally
+            {
+                seen.Remove(node.id);
+            }
         }
 
         internal static ChoiceDef VisibleTarget(CaseSession session, CaseDefinition definition, string id)

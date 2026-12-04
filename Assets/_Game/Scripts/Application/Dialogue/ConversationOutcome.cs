@@ -57,8 +57,8 @@ namespace TrabajoSocial.Application
                 notices.Add(new OutcomeNotice("meetings", MeetingsText));
             var visit = def.actions.SingleOrDefault(a => a.id == "INV09");
             if (BecameYes(before, after, "visit_permission") || (visit != null &&
-                actions.GetAccess(visit, before) != ActionAccess.Available &&
-                actions.GetAccess(visit, after) == ActionAccess.Available))
+                actions.GetAccess(visit, before, def) != ActionAccess.Available &&
+                actions.GetAccess(visit, after, def) == ActionAccess.Available))
                 notices.Add(new OutcomeNotice("visit", VisitText));
             return notices.AsReadOnly();
         }

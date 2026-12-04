@@ -132,7 +132,7 @@ namespace TrabajoSocial.Application
             if (node.@auto == "FIN" || choice == null)
                 throw new InvalidOperationException("ChoiceUnavailable: " + command.ChoiceId);
             var signature = DialogueBranches.Signature(choice, dialogue.id, context.Before, evaluator, out var first);
-            if (!DialogueBranches.IsVisible(choice, dialogue.id, context.Before, signature, first))
+            if (!DialogueBranches.VisibleChoices(dialogue, node, context.Before, evaluator).Contains(choice))
                 throw new InvalidOperationException("ChoiceUnavailable: " + command.ChoiceId);
             var branch = choice.branches[first];
             if (!dialogue.nodes.Any(x => x.id == branch.to))

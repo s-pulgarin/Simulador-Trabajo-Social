@@ -32,7 +32,7 @@ namespace TrabajoSocial.Presentation.Interaction
             {
                 var snapshot = Services.Session.GetSnapshot();
                 return Services.Definition.actions.Where(action => actionIds.Contains(action.id))
-                    .Select(action => Services.Actions.GetAccess(action, snapshot))
+                    .Select(action => Services.Actions.GetAccess(action, snapshot, Services.Definition))
                     .DefaultIfEmpty(ActionAccess.Unknown).Max();
             }
         }
@@ -51,7 +51,7 @@ namespace TrabajoSocial.Presentation.Interaction
         {
             var snapshot = Services.Session.GetSnapshot();
             var availableIds = Services.Definition.actions.Where(action => actionIds.Contains(action.id) &&
-                Services.Actions.GetAccess(action, snapshot) == ActionAccess.Available)
+                Services.Actions.GetAccess(action, snapshot, Services.Definition) == ActionAccess.Available)
                 .Select(action => action.id).ToArray();
             return Services.Actions.GetUnlockedActions(snapshot, Services.Definition)
                 .Where(action => availableIds.Contains(action.Id))

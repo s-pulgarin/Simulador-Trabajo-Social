@@ -93,7 +93,7 @@ namespace TrabajoSocial.Editor.Tests
                 if (visible != null) Assert.That(ids, Does.Contain(visible));
             }
             Assert.That(dossierIds, Does.Contain("FIXTURE_WAIT"));
-            Assert.That(Invoke(service, "GetAccess", definition.actions[0], snapshot).ToString(),
+            Assert.That(Invoke(service, "GetAccess", definition.actions[0], snapshot, definition).ToString(),
                 Is.EqualTo("Available"));
         }
 
