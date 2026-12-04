@@ -24,6 +24,7 @@ namespace TrabajoSocial.Editor.Art
             idle.SampleAnimation(model, idle.length * 0.5f);
             model.transform.rotation = item.Rotation;
             var animator = model.GetComponentInChildren<Animator>(true);
+            var avatar = animator != null ? animator.avatar : null;
             var bones = model.GetComponentsInChildren<SkinnedMeshRenderer>(true)
                 .SelectMany(renderer => renderer.bones).Where(bone => bone != null).Distinct();
             if (HospitalArtPose.VerboseDiagnostics)
@@ -72,6 +73,7 @@ namespace TrabajoSocial.Editor.Art
                 capsule.height = 1.8f;
                 capsule.radius = 0.3f;
                 capsule.isTrigger = false;
+                HospitalArtIdle.Attach(model, avatar, item.characterIndex);
             }
             if (item.characterIndex == 6)
             {

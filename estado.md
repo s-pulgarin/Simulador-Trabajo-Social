@@ -126,3 +126,8 @@ Corregir asignación de catálogo en el constructor; prueba manual completa Main
 - Muros interiores y fachada de la vivienda en yeso liso crema (sin texturas); cocina alineada; intersecciones de auditoría corregidas; armario y vecina orientados; zapatos de Elena apoyados sobre el colchón (radios reales de apoyo del rig: tobillo 0.135 m sobre la suela).
 - Decisión del usuario: Codex suspendido por cuota; Claude Code puede programar C# directamente (autorización explícita, sustituye la delegación obligatoria). La fachada puede permanecer en yeso liso.
 - Pruebas: 413/413 EditMode, 4/4 PlayMode. Siguiente: idle de personajes de pie.
+
+### Animaciones de personajes (2026-12-03)
+- Inspección Hodaart: 8 clips humanoides (Dance 1/2, Greeting, Happy Walk, Idle, Jump, Running, Walking); solo Idle (6 s, bucle) sirve para personajes de pie. Expresiones faciales: sin blendshapes; solo huesos de ojos y cejas; sin sincronía labial ni sistema facial (no implementado, por decisión).
+- Médico (06), recepcionista (04) y vecina (07) usan Animator con `Assets/_Art/Animation/StandingIdle.controller` (Idle en bucle, sin root motion, culling CullUpdateTransforms) + `Presentation/Characters/IdlePhase` (fase distinta por personaje). Movimiento medido en ejecución: <3 cm, en el sitio, sin intersecciones nuevas. Elena (recostada) y Joaquín (sentado) conservan pose estática natural. Compositor: `HospitalArtIdle.cs`; tests `StandingIdleFixtureTests`.
+- Pruebas: 416/416 EditMode, 4/4 PlayMode. Siguiente: interfaces, iluminación, audio y build final.
