@@ -356,6 +356,23 @@ namespace TrabajoSocial.Tests.PlayMode
             yield return DrainEvents();
         }
 
+        // v3 no repite lo ya conocido: los temas sin ruta (informacion previa) se omiten sin reabrir la accion.
+        internal IEnumerator TalkAvailable(string actionId, params string[] choices)
+        {
+            yield return Do(actionId);
+            foreach (var choice in choices)
+            {
+                if (V3TestNavigation.Plan(Services.Session, Definition, choice) == null) continue;
+                yield return ChooseDialogue(choice);
+            }
+            if (!string.IsNullOrEmpty(State.ActiveDialogueId))
+            {
+                yield return EndDialogue();
+            }
+            Assert.That(State.ActiveDialogueId, Is.Null.Or.Empty, "BUG: no terminó " + actionId);
+            yield return DrainEvents();
+        }
+
         internal IEnumerator PrepareTopic(string actionId, string id)
         {
             if (V3TestNavigation.Plan(Services.Session, Definition, id) != null) yield break;

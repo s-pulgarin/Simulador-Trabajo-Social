@@ -37,8 +37,9 @@ namespace TrabajoSocial.Application
         public IReadOnlyList<ActionAvailability> GetUnlockedActions(CaseSnapshot snapshot,
             CaseDefinition definition)
         {
-            return definition.actions.Where(a => IsMovementVisible(a, snapshot) &&
-                GetAccess(a, snapshot) == ActionAccess.Available)
+            // Independiente de la ubicacion: el anclaje fisico decide el lugar (LocalActionExecution).
+            // El expediente aplica IsMovementVisible por separado.
+            return definition.actions.Where(a => GetAccess(a, snapshot) == ActionAccess.Available)
                 .Select(a => new ActionAvailability(a, null))
                 .ToList().AsReadOnly();
         }

@@ -253,6 +253,15 @@ namespace TrabajoSocial.Tests.PlayMode
             yield return TalkPhysical("INV03", "D_ELENA_Q001", "D_ELENA_Q004");
             yield return TalkPhysical("INV04", "D_JOAQUIN_Q001", "D_JOAQUIN_Q012");
             Assert.That(driver.State.Flags["visit_permission"], Is.EqualTo("yes"), "BUG: falta permiso de visita");
+            // v3: los avisos de progreso salen al cerrar la conversación, escalonados (~1,4 s entre ellos).
+            var waited = 0f;
+            while (System.Array.IndexOf(PlayModeDriver.Texts(driver.Presenter<NotificationPresenter>()), VisitNotice) < 0 &&
+                waited < 12f)
+            {
+                waited += Time.unscaledDeltaTime;
+                yield return null;
+            }
+
             Assert.That(PlayModeDriver.Texts(driver.Presenter<NotificationPresenter>()), Does.Contain(VisitNotice),
                 "BUG: autorización no muestra aviso de salida");
             Assert.That(driver.Root.Flow.Presentation.HomeVisitNoticeShown, Is.True,

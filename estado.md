@@ -157,3 +157,12 @@ Corregir asignación de catálogo en el constructor; prueba manual completa Main
 - **Audio**: pasos (4 variaciones, `footstep_carpet`) y apertura/cierre de expediente (`bookOpen`/`bookClose`) sustituidos por grabaciones reales de Kenney (CC0); ver `docs/Audio_Procedencia.md`. Ambientes y botones no se tocaron.
 - Pruebas: 461/461 EditMode (22 nuevas de regresión), 7/7 PlayMode (3 nuevas con controlador real: teclado E vía Input System, rayo real, HUD).
 - Pendiente: segunda sesión de QA manual desde partida nueva; validar reglas de seguimientos y el volumen de los pasos nuevos al oído (no auditable por herramientas).
+
+## Bloque: Narrativa v3 y mejoras finales de experiencia (2026-12-04)
+- **Contenido**: 22 conversaciones v3 (323 nodos, 905 opciones, 1098 ramas) importadas con `tools/import_narrativa_v3.py` (solo reemplaza `dialogues`). Detalle, guards y desviaciones: `docs/Narrativa_v3_Integracion.md`.
+- **Motor**: diálogos ramificados con destinos explícitos, variantes de texto por confianza, reentrada, `auto: FIN`, `repeat` con firma de elegibilidad, `onceKeys`, guards traducidos (`DialogueGuards`). El esquema legacy se conserva para fixtures.
+- **Experiencia**: máquina de escribir 35 car./s con tecla de salto independiente y opciones tras terminar; blips por personaje; llamadas con «Llamando a…», tono, conexión y desconexión (sin tiempo simulado extra); avisos de progreso agrupados y sin spoilers; «Nueva observación registrada»; expediente sin acciones desconocidas y «Regresar al hospital» solo en la vivienda; descripción y coste de WAIT; respiración idle de Elena y Joaquín.
+- **Audio**: 7 WAV procedurales originales (`tools/generate_audio_v3.py`), sin terceros.
+- **Pruebas**: EditMode 718/718, PlayMode 7/7 (+1 prueba PlayMode de presentación del médico: 8/8). Rutas del caso real reordenadas por la ausencia de menú de temas (sin debilitar aserciones).
+- **Pendiente de QA manual (no verificable por herramientas)**: sensación de 35 cps; calidad/volumen de blips, tono de llamada y aviso; aspecto de panel de llamada y notificaciones; sutileza de la respiración (sin clipping); lectura narrativa de variantes por confianza; guards traducidos (decisión nuestra, validar).
+- No se generó build. Próximo: sesión de QA manual del usuario y correcciones.

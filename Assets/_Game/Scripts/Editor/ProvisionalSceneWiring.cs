@@ -72,7 +72,8 @@ namespace TrabajoSocial.Editor
             SceneBuildSerialization.Set(hud, "interactor", interactor);
             notifications = Consumer<NotificationPresenter>();
             menu = Consumer<ActionMenuPresenter>();
-            Consumer<DialoguePresenter>();
+            var dialogue = Consumer<DialoguePresenter>();
+            SceneBuildSerialization.Set(dialogue, "progressNotifications", notifications);
             dossier = Consumer<DossierPresenter>();
             report = Consumer<ReportPresenter>();
             interconsulta = Consumer<InterconsultaPresenter>();

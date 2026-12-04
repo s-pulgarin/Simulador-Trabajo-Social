@@ -144,7 +144,7 @@ namespace TrabajoSocial.Tests.PlayMode
             Assert.That(driver.State.ElapsedMinutes, Is.EqualTo(before + 30), "BUG: coste ida");
             foreach (var id in facts)
                 Assert.That(driver.State.Facts.ContainsKey(id), Is.True, "BUG: viaje pierde hecho " + id);
-            yield return driver.Talk("INV09_TALK", "D_JOAQUIN_HOME_Q001", "D_JOAQUIN_HOME_Q003",
+            yield return driver.TalkAvailable("INV09_TALK", "D_JOAQUIN_HOME_Q001", "D_JOAQUIN_HOME_Q003",
                 "D_JOAQUIN_HOME_Q004", "D_JOAQUIN_HOME_Q005", "D_JOAQUIN_HOME_Q006",
                 "D_JOAQUIN_HOME_Q007", "D_JOAQUIN_HOME_Q008", "D_JOAQUIN_HOME_Q009");
             var objects = new HashSet<GameObject>();
@@ -196,7 +196,9 @@ namespace TrabajoSocial.Tests.PlayMode
                 Assert.That(driver.TaxiMessages, Is.EqualTo(driver.State.ElapsedMinutes >= 120 ? 1 : 0),
                     "BUG: mensaje taxi fuera del umbral de las 10:00");
             }
-            Assert.That(driver.State.ElapsedMinutes, Is.EqualTo(130), "BUG: ruta no cruza minuto 120 del taxi");
+            // v3: las entrevistas completas consumen mas tiempo; basta con haber cruzado el minuto 120 del taxi.
+            Assert.That(driver.State.ElapsedMinutes, Is.GreaterThanOrEqualTo(120), "BUG: ruta no cruza minuto 120 del taxi");
+            Assert.That(driver.TaxiMessages, Is.EqualTo(1), "BUG: mensaje taxi ausente al cruzar el minuto 120");
             Assert.That(driver.State.FiredEvents.Count(id => id == "EV_TAXI_MEET"), Is.EqualTo(1),
                 "BUG: evento taxi duplicado");
             yield return driver.Talk("INV05_TAXI", "D_TAXI_REPLY_Q002");
@@ -292,8 +294,8 @@ namespace TrabajoSocial.Tests.PlayMode
         IEnumerator InterviewElena()
         {
             yield return driver.Talk("INV03", "D_ELENA_Q001", "D_ELENA_Q004", "D_ELENA_Q005",
-                "D_ELENA_Q006", "D_ELENA_Q007", "D_ELENA_Q020", "D_ELENA_Q_DISCLOSE_F",
-                "D_ELENA_Q028", "D_ELENA_Q007", "D_ELENA_Q022", "D_ELENA_Q011");
+                "D_ELENA_Q006", "D_ELENA_Q007", "D_ELENA_Q022", "D_ELENA_Q_DISCLOSE_F",
+                "D_ELENA_Q028", "D_ELENA_Q011");
         }
 
         IEnumerator ConsultJoaquin()

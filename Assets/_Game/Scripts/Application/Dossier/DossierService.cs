@@ -179,7 +179,8 @@ namespace TrabajoSocial.Application
         }
         IReadOnlyList<ActionAvailability> GetDossierActions(CaseSnapshot snapshot, CaseDefinition definition)
         {
-            var unlocked = actions.GetUnlockedActions(snapshot, definition);
+            var unlocked = actions.GetUnlockedActions(snapshot, definition)
+                .Where(a => actions.IsMovementVisible(definition.actions.Single(d => d.id == a.Id), snapshot));
             var timeBlocked = definition.actions.Where(a =>
                 actions.IsMovementVisible(a, snapshot) &&
                 actions.GetAccess(a, snapshot) == ActionAccess.Waiting &&

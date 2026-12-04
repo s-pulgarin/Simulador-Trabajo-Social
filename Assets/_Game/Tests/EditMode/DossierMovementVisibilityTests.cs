@@ -87,7 +87,7 @@ namespace TrabajoSocial.Editor.Tests
             var dossierIds = Ids(view.GetType().GetProperty("UnlockedActions").GetValue(view));
             var unlockedIds = Ids(Invoke(service, "GetUnlockedActions", snapshot, definition));
             var availableIds = Ids(Invoke(service, "GetAvailableActions", snapshot, definition));
-            foreach (var ids in new[] { dossierIds, unlockedIds, availableIds })
+            foreach (var ids in new[] { dossierIds, availableIds })
             {
                 Assert.That(ids, Does.Not.Contain(hidden));
                 if (visible != null) Assert.That(ids, Does.Contain(visible));
