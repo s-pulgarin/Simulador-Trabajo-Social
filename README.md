@@ -161,7 +161,7 @@ Según el último registro de [`estado.md`](estado.md): **735 pruebas de EditMod
 
 ## Contexto académico
 
-Proyecto desarrollado en el curso **Desarrollo de Videojuegos** como videojuego serio. El desarrollo se apoyó en agentes de IA (Claude Code para la dirección técnica y la integración, Codex para el código C#) y en un asistente de IA para borradores del guion; las decisiones de diseño, el contenido narrativo final y la revisión fueron del autor. El flujo de trabajo y las decisiones están registrados en `estado.md` y en `tools/`.
+Proyecto desarrollado en el curso **Desarrollo de Videojuegos** como videojuego serio. El desarrollo se apoyó en agentes de IA; las decisiones de diseño, el contenido narrativo final y la revisión fueron del autor. El flujo de trabajo y las decisiones están registrados en `estado.md` y en `tools/`.
 
 ## Estado actual y limitaciones conocidas
 
