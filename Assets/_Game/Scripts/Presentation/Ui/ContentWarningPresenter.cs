@@ -1,4 +1,5 @@
 using System;
+using UnityEngine;
 
 namespace TrabajoSocial.Presentation.Ui
 {
@@ -6,6 +7,10 @@ namespace TrabajoSocial.Presentation.Ui
     {
         Action continued;
         Action returned;
+        protected override Vector2 PanelMin => new Vector2(0.31f, 0.28f);
+        protected override Vector2 PanelMax => new Vector2(0.69f, 0.72f);
+        protected override float HeaderHeight => 118f;
+        protected override float FooterHeight => 104f;
 
         public void Show(Action onContinue, Action onReturn)
         {
@@ -16,18 +21,23 @@ namespace TrabajoSocial.Presentation.Ui
 
         protected override void Render()
         {
-            UiBuilder.Text(Content, "Advertencia de contenido", 36f);
-            UiBuilder.Text(Content, "[Texto provisional] Esta simulación educativa aborda temas de " +
+            HeaderTitle("Advertencia de contenido", "Antes de comenzar");
+            var row = UiBuilder.RowOf(Content, "Aviso", 24f, TextAnchor.UpperLeft);
+            UiBuilder.Icon(row, UiIcon.Exclaim, 56f, UiTheme.Accent);
+            var text = Write("[Texto provisional] Esta simulación educativa aborda temas de " +
                 "violencia familiar y situaciones de vulnerabilidad.");
-            UiBuilder.Button(Content, "Continuar", () =>
+            text.transform.SetParent(row, false);
+            UiBuilder.Size(text, -1f, -1f, 1f);
+            FooterButton("Volver", Close, Skin.Secondary).GetComponent<UnityEngine.UI.LayoutElement>()
+                .preferredWidth = 220f;
+            FooterButton("Continuar", () =>
             {
                 Bootstrapper.Settings.ContentWarningAccepted = true;
                 var callback = continued;
                 returned = null;
                 base.Close();
                 callback?.Invoke();
-            });
-            UiBuilder.Button(Content, "Volver", Close);
+            }, Skin.Primary);
         }
 
         public override void Close()

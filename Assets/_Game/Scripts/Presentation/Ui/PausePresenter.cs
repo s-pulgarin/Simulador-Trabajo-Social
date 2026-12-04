@@ -11,6 +11,9 @@ namespace TrabajoSocial.Presentation.Ui
         [SerializeField] SettingsPresenter settings;
         [SerializeField] ReportPresenter report;
         bool confirming;
+        protected override Vector2 PanelMin => new Vector2(0.34f, 0.3f);
+        protected override Vector2 PanelMax => new Vector2(0.66f, 0.7f);
+        protected override float HeaderHeight => 118f;
 
         protected override void OnEnable()
         {
@@ -34,7 +37,7 @@ namespace TrabajoSocial.Presentation.Ui
 
         protected override void Render()
         {
-            UiBuilder.Text(Content, "Pausa", 36f);
+            HeaderTitle("Pausa", "Caso en curso");
             if (confirming)
             {
                 ConfirmDialog.Create(Content, "¿Volver al menú? Se perderá el progreso de esta partida.", () =>
@@ -45,26 +48,26 @@ namespace TrabajoSocial.Presentation.Ui
                 {
                     confirming = false;
                     Refresh();
-                });
+                }, Skin);
                 return;
             }
-            UiBuilder.Button(Content, "Reanudar", Close);
+            UiBuilder.Button(Content, "Reanudar", Close, Skin.Primary);
             UiBuilder.Button(Content, "Configuración", () =>
             {
                 Close();
                 settings.Show(Open);
-            }).interactable = settings != null;
+            }, Skin.Secondary).interactable = settings != null;
             if (CaseUiLabels.CanCloseCase(Services.Session.GetSnapshot().Status))
                 UiBuilder.Button(Content, "Cerrar caso", () =>
                 {
                     Close();
                     report.Open();
-                }).interactable = report != null;
+                }, Skin.Secondary).interactable = report != null;
             UiBuilder.Button(Content, "Volver al menú", () =>
             {
                 confirming = true;
                 Refresh();
-            });
+            }, Skin.Secondary);
         }
     }
 }

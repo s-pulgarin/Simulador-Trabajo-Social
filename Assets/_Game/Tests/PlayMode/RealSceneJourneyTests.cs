@@ -234,7 +234,7 @@ namespace TrabajoSocial.Tests.PlayMode
             yield return SubmitReport();
             yield return driver.PressButton("Volver al menú", driver.Presenter<ResultsPresenter>(), true);
             yield return driver.WaitForScene("MainMenu");
-            yield return driver.PressButton("Jugar", driver.Presenter<MainMenuPresenter>(), true);
+            yield return driver.PressButton("Iniciar caso", driver.Presenter<MainMenuPresenter>(), true);
             yield return driver.WaitForScene("Hospital");
             yield return driver.InitialContext();
             yield return driver.Do("INV01");

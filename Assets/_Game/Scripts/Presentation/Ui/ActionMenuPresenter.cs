@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using TMPro;
 using TrabajoSocial.Application;
 using TrabajoSocial.Domain;
 using TrabajoSocial.Presentation.Interaction;
@@ -9,38 +8,26 @@ using UnityEngine.UI;
 
 namespace TrabajoSocial.Presentation.Ui
 {
-    public sealed class ActionMenuPresenter : ModalPresenterBase, IActionMenuPresenter
+    public sealed class ActionMenuPresenter : ScrollModalPresenter, IActionMenuPresenter
     {
-        TextMeshProUGUI title;
-        ScrollRect list;
+        string heading = "";
+        IReadOnlyList<ActionAvailability> actions = new List<ActionAvailability>();
         Action<string> selected;
         Action closed;
         bool selecting;
+        protected override Vector2 PanelMin => new Vector2(0.29f, 0.2f);
+        protected override Vector2 PanelMax => new Vector2(0.71f, 0.8f);
+        protected override float HeaderHeight => 118f;
+        protected override float FooterHeight => 104f;
 
-        protected override void BuildPanel()
-        {
-            title = UiBuilder.Text(Panel, "", 34f);
-            UiBuilder.Place(title.rectTransform, new Vector2(0.04f, 0.84f), new Vector2(0.96f, 0.98f));
-            list = UiBuilder.ScrollList(Panel, "Actions");
-            UiBuilder.Place((RectTransform)list.transform, new Vector2(0.03f, 0.18f), new Vector2(0.97f, 0.83f));
-            var close = UiBuilder.Button(Panel, "Cerrar", Close);
-            UiBuilder.Place((RectTransform)close.transform, new Vector2(0.04f, 0.025f), new Vector2(0.96f, 0.15f));
-        }
-
-        public void Open(string heading, IReadOnlyList<ActionAvailability> actions,
+        public void Open(string title, IReadOnlyList<ActionAvailability> available,
             Action<string> onSelected, Action onClose)
         {
             Close();
             selected = onSelected;
             closed = onClose;
-            title.text = heading;
-            Clear(list.content);
-            foreach (var action in actions)
-            {
-                var entry = action;
-                UiBuilder.Button(list.content, entry.Title + "  ·  " + entry.CostMinutes + " min",
-                    () => Select(entry));
-            }
+            heading = title;
+            actions = available;
             Open();
             if (!IsOpen)
             {
@@ -48,7 +35,27 @@ namespace TrabajoSocial.Presentation.Ui
                 return;
             }
             ApplyTextScale(TextScale);
-            list.verticalNormalizedPosition = 1f;
+            Scroll.verticalNormalizedPosition = 1f;
+        }
+
+        protected override void Render()
+        {
+            HeaderTitle(heading, "Acciones disponibles");
+            foreach (var action in actions)
+            {
+                var entry = action;
+                var available = string.IsNullOrEmpty(entry.UnavailableReason);
+                var button = UiBuilder.CardButton(Content, UiButtonKind.Option, () => Select(entry));
+                button.GetComponent<VerticalLayoutGroup>().padding = new RectOffset(22, 22, 14, 14);
+                var row = UiBuilder.RowOf(button.transform, "Row", 16f);
+                var title = UiBuilder.Text(row, entry.Title, UiTheme.Body - 1f,
+                    available ? UiTheme.OnDark : UiTheme.WithAlpha(UiTheme.OnDark, 0.5f));
+                button.RegisterLabel(title);
+                UiBuilder.Size(title, -1f, -1f, 1f);
+                UiBuilder.Chip(row, entry.CostMinutes + " min", UiTheme.WithAlpha(UiTheme.Paper, 0.14f),
+                    available ? UiTheme.Accent : UiTheme.OnDarkSoft, UiIcon.Clock);
+            }
+            FooterButton("Cerrar", Close, Skin.Secondary);
         }
 
         void Select(ActionAvailability entry)

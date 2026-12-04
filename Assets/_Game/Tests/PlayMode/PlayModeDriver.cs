@@ -113,7 +113,7 @@ namespace TrabajoSocial.Tests.PlayMode
         internal IEnumerator StartCase()
         {
             yield return WaitForModal<MainMenuPresenter>();
-            yield return PressButton("Jugar", Presenter<MainMenuPresenter>(), true);
+            yield return PressButton("Iniciar caso", Presenter<MainMenuPresenter>(), true);
             yield return WaitForModal<ContentWarningPresenter>();
             yield return PressButton("Continuar", Presenter<ContentWarningPresenter>(), true);
             yield return WaitForScene("Hospital");
@@ -331,7 +331,7 @@ namespace TrabajoSocial.Tests.PlayMode
                     var option = view.Options.SingleOrDefault(value => value.ChoiceId == step);
                     Assert.That(option, Is.Not.Null, "BUG: opción no disponible " + step);
                     var index = view.Options.ToList().IndexOf(option);
-                    var buttonText = (index < 9 ? "[" + (index + 1) + "] " : "") + option.Text;
+                    var buttonText = (index < 9 ? (index + 1) + "\n" : "") + option.Text;
                     yield return PressButton(buttonText, Presenter<DialoguePresenter>(), true);
                     Assert.That(State.History.Any(entry => entry.ChoiceId == step), Is.True,
                         "BUG: opción no ejecutada " + step);

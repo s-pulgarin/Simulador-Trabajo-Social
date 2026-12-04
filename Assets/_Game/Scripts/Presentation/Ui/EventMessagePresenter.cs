@@ -1,4 +1,5 @@
 using TrabajoSocial.Domain;
+using UnityEngine;
 
 namespace TrabajoSocial.Presentation.Ui
 {
@@ -6,12 +7,16 @@ namespace TrabajoSocial.Presentation.Ui
     {
         PendingEvent current;
         public override int Priority => 10;
+        protected override Vector2 PanelMin => new Vector2(0.31f, 0.26f);
+        protected override Vector2 PanelMax => new Vector2(0.69f, 0.74f);
+        protected override float HeaderHeight => 118f;
+        protected override float FooterHeight => 104f;
 
         protected override void Render()
         {
-            UiBuilder.Text(Content, "Mensaje", 36f);
-            UiBuilder.Text(Content, current?.Text ?? string.Empty);
-            UiBuilder.Button(Content, "Cerrar", Close);
+            HeaderTitle("Mensaje", "Aviso del caso");
+            Write(current?.Text ?? string.Empty);
+            FooterButton("Cerrar", Close, Skin.Primary);
         }
 
         protected override void Update()

@@ -6,6 +6,8 @@
     "TrabajoSocial.Application",
     "TrabajoSocial.Infrastructure",
     "TrabajoSocial.Presentation",
+    "Unity.TextMeshPro",
+    "UnityEngine.UI",
     "UnityEngine.TestRunner",
     "UnityEditor.TestRunner"
   ],

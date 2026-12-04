@@ -1,6 +1,7 @@
 using TMPro;
 using TrabajoSocial.Presentation.Interaction;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace TrabajoSocial.Presentation.Ui
 {
@@ -14,12 +15,21 @@ namespace TrabajoSocial.Presentation.Ui
         protected override void BuildUi()
         {
             Root.GetComponentInParent<Canvas>().sortingOrder = 100;
-            toast = UiBuilder.Panel(Root, "Notification");
-            toast.GetComponent<UnityEngine.UI.Image>().raycastTarget = false;
-            UiBuilder.Place(toast, new Vector2(0.2f, 0.78f), new Vector2(0.8f, 0.94f));
-            var scroll = UiBuilder.ScrollList(toast, "Notification text");
+            toast = UiBuilder.Surface(Root, "Notification", UiTheme.WithAlpha(UiTheme.Primary, 0.97f));
+            UiBuilder.Place(toast, new Vector2(0.28f, 0.855f), new Vector2(0.72f, 0.965f));
+            var shadow = toast.gameObject.AddComponent<Shadow>();
+            shadow.effectColor = new Color(0f, 0f, 0f, 0.4f);
+            shadow.effectDistance = new Vector2(0f, -6f);
+            var accent = UiBuilder.Surface(toast, "Accent", UiTheme.Accent, false);
+            accent.anchorMin = Vector2.zero;
+            accent.anchorMax = new Vector2(0f, 1f);
+            accent.pivot = new Vector2(0f, 0.5f);
+            accent.sizeDelta = new Vector2(8f, 0f);
+            var scroll = UiBuilder.ScrollList(toast, "Notification text", 22, 4f);
             UiBuilder.Place((RectTransform)scroll.transform, Vector2.zero, Vector2.one);
-            message = UiBuilder.Text(scroll.content, "");
+            ((RectTransform)scroll.transform).offsetMin = new Vector2(12f, 0f);
+            message = UiBuilder.Text(scroll.content, "", UiTheme.Body - 2f, UiTheme.Paper);
+            foreach (var graphic in toast.GetComponentsInChildren<Graphic>(true)) graphic.raycastTarget = false;
             toast.gameObject.SetActive(false);
         }
 

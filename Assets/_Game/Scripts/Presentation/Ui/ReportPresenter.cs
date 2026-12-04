@@ -15,6 +15,13 @@ namespace TrabajoSocial.Presentation.Ui
         bool confirming;
         bool submitting;
 
+        protected override UiSkin Skin => UiSkin.Paper;
+        protected override Vector2 PanelMin => new Vector2(0.1f, 0.04f);
+        protected override Vector2 PanelMax => new Vector2(0.9f, 0.96f);
+        protected override float HeaderHeight => 100f;
+        protected override float FooterHeight => 96f;
+        protected override int ContentPadding => 44;
+
         protected override void StateChanged(CaseSnapshot snapshot)
         {
             if (observed != Services.Session)
@@ -45,36 +52,52 @@ namespace TrabajoSocial.Presentation.Ui
 
         protected override void Render()
         {
-            UiBuilder.Text(Content, "Revisión y cierre del caso", 36f);
+            HeaderTitle("Informe final", "Revisión y cierre del caso");
+            UiBuilder.Chip(Header, "Borrador", UiTheme.Accent, UiTheme.Ink);
             var snapshot = Services.Session.GetSnapshot();
             if (snapshot.Status == CaseStatus.Closing && snapshot.RemainingMinutes == 0)
-                UiBuilder.Text(Content, "Se agotó la ventana de tiempo: revisa tu plan y presenta el informe");
+            {
+                var banner = UiBuilder.Surface(Content, "Tiempo", UiTheme.AlertTint);
+                UiBuilder.Column(banner, 0f, 20);
+                UiBuilder.Outline(banner, UiTheme.Alert);
+                var row = UiBuilder.RowOf(banner, "Fila", 16f);
+                UiBuilder.Icon(row, UiIcon.Clock, 34f, UiTheme.Alert);
+                var text = UiBuilder.Text(row, "Se agotó la ventana de tiempo: revisa tu plan y presenta el informe",
+                    UiTheme.Body - 1f, UiTheme.Ink, true);
+                UiBuilder.Size(text, -1f, -1f, 1f);
+            }
             var view = Services.Dossier.GetView(snapshot, Services.Definition);
-            ReportDraftView.Render(Content, view);
             if (confirming)
             {
+                UiBuilder.Spacer(Content, 60f);
                 ConfirmDialog.Create(Content, "Una vez presentado no podrás modificar el informe", Submit, () =>
                 {
                     confirming = false;
                     Refresh();
-                });
+                }, Skin);
                 return;
             }
-            UiBuilder.Text(Content, "Recomendación", 30f);
-            foreach (var item in view.Recommendations)
-                ToggleRow.Create(Content, item.Label, view.Selection.RecommendationId == item.Id,
-                    selected => Execute(new SetRecommendationCommand(selected ? item.Id : "")));
-            UiBuilder.Button(Content, "Editar expediente", () =>
+            ReportDraftView.Render(Content, view, body =>
+            {
+                foreach (var item in view.Recommendations)
+                {
+                    var id = item.Id;
+                    ToggleRow.Create(body, item.Label, view.Selection.RecommendationId == id,
+                        selected => Execute(new SetRecommendationCommand(selected ? id : "")), Skin);
+                }
+            });
+            FooterButton("Volver", Close, Skin.Secondary);
+            FooterButton("Editar expediente", () =>
             {
                 Close();
                 dossier.Open();
-            }).interactable = dossier != null;
-            UiBuilder.Button(Content, "Presentar informe", () =>
+            }, Skin.Secondary).interactable = dossier != null;
+            FooterButton("Presentar informe", () =>
             {
                 confirming = true;
                 Refresh();
-            }).interactable = results != null;
-            UiBuilder.Button(Content, "Volver", Close);
+                Scroll.verticalNormalizedPosition = 1f;
+            }, Skin.Primary).interactable = results != null;
         }
 
         void Submit()

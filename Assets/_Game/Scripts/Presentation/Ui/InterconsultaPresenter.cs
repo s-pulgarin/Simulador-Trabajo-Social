@@ -7,12 +7,18 @@ namespace TrabajoSocial.Presentation.Ui
     {
         [SerializeField] TextAsset interconsulta;
         public override int Priority => 20;
+        protected override UiSkin Skin => UiSkin.Paper;
+        protected override Vector2 PanelMin => new Vector2(0.27f, 0.06f);
+        protected override Vector2 PanelMax => new Vector2(0.73f, 0.94f);
+        protected override float HeaderHeight => 118f;
+        protected override float FooterHeight => 104f;
+        protected override int ContentPadding => 56;
 
         protected override void Render()
         {
-            UiBuilder.Text(Content, "Interconsulta", 36f);
-            UiBuilder.Text(Content, interconsulta != null ? interconsulta.text : string.Empty);
-            UiBuilder.Button(Content, "Comenzar/Cerrar", Close);
+            HeaderTitle("Hoja de interconsulta", "Documento clínico");
+            Write(interconsulta != null ? interconsulta.text : string.Empty);
+            FooterButton("Comenzar/Cerrar", Close, Skin.Primary);
         }
 
         public override void BindContext(GameBootstrapper root)
