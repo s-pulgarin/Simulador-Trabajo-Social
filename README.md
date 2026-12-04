@@ -200,14 +200,6 @@ Según el último registro de [`estado.md`](estado.md): **735 pruebas de EditMod
 
 Proyecto desarrollado en el curso **Desarrollo de Videojuegos** como videojuego serio. El desarrollo se apoyó en agentes de IA; las decisiones de diseño, el contenido narrativo final y la revisión fueron del autor. El flujo de trabajo y las decisiones están registrados en `estado.md` y en `tools/`.
 
-## Estado actual y limitaciones conocidas
-
-- Prototipo académico con **un solo caso** (Elena y Joaquín, 15–30 minutos). No hay guardado de partida intermedio, doblaje, multijugador ni editor de diálogos.
-- **No se incluye una build compilada.** Hay que abrir el proyecto en Unity.
-- Sin los paquetes 3D descritos arriba, las escenas aparecen incompletas.
-- Está pendiente una sesión de QA manual completa: sensación de velocidad del texto, volumen y calidad de los sonidos, aspecto de algunos paneles y lectura narrativa de las variantes por confianza.
-- Algunas decisiones de contenido están marcadas en `estado.md` como pendientes de validación (por ejemplo, las condiciones de desbloqueo de seguimientos y la traducción de *guards* del motor de diálogo).
-- La evaluación es una rúbrica declarativa del caso; no pretende capturar toda la complejidad de una intervención real.
 - Probado únicamente en Windows con Unity 6000.6.11f1.
 
 ## Licencia
