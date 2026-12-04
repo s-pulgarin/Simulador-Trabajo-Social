@@ -10,9 +10,9 @@ namespace TrabajoSocial.Editor.Art
         public static void Build(HospitalLayoutData layout, Transform parent)
         {
             RenderSettings.ambientMode = AmbientMode.Trilight;
-            RenderSettings.ambientSkyColor = new Color(0.85f, 0.79f, 0.67f);
-            RenderSettings.ambientEquatorColor = new Color(0.68f, 0.61f, 0.48f);
-            RenderSettings.ambientGroundColor = new Color(0.43f, 0.37f, 0.29f);
+            RenderSettings.ambientSkyColor = new Color(0.8f, 0.72f, 0.58f);
+            RenderSettings.ambientEquatorColor = new Color(0.64f, 0.55f, 0.42f);
+            RenderSettings.ambientGroundColor = new Color(0.4f, 0.33f, 0.25f);
             var skyShader = Shader.Find("Skybox/Procedural");
             if (skyShader != null)
             {
@@ -30,14 +30,17 @@ namespace TrabajoSocial.Editor.Art
             sun.type = LightType.Directional;
             sun.transform.rotation = Quaternion.Euler(48f, -25f, 0f);
             sun.color = new Color(1f, 0.94f, 0.81f);
-            sun.intensity = 1.1f;
+            sun.intensity = 1.25f;
             sun.shadows = LightShadows.Soft;
             sun.shadowStrength = 0.35f;
             RenderSettings.sun = sun;
             foreach (var item in layout.elements.Where(item => item.type == "light"))
             {
-                Point(item.id, parent, item.Position, item.lightIntensity,
-                    item.lightRange, item.lightTemperature);
+                // Bajadas de la zona del techo (evita manchas intensas) y algo más cálidas/tenues que el hospital.
+                var position = item.Position;
+                position.y = Mathf.Min(position.y, layout.ceilingHeight - 0.95f);
+                Point(item.id, parent, position, item.lightIntensity * 0.85f,
+                    item.lightRange, Mathf.Min(item.lightTemperature, 3400f));
             }
             foreach (var window in layout.elements.Where(item => item.type == "window"))
             {

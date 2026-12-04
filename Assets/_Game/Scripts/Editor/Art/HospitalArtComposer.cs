@@ -309,32 +309,33 @@ namespace TrabajoSocial.Editor.Art
 
         static void BuildLighting(HospitalLayoutData layout, Transform parent)
         {
+            // Luz clínica: blanco neutro, ambiente alto y uniforme, una luz suave por luminaria (sin zonas oscuras ni quemadas).
             RenderSettings.ambientMode = AmbientMode.Trilight;
-            RenderSettings.ambientSkyColor = new Color(0.65f, 0.63f, 0.59f);
-            RenderSettings.ambientEquatorColor = new Color(0.5f, 0.48f, 0.44f);
-            RenderSettings.ambientGroundColor = new Color(0.33f, 0.32f, 0.3f);
-            var panel = MaterialAsset("Hospital_LightPanel", new Color(1f, 0.95f, 0.84f), true);
+            RenderSettings.ambientSkyColor = new Color(0.62f, 0.64f, 0.65f);
+            RenderSettings.ambientEquatorColor = new Color(0.52f, 0.54f, 0.55f);
+            RenderSettings.ambientGroundColor = new Color(0.38f, 0.39f, 0.4f);
+            var panel = MaterialAsset("Hospital_LightPanel", new Color(0.97f, 0.98f, 1f), true);
             foreach (var room in layout.rooms)
             {
-                var center = new Vector3((room.x0 + room.x1) / 2f, layout.ceilingHeight - 0.08f,
-                    (room.z0 + room.z1) / 2f);
                 var count = room.id == "corridor" ? Mathf.CeilToInt((room.x1 - room.x0) / 3f) : 2;
+                var width = room.x1 - room.x0;
+                var depth = room.z1 - room.z0;
+                var range = Mathf.Max(width / count, depth) * 1.35f;
                 for (var index = 0; index < count; index++)
                 {
-                    var position = center;
-                    position.x = Mathf.Lerp(room.x0, room.x1, (index + 0.5f) / count);
-                    position.y = layout.ceilingHeight - 0.025f;
+                    var position = new Vector3(Mathf.Lerp(room.x0, room.x1, (index + 0.5f) / count),
+                        layout.ceilingHeight - 0.025f, (room.z0 + room.z1) / 2f);
                     HospitalArtGeometry.Cube(room.id + "_Panel_" + index, parent, position,
                         new Vector3(1.2f, 0.05f, 0.3f), Quaternion.identity, panel, false);
+                    var lamp = HospitalArtGeometry.Group(room.id + "_PointLight_" + index, parent);
+                    lamp.position = position - Vector3.up * 1.1f;
+                    var point = lamp.gameObject.AddComponent<Light>();
+                    point.type = LightType.Point;
+                    point.color = new Color(0.96f, 0.98f, 1f);
+                    point.range = range;
+                    point.intensity = room.id == "corridor" ? 1.0f : 1.4f;
+                    point.shadows = LightShadows.None;
                 }
-                var lamp = HospitalArtGeometry.Group(room.id + "_PointLight", parent);
-                lamp.position = center - Vector3.up * 0.45f;
-                var point = lamp.gameObject.AddComponent<Light>();
-                point.type = LightType.Point;
-                point.color = new Color(1f, 0.95f, 0.87f);
-                point.range = Mathf.Max(room.x1 - room.x0, room.z1 - room.z0) * 1.15f;
-                point.intensity = room.id == "corridor" ? 2f : 1.5f;
-                point.shadows = LightShadows.None;
             }
         }
 
