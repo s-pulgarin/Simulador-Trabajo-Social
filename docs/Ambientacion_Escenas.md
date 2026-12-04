@@ -1,5 +1,50 @@
 # Ambientación de escenas
 
+## P1: acabado, apoyos y orientación (2026-12-03)
+
+Decisiones autónomas: todos los paños de vivienda, incluida fachada, usan geometría plana
+con material URP propio sin ningún mapa y smoothness 0.12; crema #EADFC8, baño beige
+#D8C7A5. Se evita también el relieve del módulo BrickWall, que no desaparece retirando
+solo el atlas. Fachada lisa con rodapié de madera; techo plano blanco hueso a 2.6 m.
+Se conservan perímetro, vanos, distribución, paleta y espesores del layout.
+
+Cocina: conjunto continuo en la pared este, de sur a norte: horno, fregadero, módulo bajo,
+nevera y despensa. Encimera y horno terminan a 0.90 m; el compositor mide el plano horizontal
+del fregadero y ajusta solo la altura de su visual a 0.90 m, conservando el grifo.
+Se amplían módulo y encimera para cerrar el hueco hasta la nevera, sin mover OBS_KITCHEN
+ni OBS_FRIDGE. Horno independiente junto al fregadero, sin quedar dentro del módulo bajo;
+muebles crema, encimera de madera y electrodomésticos de la familia cerámica existente.
+Libros y los mismos tres víveres pasan a la superficie superior real de sus estanterías,
+mediante supportId; no se exceptúan intersecciones de la auditoría por tratarse de estantes.
+La papelera de oficina pasa a z=3.55, separada del escritorio y fuera del carril.
+
+Los detalles de encimera, sofá, taza y pantalla se agrupan en Props/Details: dejan de
+incrementar los bounds del soporte después de colocar la placa. Esto evita interpretar
+la altura del cuenco/tabla como superficie de encimera y el falso enterramiento de la placa.
+HospitalArtAudit conserva todas sus tolerancias y excepciones; no se silencian hallazgos P1.
+
+Armario: los tiradores de la malla fuente están en -Z local (x aproximadamente ±0.06 m,
+y=0.91..1.13 m). Se registra offset 180° en HospitalArtOrientation; faceTarget hacia el oeste
+expresa yaw funcional 270° y conserva yaw físico 90°, que ya abría hacia la habitación.
+El test mide los tiradores importados, la separación lateral de más de 0.70 m y el carril.
+Vecina: faceTarget apunta al spawn real de llegada (2.5, 1.3 en X/Z), dirección inversa
+del vector spawn→vecina; yaw aproximado 330.95°. El test mide su frente facial real (<20°).
+
+Elena: HospitalArtFootMesh selecciona vértices por influencia de los huesos Foot y sus
+descendientes (peso acumulado ≥0.25), hornea la malla posada y mide cada suela en mundo.
+La búsqueda incluye ese mínimo en altura y puntuación, con objetivo colchón +0.001 m
+y tolerancia numérica existente de 0.0001 m. Se amplían candidatos de muslo/tobillo sin
+relajar límites de pelvis, apoyos, margen, rodilla, manos o cabeza de K6/M1/N3.
+No se cambian reglas de Domain/Application ni se añaden objetos funcionales o evidencias.
+
+ArtP1FixtureTests añade siete casos EditMode: superficies lisas, auditoría real de ambas
+escenas, continuidad/alturas de cocina, tiradores/acceso del armario, cara de vecina y
+vértices reales de ambos zapatos. Los 406 tests previos permanecen sin modificar.
+Verificación estática: layouts, rutas, inventario y referencias C# con Roslyn sin diagnósticos.
+No se ejecutó Unity: compilación del editor, tests existentes/nuevos, auditoría real y revisión
+visual quedan pendientes de regenerar ambas escenas. No se certifican resultados de malla
+ni ausencia de avisos hasta ejecutar esas pruebas; no hay excepciones inevitables añadidas.
+
 ## Vivienda: layout L1 y conexión funcional
 
 Fuente: `Assets/_Art/Layouts/home_layout.json`, esquema 1 compartido con el hospital.

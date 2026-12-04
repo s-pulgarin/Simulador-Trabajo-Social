@@ -121,3 +121,8 @@ Corregir asignación de catálogo en el constructor; prueba manual completa Main
 - 5 observaciones (nevera, cocina, bastón, baño sin adaptaciones, dormitorio con poco espacio libre) accesibles; conversaciones y regreso al hospital (vano abierto con hoja abierta como anclaje) verificados en PlayMode.
 - Pruebas: 406/406 EditMode, 4/4 PlayMode. Capturas en `docs/capturas/` (cada espacio y vistas aéreas).
 - Pendiente menor: muros con patrón de ladrillo muestran moiré (opción: yeso liso, a decidir por el usuario); intersecciones menores en auditoría (base de la placa, estantería/libros, mesón/horno, despensa/frascos; hospital: escritorio/papelera). Animaciones, audio final y pulido: después.
+
+### Correcciones menores P1 (2026-12-03)
+- Muros interiores y fachada de la vivienda en yeso liso crema (sin texturas); cocina alineada; intersecciones de auditoría corregidas; armario y vecina orientados; zapatos de Elena apoyados sobre el colchón (radios reales de apoyo del rig: tobillo 0.135 m sobre la suela).
+- Decisión del usuario: Codex suspendido por cuota; Claude Code puede programar C# directamente (autorización explícita, sustituye la delegación obligatoria). La fachada puede permanecer en yeso liso.
+- Pruebas: 413/413 EditMode, 4/4 PlayMode. Siguiente: idle de personajes de pie.

@@ -33,7 +33,15 @@ namespace TrabajoSocial.Editor.Art
 
         public static Material Solid(string category)
         {
-            return HospitalArtMaterials.Solid("Home/" + category, Palette[category]);
+            var material = HospitalArtMaterials.Solid("Home/" + category, Palette[category]);
+            foreach (var property in material.GetTexturePropertyNames()) material.SetTexture(property, null);
+            material.DisableKeyword("_NORMALMAP");
+            material.DisableKeyword("_PARALLAXMAP");
+            material.DisableKeyword("_DETAIL_MULX2");
+            material.SetFloat("_Smoothness", 0.12f);
+            EditorUtility.SetDirty(material);
+            AssetDatabase.SaveAssetIfDirty(material);
+            return material;
         }
 
         public static void GeneratePalette()
@@ -46,6 +54,7 @@ namespace TrabajoSocial.Editor.Art
             var name = (item.asset ?? "").ToLowerInvariant();
             if (item.type == "wall") return item.room == "bath" ? "Beige" : "Cream";
             if (item.type == "ceiling") return "Ceiling";
+            if (item.id == "counter" || item.id == "sink" || item.id == "pantry") return "Cream";
             if (item.type == "floor") return item.room == "exterior" ? "Pavement" : "Wood";
             if (name.Contains("curtain")) return "Linen";
             if (name.Contains("rug") || name.Contains("mat")) return "Terracotta";
@@ -59,6 +68,12 @@ namespace TrabajoSocial.Editor.Art
         {
             if (string.IsNullOrEmpty(item.asset)) return;
             var category = Category(item);
+            if (item.type == "wall" || item.type == "ceiling")
+            {
+                foreach (var renderer in instance.GetComponentsInChildren<Renderer>(true))
+                    renderer.sharedMaterials = renderer.sharedMaterials.Select(_ => Solid(category)).ToArray();
+                return;
+            }
             // Preserve small family decorations, food labels, foliage and reflective surfaces.
             var name = (item.asset ?? "").ToLowerInvariant();
             if (name.Contains("decor_") || name.Contains("plant_") || name.Contains("food_") ||

@@ -19,7 +19,8 @@ namespace TrabajoSocial.Editor.Art
             { "medicine_cabinet", 0f },
             { "ecg_cart", 0f },
             { "SM_LPI_Office_Desk_01", 0f },
-            { "SM_LPI_Table_Coffee_01", 0f }
+            { "SM_LPI_Table_Coffee_01", 0f },
+            { "SM_LPI_Storage_Wardrobe_01", 180f }
         };
 
         public static void BeginBuild()

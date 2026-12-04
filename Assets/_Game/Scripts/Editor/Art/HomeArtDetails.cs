@@ -86,11 +86,23 @@ namespace TrabajoSocial.Editor.Art
             model.transform.rotation = Quaternion.FromToRotation(Vector3.up, end - start);
         }
 
+        public static void AlignKitchen(HospitalElementData item, GameObject visual)
+        {
+            if (item.id != "sink") return;
+            var bounds = HospitalArtGeometry.Bounds(visual);
+            var surface = HospitalArtPose.SupportHeight(visual, 0.65f, 0.95f, 0.86f);
+            var scale = visual.transform.localScale;
+            scale.y *= 0.9f / (surface - bounds.min.y);
+            visual.transform.localScale = scale;
+            HospitalArtGeometry.AlignBase(visual, item.Position);
+        }
+
         public static void Finish(HospitalLayoutData layout, Transform props)
         {
+            var details = HospitalArtGeometry.Group("Details", props);
             var mug = props.Find("Prop_coffee_mug/Visual");
             var cup = HospitalArtGeometry.Bounds(mug.gameObject);
-            var coffee = Primitive(PrimitiveType.Cylinder, "Coffee", mug, new Vector3(
+            var coffee = Primitive(PrimitiveType.Cylinder, "Coffee", details, new Vector3(
                 cup.center.x - 0.014f, cup.max.y - 0.016f, cup.center.z), new Vector3(0.063f, 0.003f, 0.063f),
                 HomeArtMaterials.Solid("Coffee"));
             coffee.transform.rotation = Quaternion.identity;
@@ -99,21 +111,21 @@ namespace TrabajoSocial.Editor.Art
             var bounds = HospitalArtGeometry.Bounds(tv.gameObject);
             var forward = Quaternion.Euler(0f, tvItem.yaw, 0f) * Vector3.forward;
             var depth = Mathf.Abs(forward.x) * bounds.extents.x + Mathf.Abs(forward.z) * bounds.extents.z;
-            HospitalArtGeometry.Cube("OffScreen", tv, bounds.center + forward * (depth + 0.002f) +
+            HospitalArtGeometry.Cube("OffScreen", details, bounds.center + forward * (depth + 0.002f) +
                 Vector3.up * 0.015f, new Vector3(tvItem.Size.x * 0.86f, tvItem.Size.y * 0.7f, 0.006f),
                 Quaternion.Euler(0f, tvItem.yaw, 0f), HomeArtMaterials.Solid("Dark"), false);
             var worktop = HospitalArtGeometry.Bounds(props.Find("Prop_worktop/Visual").gameObject);
             var board = new Vector3(worktop.center.x, worktop.max.y + 0.006f, worktop.min.z + 0.085f);
-            HospitalArtGeometry.Cube("CuttingBoard", props.Find("Prop_worktop"), board,
+            HospitalArtGeometry.Cube("CuttingBoard", details, board,
                 new Vector3(0.24f, 0.012f, 0.12f), Quaternion.identity, HomeArtMaterials.Solid("Wood"), false);
-            HospitalArtGeometry.Cube("FoldedCloth", props.Find("Prop_sink"),
+            HospitalArtGeometry.Cube("FoldedCloth", details,
                 new Vector3(8.7f, worktop.max.y + 0.01f, 1.3f), new Vector3(0.15f, 0.02f, 0.12f),
                 Quaternion.identity, HomeArtMaterials.Solid("Linen"), false);
             var bowl = RequiredAssets[0];
-            HomeArtArchitecture.Fit(bowl, props.Find("Prop_worktop"), "EmptyBowl",
+            HomeArtArchitecture.Fit(bowl, details, "EmptyBowl",
                 board + new Vector3(0f, 0.006f, 0f), Quaternion.identity, new Vector3(0.09f, 0.05f, 0.09f), false);
             var sofa = layout.elements.Single(item => item.id == "sofa");
-            var cushion = HomeArtArchitecture.Fit(RequiredAssets[1], props.Find("Prop_sofa"), "Cushion",
+            var cushion = HomeArtArchitecture.Fit(RequiredAssets[1], details, "Cushion",
                 sofa.Position + new Vector3(0f, 0.42f, 0.2f), Quaternion.Euler(0f, sofa.yaw, 0f),
                 new Vector3(0.25f, 0.22f, 0.12f), false);
             HomeArtMaterials.Apply(new HospitalElementData { asset = "cushion" }, cushion);

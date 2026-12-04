@@ -115,8 +115,9 @@ namespace TrabajoSocial.Editor.Art
             };
             foreach (var side in new[] { "Left", "Right" })
             {
-                points.Add((Point(side + "Leg", 0.05f) + Point(side + "Foot", 0.05f)) * 0.5f);
-                points.Add(Point(side + "Foot", 0.04f));
+                // Hodaart: el hueso del tobillo queda ~0.12 m sobre la suela del zapato.
+                points.Add((Point(side + "Leg", 0.095f) + Point(side + "Foot", 0.095f)) * 0.5f);
+                points.Add(Point(side + "Foot", 0.135f));
             }
             return points.ToArray();
         }
@@ -173,7 +174,8 @@ namespace TrabajoSocial.Editor.Art
         }
 
         // Búsqueda, aviso y pruebas comparten tolerancia por restricción, nunca por suma de errores.
-        public static float BedPoseViolation(GameObject model, Bounds bed, float mattress)
+        public static float BedPoseViolation(GameObject model, Bounds bed, float mattress,
+            HospitalArtFootMesh footMesh = null)
         {
             var hips = FindBone(model.transform, "Hips");
             if (hips == null)
@@ -186,6 +188,9 @@ namespace TrabajoSocial.Editor.Art
             score += SquaredViolation(HospitalArtRules.ElenaBedMargin - BedMargin(PosedBounds(model), bed));
             score += SupportPoints(model).Sum(point => PointViolation(point, bed, mattress, false));
             score += LapPoints(model).Sum(point => PointViolation(point, bed, mattress, true));
+            var feet = (footMesh ?? new HospitalArtFootMesh(model)).MinimumHeights();
+            score += SquaredViolation(HospitalArtFootMesh.Violation(feet.x, mattress));
+            score += SquaredViolation(HospitalArtFootMesh.Violation(feet.y, mattress));
             return score;
         }
 
@@ -305,12 +310,13 @@ namespace TrabajoSocial.Editor.Art
             var bones = model.GetComponentsInChildren<Transform>(true);
             var rotations = bones.Select(bone => bone.localRotation).ToArray();
             var origin = model.transform.position;
+            var footMesh = new HospitalArtFootMesh(model);
             var grids = new[]
             {
                 new[] { 0f, 15f, 27.5f, 40f, 55f, 70f },
-                new[] { 6f, 2f, -2f, -6f, -10f, -14f, -18f, -24f },
+                new[] { 6f, 10f, 14f, 18f, 2f, -2f, -6f, -10f, -14f, -18f, -24f },
                 new[] { 7.5f, 5f, 10f },
-                new[] { 0f, -5f, 5f },
+                new[] { 0f, -5f, 5f, -10f, 10f },
                 new[] { HospitalArtRules.ElenaTrunkAngle, 22f },
                 new[] { 50f, 65f, 80f },
                 new[] { 85f, 70f, 100f }
@@ -330,6 +336,7 @@ namespace TrabajoSocial.Editor.Art
                 model.transform.position += seat - hips.position;
                 var body = PosedBounds(model);
                 var supports = SupportPoints(model);
+                var feet = footMesh.MinimumHeights();
                 var lap = LapPoints(model);
                 var footprint = body;
                 foreach (var point in supports.Concat(lap).Where(Finite))
@@ -347,7 +354,9 @@ namespace TrabajoSocial.Editor.Art
                 {
                     var delta = mattress + height - hips.position.y;
                     return supports.Sum(point => SquaredViolation(SupportViolation(point.y + delta - mattress))) +
-                        lap.Sum(point => SquaredViolation(LapViolation(point.y + delta - mattress)));
+                        lap.Sum(point => SquaredViolation(LapViolation(point.y + delta - mattress))) +
+                        SquaredViolation(HospitalArtFootMesh.Violation(feet.x + delta, mattress)) +
+                        SquaredViolation(HospitalArtFootMesh.Violation(feet.y + delta, mattress));
                 }
                 for (var step = 0; step < 24; step++)
                 {
@@ -364,7 +373,7 @@ namespace TrabajoSocial.Editor.Art
                 }
                 offset.y = mattress + (lower + upper) * 0.5f - hips.position.y;
                 model.transform.position += offset;
-                var score = BedPoseViolation(model, limits, mattress);
+                var score = BedPoseViolation(model, limits, mattress, footMesh);
                 if (score < bestScore)
                 {
                     bestScore = score;

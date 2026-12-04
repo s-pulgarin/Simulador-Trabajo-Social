@@ -89,7 +89,11 @@ namespace TrabajoSocial.Editor.Art
                             HospitalArtGeometry.Bounds(instance).size, layout.wallThickness);
                         HospitalArtGeometry.AlignBase(instance, target);
                     }
-                    if (home) HomeArtMaterials.Apply(item, instance);
+                    if (home)
+                    {
+                        HomeArtDetails.AlignKitchen(item, instance);
+                        HomeArtMaterials.Apply(item, instance);
+                    }
                     else HospitalArtMaterials.FinishBoard(item, instance);
                     if (item.collider != "none")
                     {
@@ -142,7 +146,7 @@ namespace TrabajoSocial.Editor.Art
             return item.type == "prop" || item.type == "procedural_cane" || item.type == "procedural_bread";
         }
 
-        static void PlaceSupportedProps(HospitalLayoutData layout, Transform props)
+        public static void PlaceSupportedProps(HospitalLayoutData layout, Transform props)
         {
             var done = new System.Collections.Generic.HashSet<string>();
             foreach (var item in layout.elements.Where(item => item.type == "prop"))

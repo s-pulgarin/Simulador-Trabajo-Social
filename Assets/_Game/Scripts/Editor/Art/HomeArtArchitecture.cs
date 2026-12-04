@@ -61,8 +61,12 @@ namespace TrabajoSocial.Editor.Art
                     }
                     continue;
                 }
-                var module = Fit(item.asset, parent, item.id, item.Position, item.Rotation,
-                    item.Size, item.collider != "none");
+                var module = item.type == "wall" || item.type == "ceiling" ?
+                    HospitalArtGeometry.Cube(item.id, parent,
+                        item.Position + Vector3.up * item.Size.y / 2f, item.Size, item.Rotation,
+                        HomeArtMaterials.Solid(HomeArtMaterials.Category(item)), item.collider != "none") :
+                    Fit(item.asset, parent, item.id, item.Position, item.Rotation,
+                        item.Size, item.collider != "none");
                 HomeArtMaterials.Apply(item, module);
                 if (item.type == "window")
                 {
@@ -100,26 +104,23 @@ namespace TrabajoSocial.Editor.Art
             return module;
         }
 
-        static string WallPath(HospitalLayoutData layout)
-        {
-            return layout.elements.First(item => item.type == "wall").asset;
-        }
-
         static void Opening(HospitalElementData item, HospitalLayoutData layout, Transform parent)
         {
             var width = (item.Size.x - item.openingWidth) / 2f;
             foreach (var side in new[] { -1f, 1f })
             {
                 var offset = item.Rotation * Vector3.right * side * (item.openingWidth + width) / 2f;
-                var column = Fit(WallPath(layout), parent, item.id + "_Jamb_" + side,
-                    item.Position + offset, item.Rotation,
-                    new Vector3(width, layout.ceilingHeight, layout.wallThickness), true);
+                var column = HospitalArtGeometry.Cube(item.id + "_Jamb_" + side, parent,
+                    item.Position + offset + Vector3.up * layout.ceilingHeight / 2f,
+                    new Vector3(width, layout.ceilingHeight, layout.wallThickness), item.Rotation,
+                    HomeArtMaterials.Solid("Cream"), true);
                 Paint(column, "Wood");
             }
-            var lintel = Fit(WallPath(layout), parent, item.id + "_Lintel",
-                item.Position + Vector3.up * item.openingHeight, item.Rotation,
-                new Vector3(item.openingWidth, layout.ceilingHeight - item.openingHeight,
-                    layout.wallThickness), true);
+            var height = layout.ceilingHeight - item.openingHeight;
+            var lintel = HospitalArtGeometry.Cube(item.id + "_Lintel", parent,
+                item.Position + Vector3.up * (item.openingHeight + height / 2f),
+                new Vector3(item.openingWidth, height, layout.wallThickness), item.Rotation,
+                HomeArtMaterials.Solid("Cream"), true);
             Paint(lintel, "Cream");
             var frame = Fit(Frame, parent, item.id + "_Frame", item.Position, item.Rotation,
                 new Vector3(item.openingWidth + 0.12f, item.openingHeight + 0.06f,

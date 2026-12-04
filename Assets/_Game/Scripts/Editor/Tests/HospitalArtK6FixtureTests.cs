@@ -179,7 +179,9 @@ namespace TrabajoSocial.Editor.Tests
                     foreach (var name in new[] { "Leg", "Foot", "Hand", "ForeArm" })
                     {
                         // Reproduce el falso apoyo a +0.19347 m observado en Unity.
-                        var height = name == "Hand" || name == "ForeArm" ? 0.23347f : 0.1f;
+                        // Geometría real del rig: tobillo ~0.10 m y rodilla ~0.04 m sobre la cadera.
+                        var height = name == "Hand" || name == "ForeArm" ? 0.23347f :
+                            name == "Foot" ? 0.2f : name == "Leg" ? 0.14f : 0.1f;
                         Bone(side + name, Vector3.up * height +
                             (impossible && name == "Hand" ? Vector3.right * 5f : Vector3.zero));
                     }
