@@ -196,6 +196,18 @@ namespace TrabajoSocial.Editor
                         Debug.LogWarning(path + ": " + location.id + "/" +
                             plans[i].AnchorName + ": falta " + plans[i].LayoutKey + "; fallback provisional.");
                     Prop(parent, plans[i], position, wiring, prop, item, artMode);
+                    var alternate = layout.elements.SingleOrDefault(element =>
+                        element.anchorKey == plans[i].LayoutKey + "_Alt");
+                    if (alternate != null)
+                    {
+                        var anchor = new GameObject("Anchor_Alt");
+                        anchor.transform.SetParent(parent.Find(plans[i].AnchorName), false);
+                        var bounds = HospitalLayoutClearance.InteractionBounds(alternate);
+                        anchor.transform.SetPositionAndRotation(bounds.center, alternate.Rotation);
+                        var size = Quaternion.Inverse(alternate.Rotation) * bounds.size;
+                        anchor.AddComponent<BoxCollider>().size = new Vector3(
+                            Mathf.Abs(size.x), Mathf.Abs(size.y), Mathf.Abs(size.z));
+                    }
                 }
             }
             if (scene == "Home") BuildRoutes(layout, definition, wiring.Root);

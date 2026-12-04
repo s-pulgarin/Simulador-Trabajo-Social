@@ -7975,6 +7975,7 @@
   "events": [
     {
       "id": "EV_TAXI",
+      "title": "Mensaje recibido por el hospital",
       "atElapsedMinute": 120,
       "conditions": [
         {
@@ -7990,10 +7991,11 @@
           "targetId": "F_TAXI"
         }
       ],
-      "text": "Mensaje de la hija: «Hoy trabajo todo el día. ¿No pueden mandar a mi mamá en un taxi? Mi papá está en casa y puede recibirla»."
+      "text": "La hija de Elena dejó este mensaje en el hospital: «Hoy trabajo todo el día. ¿No pueden mandar a mi mamá en un taxi? Mi papá está en casa y puede recibirla»."
     },
     {
       "id": "EV_TAXI_MEET",
+      "title": "Mensaje recibido por el hospital",
       "atElapsedMinute": 120,
       "conditions": [
         {
@@ -8008,7 +8010,7 @@
           "targetId": "F_TAXI"
         }
       ],
-      "text": "Mensaje de la hija: «Iré a mediodía como acordamos. Pero si el alta es antes, ¿la pueden mandar en taxi? Mi papá está en casa»."
+      "text": "La hija de Elena dejó este mensaje en el hospital: «Iré a mediodía como acordamos. Pero si el alta es antes, ¿la pueden mandar en taxi? Mi papá está en casa»."
     },
     {
       "id": "EV_DISCHARGE",
@@ -8199,23 +8201,161 @@
   "followUps": [
     {
       "id": "S_ELENA",
-      "label": "Seguimiento de Elena: seguridad, cuidados, control y acompañamiento emocional"
+      "label": "Seguimiento de Elena: seguridad, cuidados, control y acompañamiento emocional",
+      "unlockConditions": [
+        {
+          "anyOf": [
+            {
+              "op": "hasFact",
+              "targetId": "F_001"
+            },
+            {
+              "op": "hasFact",
+              "targetId": "F_J_LIMIT_E"
+            },
+            {
+              "op": "hasFact",
+              "targetId": "F_J_LIMIT"
+            },
+            {
+              "op": "hasFact",
+              "targetId": "F_E_FEAR"
+            },
+            {
+              "op": "hasFact",
+              "targetId": "F_ABUSE"
+            },
+            {
+              "op": "hasFact",
+              "targetId": "F_N_SHOUTS"
+            },
+            {
+              "op": "hasFact",
+              "targetId": "F_J_DAUGHTER"
+            },
+            {
+              "op": "hasFact",
+              "targetId": "F_DISTRESS"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "S_JOAQUIN",
-      "label": "Seguimiento de Joaquín: alimentación, movilidad y apoyos"
+      "label": "Seguimiento de Joaquín: alimentación, movilidad y apoyos",
+      "unlockConditions": [
+        {
+          "anyOf": [
+            {
+              "op": "hasFact",
+              "targetId": "F_J_MOB"
+            },
+            {
+              "op": "hasFact",
+              "targetId": "F_J_MOB_SELF"
+            },
+            {
+              "op": "hasFact",
+              "targetId": "F_J_FOOD"
+            },
+            {
+              "op": "hasFact",
+              "targetId": "F_N_FOOD"
+            },
+            {
+              "op": "hasFact",
+              "targetId": "F_OBS_FRIDGE"
+            },
+            {
+              "op": "hasFact",
+              "targetId": "F_J_FOOD_MIN"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "S_CONTACT",
-      "label": "Mantener la comunicación diaria entre Elena y Joaquín"
+      "label": "Mantener la comunicación diaria entre Elena y Joaquín",
+      "unlockConditions": [
+        {
+          "anyOf": [
+            {
+              "op": "hasFact",
+              "targetId": "F_E_CONTACT"
+            },
+            {
+              "op": "hasFact",
+              "targetId": "F_E_NEAR"
+            },
+            {
+              "op": "hasFact",
+              "targetId": "F_J_NEAR"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "S_PROTECTION",
-      "label": "Seguimiento de la valoración de protección"
+      "label": "Seguimiento de la valoración de protección",
+      "unlockConditions": [
+        {
+          "anyOf": [
+            {
+              "op": "hasFact",
+              "targetId": "F_E_FEAR"
+            },
+            {
+              "op": "hasFact",
+              "targetId": "F_ABUSE"
+            },
+            {
+              "op": "hasFact",
+              "targetId": "F_N_SHOUTS"
+            },
+            {
+              "op": "hasFact",
+              "targetId": "F_J_DAUGHTER"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "S_BUDGET",
-      "label": "Revisar gastos y aportes con autorización de Elena"
+      "label": "Revisar gastos y aportes con autorización de Elena",
+      "unlockConditions": [
+        {
+          "anyOf": [
+            {
+              "op": "hasFact",
+              "targetId": "F_PENSION"
+            },
+            {
+              "op": "hasFact",
+              "targetId": "F_D_WORK"
+            },
+            {
+              "op": "hasFact",
+              "targetId": "F_S1_COST"
+            },
+            {
+              "op": "hasFact",
+              "targetId": "F_D_WORK_E"
+            },
+            {
+              "op": "hasFact",
+              "targetId": "F_E_MONEY"
+            },
+            {
+              "op": "hasFact",
+              "targetId": "F_E_PRIVACY"
+            }
+          ]
+        }
+      ]
     }
   ],
   "criticalRules": [

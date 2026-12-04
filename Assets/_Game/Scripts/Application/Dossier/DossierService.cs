@@ -161,7 +161,8 @@ namespace TrabajoSocial.Application
                 c.id == f.SourceId)?.name ?? f.SourceId, draft.SelectedFactIds.Contains(f.Id))),
                 definition.risks.Where(r => evaluator.AreAllMet(r.unlockConditions, snapshot)) .Select(r =>
                 new DossierRiskViewModel(r, draft.IdentifiedRiskIds.Contains(r.id))),
-                definition.commitments.Where(c => snapshot.Commitments.ContainsKey(c.id)).Select(c =>
+                definition.commitments.Where(c => snapshot.Commitments.ContainsKey(c.id) &&
+                    snapshot.Commitments[c.id].Status != c.initialStatus).Select(c =>
                 new SupportViewModel(c.id, c.task, snapshot.Commitments[c.id].Status,
                 draft.SelectedCommitmentIds.Contains(c.id),
                 snapshot.Commitments[c.id].Status == Statuses.Conditional ? c.requirements.Where(r =>
@@ -171,9 +172,19 @@ namespace TrabajoSocial.Application
                 draft.SelectedResourceIds.Contains(r.id),
                 snapshot.Resources[r.id].Status == Statuses.Conditional ? r.requirements.Where(c =>
                 !evaluator.IsMet(c, snapshot)).Select(Describe) : Enumerable.Empty<string>())), draft,
-                actions.GetAvailableActions(snapshot, definition), definition.recommendations.Select(r =>
-                new DossierCatalogItem(r.id, r.label)), definition.followUps.Select(f =>
+                GetDossierActions(snapshot, definition), definition.recommendations.Select(r =>
+                new DossierCatalogItem(r.id, r.label)), definition.followUps.Where(f =>
+                evaluator.AreAllMet(f.unlockConditions, snapshot)).Select(f =>
                 new DossierCatalogItem(f.id, f.label)));
+        }
+        IReadOnlyList<ActionAvailability> GetDossierActions(CaseSnapshot snapshot, CaseDefinition definition)
+        {
+            var unlocked = actions.GetUnlockedActions(snapshot, definition);
+            var timeBlocked = definition.actions.Where(a =>
+                actions.GetAccess(a, snapshot) == ActionAccess.Waiting &&
+                a.costMinutes > snapshot.RemainingMinutes && evaluator.AreAllMet(a.conditions, snapshot))
+                .Select(a => new ActionAvailability(a, "InsufficientTime"));
+            return unlocked.Concat(timeBlocked).ToList().AsReadOnly();
         }
         static string Describe(ConditionDef condition)
         {

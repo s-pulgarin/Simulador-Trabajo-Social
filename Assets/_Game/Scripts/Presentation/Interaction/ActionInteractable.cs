@@ -9,7 +9,8 @@ using UnityEngine;
 
 namespace TrabajoSocial.Presentation.Interaction
 {
-    public class ActionInteractable : MonoBehaviour, IInteractable, IGameServicesConsumer, IAudioConsumer
+    public class ActionInteractable : MonoBehaviour, IInteractable, IRevealable,
+        IGameServicesConsumer, IGameContextConsumer, IAudioConsumer
     {
         [SerializeField] string label;
         [SerializeField] string[] actionIds = Array.Empty<string>();
@@ -21,10 +22,24 @@ namespace TrabajoSocial.Presentation.Interaction
         IActionMenuPresenter menu;
         INotificationPresenter notifications;
         IDisposable modal;
+        GameBootstrapper bootstrapper;
         public string Prompt => label;
+        protected virtual bool AlwaysRevealed => false;
+        public bool IsRevealed => Services != null && (AlwaysRevealed || Access != ActionAccess.Unknown);
+        ActionAccess Access
+        {
+            get
+            {
+                var snapshot = Services.Session.GetSnapshot();
+                return Services.Definition.actions.Where(action => actionIds.Contains(action.id))
+                    .Select(action => Services.Actions.GetAccess(action, snapshot))
+                    .DefaultIfEmpty(ActionAccess.Unknown).Max();
+            }
+        }
         protected virtual string NoActionsMessage => "Nada que hacer aquí ahora";
         public bool CanInteract => Services != null && !Services.Modals.MovementBlocked && isActiveAndEnabled;
         public void Bind(GameServices services) => Services = services;
+        public void BindContext(GameBootstrapper value) => bootstrapper = value;
 
         public void Initialize(IActionMenuPresenter menu, INotificationPresenter notifications)
         {
@@ -34,18 +49,24 @@ namespace TrabajoSocial.Presentation.Interaction
 
         protected virtual IReadOnlyList<ActionAvailability> GetEntries()
         {
-            return Services.Actions.GetAvailableActions(Services.Session.GetSnapshot(), Services.Definition)
-                .Where(action => actionIds.Contains(action.Id))
+            var snapshot = Services.Session.GetSnapshot();
+            var availableIds = Services.Definition.actions.Where(action => actionIds.Contains(action.id) &&
+                Services.Actions.GetAccess(action, snapshot) == ActionAccess.Available)
+                .Select(action => action.id).ToArray();
+            return Services.Actions.GetUnlockedActions(snapshot, Services.Definition)
+                .Where(action => availableIds.Contains(action.Id))
                 .ToList().AsReadOnly();
         }
 
         public virtual void Interact()
         {
-            if (!CanInteract) return;
+            if (!CanInteract || !IsRevealed) return;
             var entries = GetEntries();
             if (entries.Count == 0)
             {
-                Notify(NoActionsMessage);
+                Notify(Access == ActionAccess.Waiting
+                    ? "Todavía no es posible: " + label + ". Más tarde."
+                    : NoActionsMessage);
                 return;
             }
             var presenter = menu ?? actionMenuPresenter as IActionMenuPresenter;
@@ -74,8 +95,7 @@ namespace TrabajoSocial.Presentation.Interaction
         protected virtual void Select(string id)
         {
             if (Services.Modals.MovementBlocked) return;
-            var result = Services.Session.Execute(new PerformActionCommand(id));
-            if (!result.Success) Notify(result.Error);
+            LocalActionExecution.Execute(Services, bootstrapper, id, Notify);
         }
 
         protected void Notify(string message)

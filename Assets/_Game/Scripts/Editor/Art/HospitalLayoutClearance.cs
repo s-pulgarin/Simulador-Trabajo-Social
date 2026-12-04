@@ -8,6 +8,15 @@ namespace TrabajoSocial.Editor.Art
     {
         public static Bounds InteractionBounds(HospitalElementData item)
         {
+            if (item.type == "door" && (item.anchorKey ?? string.Empty).EndsWith("_Alt"))
+            {
+                var right = item.Rotation * Vector3.right * 1.24f;
+                var forward = item.Rotation * Vector3.forward * 1.1f;
+                var size = new Vector3(Mathf.Abs(right.x) + Mathf.Abs(forward.x), 2.4f,
+                    Mathf.Abs(right.z) + Mathf.Abs(forward.z));
+                return new Bounds(item.Position + Vector3.up * 1.2f +
+                    item.Rotation * Vector3.forward * 0.5f, size);
+            }
             if (item.interactionSize.sqrMagnitude > 0f)
             {
                 return new Bounds(item.Position + item.interactionOffset, item.interactionSize);

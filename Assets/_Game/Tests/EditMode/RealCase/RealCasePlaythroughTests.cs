@@ -233,9 +233,9 @@ namespace TrabajoSocial.Tests
                     player.SelectRisk(risk.id);
                 }
 
-                foreach (var support in player.Definition.commitments)
+                foreach (var support in player.Services.Dossier.GetView(player.State, player.Definition).Commitments)
                 {
-                    player.SelectSupport(SupportKind.Commitment, support.id);
+                    player.SelectSupport(SupportKind.Commitment, support.Id);
                 }
 
                 foreach (var resource in player.Definition.resources)

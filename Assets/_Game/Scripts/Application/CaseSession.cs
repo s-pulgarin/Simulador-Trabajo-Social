@@ -113,7 +113,7 @@ namespace TrabajoSocial.Application
                     if(!conditions.AreAllMet(ev.conditions, new CaseSnapshot(draft, definition)))continue;
                     foreach(var effect in ev.effects)context.Apply(effect);
                     draft.FiredEvents.Add(ev.id);
-                    draft.PendingEvents.Add(new PendingEvent(ev.id, ev.text, ev.atElapsedMinute));
+                    draft.PendingEvents.Add(new PendingEvent(ev.id, ev.text, ev.atElapsedMinute, ev.title));
                 }
                 effects.ValidateConfirmations(draft, definition, before);
                 draft.History.Add(new HistoryEntry(context.ActionId, context.NodeId, context.ChoiceId,

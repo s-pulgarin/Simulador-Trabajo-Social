@@ -91,8 +91,9 @@ namespace TrabajoSocial.Application
             var dialogue = definition.dialogues.Single(x => x.id == snapshot.ActiveDialogueId);
             var node = dialogue.nodes.Single(x => x.id == snapshot.ActiveNodeId);
             var speaker = definition.characters.Single(x => x.id == dialogue.characterId);
+            var navigation = new DialogueNavigation(dialogue);
             return new DialogueViewModel(speaker, node, scale.GetLevel(snapshot.TrustByCharacter[speaker.id]),
-                node.choices.Where(x => evaluator.AreAllMet(x.conditions, snapshot)));
+                navigation.VisibleChoices(node, snapshot, evaluator));
         }
     }
 }

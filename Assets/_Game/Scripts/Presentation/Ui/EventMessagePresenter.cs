@@ -16,7 +16,7 @@ namespace TrabajoSocial.Presentation.Ui
 
         protected override void Render()
         {
-            HeaderTitle("Mensaje", "Aviso del caso");
+            HeaderTitle(string.IsNullOrWhiteSpace(current?.Title) ? "Mensaje" : current.Title, "Aviso del caso");
             Write(current?.Text ?? string.Empty);
             FooterButton("Cerrar", Close, Skin.Primary);
         }

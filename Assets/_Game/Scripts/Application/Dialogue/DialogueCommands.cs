@@ -70,9 +70,24 @@ namespace TrabajoSocial.Application
             RequireActive(context);
             var dialogue = context.Definition.dialogues.Single(x => x.id == context.Before.ActiveDialogueId);
             var node = dialogue.nodes.Single(x => x.id == context.Before.ActiveNodeId);
+            var activeNode = node;
+            var navigation = new DialogueNavigation(dialogue);
             var choice = node.choices.SingleOrDefault(x => x.id == command.ChoiceId);
-            if (choice == null || !evaluator.AreAllMet(choice.conditions,
-                context.Before)) throw new InvalidOperationException("ChoiceUnavailable: " + command.ChoiceId);
+            if (choice == null)
+            {
+                var target = navigation.ReturnTarget(node);
+                choice = target?.choices.SingleOrDefault(x => x.id == command.ChoiceId);
+                if (choice != null)
+                {
+                    context.Draft.ActiveNodeId = target.id;
+                    Visit(context.Draft);
+                    node = target;
+                }
+            }
+            if (choice == null || (!evaluator.AreAllMet(choice.conditions, context.Before) &&
+                !(choice.endDialogue && navigation.VisibleChoices(activeNode, context.Before, evaluator)
+                    .Contains(choice))))
+                throw new InvalidOperationException("ChoiceUnavailable: " + command.ChoiceId);
             context.ActionId = context.Before.ActiveDialogueActionId;
             context.NodeId = node.id;
             context.ChoiceId = choice.id;

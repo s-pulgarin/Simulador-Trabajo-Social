@@ -13,6 +13,7 @@ namespace TrabajoSocial.Presentation.Interaction
 
     public sealed class DocumentInteractable : ActionInteractable
     {
+        protected override bool AlwaysRevealed => true;
         [SerializeField] DocumentKind documentKind;
         [SerializeField] InterconsultaPresenter interconsultaPresenter;
         [SerializeField] MonoBehaviour dossierPresenter;

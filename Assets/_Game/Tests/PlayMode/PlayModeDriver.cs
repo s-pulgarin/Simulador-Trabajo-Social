@@ -237,7 +237,7 @@ namespace TrabajoSocial.Tests.PlayMode
             yield return WaitForModal<ActionMenuPresenter>();
         }
 
-        IEnumerator WalkHomeAction(string actionId)
+        internal IEnumerator WalkHomeAction(string actionId)
         {
             var scene = SceneManager.GetActiveScene();
             var artMode = scene.name == "Home" && scene.GetRootGameObjects().Any(root =>
@@ -305,8 +305,17 @@ namespace TrabajoSocial.Tests.PlayMode
                 var queue = new Queue<Tuple<string, List<string>>>();
                 var visited = new HashSet<string>();
                 queue.Enqueue(Tuple.Create(State.ActiveNodeId, new List<string>()));
-                List<string> route = null;
-                while (queue.Count > 0)
+                var initialView = Services.Dialogue.GetView(State, Definition);
+                List<string> route = initialView.Options.Any(option => option.ChoiceId == id)
+                    ? new List<string>() : null;
+                foreach (var option in initialView.Options)
+                {
+                    var choice = dialogue.nodes.SelectMany(node => node.choices)
+                        .Single(value => value.id == option.ChoiceId);
+                    if (choice.endDialogue || choice.effects.Count != 0) continue;
+                    queue.Enqueue(Tuple.Create(choice.nextNodeId, new List<string> { choice.id }));
+                }
+                while (route == null && queue.Count > 0)
                 {
                     var item = queue.Dequeue();
                     if (!visited.Add(item.Item1)) continue;
@@ -315,6 +324,7 @@ namespace TrabajoSocial.Tests.PlayMode
                         route = item.Item2;
                         break;
                     }
+                    if (item.Item2.Count == 0) continue;
                     var node = dialogue.nodes.Single(value => value.id == item.Item1);
                     foreach (var choice in node.choices.Where(value => !value.endDialogue &&
                         value.effects.Count == 0 && new ConditionEvaluator().AreAllMet(value.conditions, State)))
@@ -335,6 +345,17 @@ namespace TrabajoSocial.Tests.PlayMode
                     yield return PressButton(buttonText, Presenter<DialoguePresenter>(), true);
                     Assert.That(State.History.Any(entry => entry.ChoiceId == step), Is.True,
                         "BUG: opción no ejecutada " + step);
+                    var nextView = Services.Dialogue.GetView(State, Definition);
+                    if (nextView == null) continue;
+                    Assert.That(Texts(Presenter<DialoguePresenter>()), Does.Contain(nextView.Text),
+                        "BUG: respuesta del interlocutor no queda visible tras " + step);
+                    if (nextView.Options.Count > 0)
+                        Assert.That(Texts(Presenter<DialoguePresenter>()), Does.Contain("Elige tu respuesta"),
+                            "BUG: falta indicación de respuesta tras " + step);
+                    var scroll = Presenter<DialoguePresenter>().GetComponentInChildren<ScrollRect>();
+                    if (scroll.content.rect.height > scroll.viewport.rect.height + 1f)
+                        Assert.That(scroll.verticalNormalizedPosition, Is.EqualTo(1f).Within(0.01f),
+                            "BUG: conversación no vuelve al inicio tras " + step);
                 }
             }
         }

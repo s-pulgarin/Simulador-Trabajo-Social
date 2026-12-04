@@ -6,6 +6,10 @@ namespace TrabajoSocial.Presentation.Scenes
     public sealed class SessionPresentationState
     {
         readonly HashSet<string> shownEvents = new HashSet<string>();
+        public bool HomeVisitNoticeShown { get; private set; }
+
+        public void MarkHomeVisitNoticeShown() => HomeVisitNoticeShown = true;
+
         public bool InterconsultaShown { get; private set; }
 
         public void MarkInterconsultaShown() => InterconsultaShown = true;

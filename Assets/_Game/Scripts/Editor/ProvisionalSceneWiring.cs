@@ -116,6 +116,7 @@ namespace TrabajoSocial.Editor
                 SceneBuildSerialization.Set(document, "closingFlow", report);
                 target = document;
             }
+            else if (plan.Kind == ProvisionalInteractionKind.Desk) target = Consumer<DeskInteractable>(root);
             else target = Consumer<ActionInteractable>(root);
             SceneBuildSerialization.Set(target, "label", plan.Label);
             SceneBuildSerialization.Set(target, "actionIds", plan.ActionIds);

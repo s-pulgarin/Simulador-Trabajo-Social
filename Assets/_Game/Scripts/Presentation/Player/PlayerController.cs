@@ -83,5 +83,14 @@ namespace TrabajoSocial.Presentation.Player
             controller.enabled = wasEnabled;
             Physics.SyncTransforms();
         }
+
+        public void OrientView(Vector3 direction)
+        {
+            if (direction.sqrMagnitude < 0.0001f) return;
+            var rotation = Quaternion.LookRotation(direction);
+            transform.rotation = Quaternion.Euler(0f, rotation.eulerAngles.y, 0f);
+            pitch = Mathf.Clamp(Mathf.DeltaAngle(0f, rotation.eulerAngles.x), -85f, 85f);
+            if (viewCamera != null) viewCamera.transform.localRotation = Quaternion.Euler(pitch, 0f, 0f);
+        }
     }
 }

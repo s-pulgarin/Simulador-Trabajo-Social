@@ -43,7 +43,11 @@ namespace TrabajoSocial.Tests
 
         internal void Choose(string choiceId)
         {
-            Assert.That(Services.Dialogue.GetView(State, Definition).Options.Any(o => o.ChoiceId == choiceId),
+            var node = Definition.dialogues.Single(d => d.id == State.ActiveDialogueId)
+                .nodes.Single(n => n.id == State.ActiveNodeId);
+            // Explicit return commands remain valid even when the view offers an implicit return.
+            Assert.That(node.choices.Any(c => c.id == choiceId) ||
+                Services.Dialogue.GetView(State, Definition).Options.Any(o => o.ChoiceId == choiceId),
                 Is.True, "CONTENIDO: opcion no disponible " + choiceId + " en " + State.ActiveNodeId);
             Require(Session.Execute(new SelectChoiceCommand(choiceId)), "Opcion " + choiceId);
         }

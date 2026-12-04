@@ -6,6 +6,10 @@ namespace TrabajoSocial.Domain
         {
             get;
         }
+        public string Title
+        {
+            get;
+        }
         public string Text
         {
             get;
@@ -14,9 +18,10 @@ namespace TrabajoSocial.Domain
         {
             get;
         }
-        public PendingEvent(string id, string text, int minute)
+        public PendingEvent(string id, string text, int minute, string title = null)
         {
             Id=id;
+            Title = title ?? string.Empty;
             Text=text;
             ElapsedMinutes=minute;
         }

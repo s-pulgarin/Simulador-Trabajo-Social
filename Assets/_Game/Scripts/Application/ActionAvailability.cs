@@ -11,6 +11,10 @@ namespace TrabajoSocial.Application
         {
             get;
         }
+        public string LocationId
+        {
+            get;
+        }
         public int CostMinutes
         {
             get;
@@ -22,6 +26,7 @@ namespace TrabajoSocial.Application
         internal ActionAvailability(ActionDef action, string reason)
         {
             Id=action.id;
+            LocationId = action.locationId;
             Title=action.title;
             CostMinutes=action.costMinutes;
             UnavailableReason=reason;

@@ -101,7 +101,7 @@ namespace TrabajoSocial.Tests
             var s = Session(d);
             Open(s);
             var view = new DialogueService(new ConditionEvaluator()).GetView(s.GetSnapshot(), d);
-            Assert.That(view.Options, Is.Empty);
+            Assert.That(view.Options.Select(o => o.ChoiceId), Is.EquivalentTo(new[] { "FIXTURE_EXIT" }));
             Assert.That(view.CanExit, Is.True);
             Assert.That(view.SpeakerId, Is.EqualTo("FIXTURE_PERSON"));
             Assert.That(view.SpeakerName, Is.EqualTo("FIXTURE person"));
@@ -224,7 +224,7 @@ namespace TrabajoSocial.Tests
             d.commitments.Add(new CommitmentDef
             {
                 id = "FIXTURE_CONDITIONAL", actorId = "FIXTURE_PERSON", task = "FIXTURE task",
-                    initialStatus = Statuses.Conditional, requirements = new List<ConditionDef>
+                    initialStatus = Statuses.Pending, requirements = new List<ConditionDef>
                 {
                     new ConditionDef
                     {
@@ -233,7 +233,24 @@ namespace TrabajoSocial.Tests
                 }
             }
             );
+            d.actions.Add(new ActionDef
+            {
+                id = "FIXTURE_DISCUSS", locationId = "FIXTURE_ROOM", effects = new List<EffectDef>
+                {
+                    new EffectDef
+                    {
+                        op = EffectOps.SetCommitmentStatus, targetId = "FIXTURE_COMMITMENT",
+                        valueString = Statuses.Conditional
+                    },
+                    new EffectDef
+                    {
+                        op = EffectOps.SetCommitmentStatus, targetId = "FIXTURE_CONDITIONAL",
+                        valueString = Statuses.Conditional
+                    }
+                }
+            });
             var s = Session(d);
+            Assert.That(s.Execute(new PerformActionCommand("FIXTURE_DISCUSS")).Success, Is.True);
             Assert.That(s.Execute(new SetSupportSelectedCommand( SupportKind.Commitment, "FIXTURE_COMMITMENT",
                 true)).Success, Is.True);
             Assert.That(s.Execute(new SetSupportSelectedCommand( SupportKind.Resource, "FIXTURE_RESOURCE",

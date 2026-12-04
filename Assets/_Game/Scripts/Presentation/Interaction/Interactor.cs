@@ -24,15 +24,14 @@ namespace TrabajoSocial.Presentation.Interaction
         void Update()
         {
             IInteractable target = null;
-            if (services != null && !services.Modals.MovementBlocked && viewCamera != null &&
-                TryHit(out var hit))
+            if (services != null && !services.Modals.MovementBlocked && viewCamera != null)
             {
-                foreach (var behaviour in hit.collider.GetComponentsInParent<MonoBehaviour>())
-                {
-                    if (!(behaviour is IInteractable candidate) || !candidate.CanInteract) continue;
-                    target = candidate;
-                    break;
-                }
+                // El rayo exacto manda (apuntar a la puerta tras una mesa con documentos); la esfera solo asiste si el rayo no encuentra nada.
+                var origin = viewCamera.transform.position;
+                if (Physics.Raycast(origin, viewCamera.transform.forward, out var exact, maximumDistance,
+                    layers, QueryTriggerInteraction.Ignore))
+                    target = Resolve(exact);
+                if (target == null && TryHit(out var hit)) target = Resolve(hit);
             }
             SetTarget(target);
             if (target != null && input != null && input.InteractPressed)
@@ -40,6 +39,17 @@ namespace TrabajoSocial.Presentation.Interaction
                 target.Interact();
                 audioService.PlayEffect(AudioCueId.Interact);
             }
+        }
+
+        static IInteractable Resolve(RaycastHit hit)
+        {
+            foreach (var behaviour in hit.collider.GetComponentsInParent<MonoBehaviour>())
+            {
+                if (!(behaviour is IInteractable candidate) || !candidate.CanInteract) continue;
+                if (candidate is IRevealable revealable && !revealable.IsRevealed) continue;
+                return candidate;
+            }
+            return null;
         }
 
         bool TryHit(out RaycastHit hit)

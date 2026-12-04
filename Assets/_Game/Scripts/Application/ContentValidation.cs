@@ -35,6 +35,8 @@ namespace TrabajoSocial.Application
             resources = Catalog(definition.resources, x => x.id, "resources");
             risks = Catalog(definition.risks, x => x.id, "risks");
             followUps = Catalog(definition.followUps, x => x.id, "followUps");
+            Each(definition.followUps, "followUps", x => x.id, (x, p) => Conditions(x.unlockConditions,
+                p + ".unlockConditions"));
             Each(definition.risks, "risks", x => x.id, (x, p) => Conditions(x.unlockConditions,
                 p + ".unlockConditions"));
             recommendations = Catalog(definition.recommendations, x => x.id, "recommendations");

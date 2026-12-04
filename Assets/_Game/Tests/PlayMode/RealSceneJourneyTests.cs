@@ -180,7 +180,8 @@ namespace TrabajoSocial.Tests.PlayMode
             Assert.That(driver.Presenter<ActionMenuPresenter>().IsOpen, Is.False,
                 "BUG: reunión disponible antes de las 12:00");
             Assert.That(PlayModeDriver.Texts(driver.Presenter<NotificationPresenter>()),
-                Does.Contain("Nada que hacer aquí ahora"), "BUG: reunión prematura sin mensaje");
+                Does.Contain("Todavía no es posible: " + driver.TargetLabel("INV05_MEET") + ". Más tarde."),
+                "BUG: reunión prematura sin mensaje");
             var beforeWait = driver.State.ElapsedMinutes;
             yield return driver.Do("WAIT");
             yield return driver.Do("WAIT");

@@ -624,7 +624,7 @@
         "y": 1.9999992847442627,
         "z": 0.3140066862106323
       },
-      "anchorKey": "",
+      "anchorKey": "Door_Exit_Alt",
       "collider": "box",
       "characterIndex": 0,
       "text": ""

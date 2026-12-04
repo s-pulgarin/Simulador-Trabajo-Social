@@ -4,6 +4,11 @@ using TrabajoSocial.Application;
 
 namespace TrabajoSocial.Presentation.Interaction
 {
+    public interface IRevealable
+    {
+        bool IsRevealed { get; }
+    }
+
     public interface IInteractable
     {
         string Prompt { get; }

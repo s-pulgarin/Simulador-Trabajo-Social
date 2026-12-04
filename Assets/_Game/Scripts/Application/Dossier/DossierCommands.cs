@@ -184,7 +184,10 @@ namespace TrabajoSocial.Application
             session.Register<SetSupportSelectedCommand>((c, x) =>
             {
                 Require(c.Kind == SupportKind.Commitment || c.Kind == SupportKind.Resource, c.Id);
-                Require(c.Kind == SupportKind.Commitment ? x.Before.Commitments.ContainsKey(c.Id) :
+                // A commitment is known only after its status changes from its initial value.
+                Require(c.Kind == SupportKind.Commitment ? x.Definition.commitments.Any(d =>
+                    d.id == c.Id && x.Before.Commitments.ContainsKey(c.Id) &&
+                    x.Before.Commitments[c.Id].Status != d.initialStatus) :
                     x.Before.Resources.ContainsKey(c.Id), c.Id);
                 Toggle(c.Kind == SupportKind.Commitment ? x.Draft.ReportDraft.CommitmentIds :
                     x.Draft.ReportDraft.ResourceIds, c.Id, c.Selected);
@@ -192,7 +195,8 @@ namespace TrabajoSocial.Application
             );
             session.Register<SetFollowUpCommand>((c, x) =>
             {
-                Require(x.Definition.followUps.Any(f => f.id == c.Id), c.Id);
+                Require(x.Definition.followUps.Any(f => f.id == c.Id &&
+                    evaluator.AreAllMet(f.unlockConditions, x.Before)), c.Id);
                 Toggle(x.Draft.ReportDraft.FollowUps, c.Id, c.Selected);
             }
             );

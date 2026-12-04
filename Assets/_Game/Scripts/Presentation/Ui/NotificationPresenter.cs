@@ -1,4 +1,8 @@
+using System.Linq;
 using TMPro;
+using TrabajoSocial.Application;
+using TrabajoSocial.Domain;
+using TrabajoSocial.Presentation.Composition;
 using TrabajoSocial.Presentation.Audio;
 using TrabajoSocial.Presentation.Interaction;
 using UnityEngine;
@@ -6,12 +10,29 @@ using UnityEngine.UI;
 
 namespace TrabajoSocial.Presentation.Ui
 {
-    public sealed class NotificationPresenter : UiPresenterBase, INotificationPresenter
+    public sealed class NotificationPresenter : UiPresenterBase, INotificationPresenter, IGameContextConsumer
     {
         [SerializeField, Min(1f)] float duration = 5f;
         RectTransform toast;
         TextMeshProUGUI message;
         float expires;
+        GameBootstrapper bootstrapper;
+
+        public void BindContext(GameBootstrapper value)
+        {
+            bootstrapper = value;
+            if (Services != null) StateChanged(Services.Session.GetSnapshot());
+        }
+
+        protected override void StateChanged(CaseSnapshot snapshot)
+        {
+            var presentation = bootstrapper?.Flow?.Presentation;
+            if (presentation == null || presentation.HomeVisitNoticeShown) return;
+            var visit = Services.Definition.actions.SingleOrDefault(action => action.id == "INV09");
+            if (visit == null || Services.Actions.GetAccess(visit, snapshot) != ActionAccess.Available) return;
+            presentation.MarkHomeVisitNoticeShown();
+            Show("Visita domiciliaria autorizada: sal por la puerta del hospital.");
+        }
 
         protected override void BuildUi()
         {

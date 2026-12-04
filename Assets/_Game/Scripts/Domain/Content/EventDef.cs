@@ -10,6 +10,7 @@ namespace TrabajoSocial.Domain
         public int atElapsedMinute;
         public List<ConditionDef> conditions = new List<ConditionDef>();
         public List<EffectDef> effects = new List<EffectDef>();
+        public string title = string.Empty;
         public string text = string.Empty;
     }
 }

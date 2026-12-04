@@ -12,10 +12,11 @@ namespace TrabajoSocial.Tests
         {
             var player = new RealCasePlayer();
             RealCaseRoutes.InterviewElena(player);
-            player.SelectSupport(SupportKind.Commitment, "C_S1_EXTERNAL");
-            Assert.That(Support(player, "C_S1_EXTERNAL").CountsAsEffectiveSupport, Is.False);
+            Assert.That(player.Session.Execute(new SetSupportSelectedCommand(SupportKind.Commitment,
+                "C_S1_EXTERNAL", true)).Success, Is.False);
             player.Do("INV06");
             player.Topic("D_SON1_Q007");
+            player.SelectSupport(SupportKind.Commitment, "C_S1_EXTERNAL");
             Assert.That(player.State.Commitments["C_S1_EXTERNAL"].Status, Is.EqualTo(Statuses.Conditional));
             Assert.That(Support(player, "C_S1_EXTERNAL").OutstandingRequirements, Is.Not.Empty);
             player.Topic("D_SON1_Q002");

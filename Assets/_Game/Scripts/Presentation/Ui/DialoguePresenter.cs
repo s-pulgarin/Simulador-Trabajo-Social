@@ -116,6 +116,8 @@ namespace TrabajoSocial.Presentation.Ui
             }
             Open();
             ApplyTextScale(TextScale);
+            Canvas.ForceUpdateCanvases();
+            body.StopMovement();
             body.verticalNormalizedPosition = 1f;
         }
 
