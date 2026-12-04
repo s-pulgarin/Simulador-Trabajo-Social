@@ -143,6 +143,43 @@ El diseño sigue una arquitectura por capas con dependencias hacia el dominio y 
 
 Documentación: [`docs/Arquitectura_Tecnica_Trabajo_Social_v1.0.md`](docs/Arquitectura_Tecnica_Trabajo_Social_v1.0.md), [`docs/Contrato_JSON_v1.md`](docs/Contrato_JSON_v1.md) y [`docs/Narrativa_v3_Integracion.md`](docs/Narrativa_v3_Integracion.md). El diseño general está en el [GDD](docs/GDD_Trabajo_Social_v1.0.pdf).
 
+## Documentación narrativa
+
+Las ramificaciones, decisiones y consecuencias del caso se pueden consultar **directamente en GitHub, sin abrir Unity ni leer el JSON**: cada una de las 22 conversaciones tiene un diagrama Mermaid que GitHub dibuja en el navegador, seguido de la especificación de cada nodo (condiciones, efectos y cambios de confianza).
+
+- **Índice de conversaciones:** [`docs/Narrativa_v3/03_Indice_Conversaciones.md`](docs/Narrativa_v3/03_Indice_Conversaciones.md)
+- **Diferencias entre el diseño narrativo y la implementación:** [`docs/Narrativa_v3/04_Diferencias_Diseno_Implementacion.md`](docs/Narrativa_v3/04_Diferencias_Diseno_Implementacion.md)
+- Reglas, biblia narrativa y contrato: [`00`](docs/Narrativa_v3/00_Reglas_Generales.md) · [`01`](docs/Narrativa_v3/01_Biblia_Narrativa.md) · [`02`](docs/Narrativa_v3/02_Contrato_Dialogos.md)
+
+**Cómo leer un diagrama:** cada nodo es una intervención del personaje; cada flecha, una opción del jugador (`ID · texto`). `FIN` indica que la conversación se cierra. Las condiciones y los efectos no se dibujan: están bajo el diagrama, en «Especificación de nodos». Los diagramas grandes (p. ej. Elena, 187 flechas) se leen mejor ampliando la vista (en GitHub, el icono de pantalla completa del diagrama) o con el zoom del navegador.
+
+| # | Conversación | ID | Nodos | Opciones | Diagrama |
+|---:|---|---|---:|---:|---|
+| 01 | Medico Interconsulta | `D_DOCTOR` | 9 | 21 | [Ver diagrama](docs/Narrativa_v3/Conversaciones/01_Medico_Interconsulta.md#diagrama-completo) |
+| 02 | Elena Entrevista Inicial | `D_ELENA` | 58 | 168 | [Ver diagrama](docs/Narrativa_v3/Conversaciones/02_Elena_Entrevista_Inicial.md#diagrama-completo) |
+| 03 | Joaquin Llamada | `D_JOAQUIN` | 27 | 80 | [Ver diagrama](docs/Narrativa_v3/Conversaciones/03_Joaquin_Llamada.md#diagrama-completo) |
+| 04 | Joaquin Visita | `D_JOAQUIN_HOME` | 30 | 92 | [Ver diagrama](docs/Narrativa_v3/Conversaciones/04_Joaquin_Visita.md#diagrama-completo) |
+| 05 | Vecina Entrevista Domiciliaria | `D_NEIGHBOR_HOME` | 17 | 44 | [Ver diagrama](docs/Narrativa_v3/Conversaciones/05_Vecina_Entrevista_Domiciliaria.md#diagrama-completo) |
+| 06 | Hija Llamada | `D_DAUGHTER_CALL` | 17 | 40 | [Ver diagrama](docs/Narrativa_v3/Conversaciones/06_Hija_Llamada.md#diagrama-completo) |
+| 07 | Hija Reunion | `D_DAUGHTER_MEET` | 20 | 77 | [Ver diagrama](docs/Narrativa_v3/Conversaciones/07_Hija_Reunion.md#diagrama-completo) |
+| 08 | Hija Mensaje Taxi | `D_TAXI_REPLY` | 6 | 5 | [Ver diagrama](docs/Narrativa_v3/Conversaciones/08_Hija_Mensaje_Taxi.md#diagrama-completo) |
+| 09 | Hijo Mayor | `D_SON1` | 13 | 43 | [Ver diagrama](docs/Narrativa_v3/Conversaciones/09_Hijo_Mayor.md#diagrama-completo) |
+| 10 | Segundo Hijo | `D_SON2` | 16 | 58 | [Ver diagrama](docs/Narrativa_v3/Conversaciones/10_Segundo_Hijo.md#diagrama-completo) |
+| 11 | Vecina Llamada | `D_NEIGHBOR` | 16 | 39 | [Ver diagrama](docs/Narrativa_v3/Conversaciones/11_Vecina_Llamada.md#diagrama-completo) |
+| 12 | Vecina Apoyo Telefono | `D_NEIGHBOR_SUPPORT` | 8 | 12 | [Ver diagrama](docs/Narrativa_v3/Conversaciones/12_Vecina_Apoyo_Telefono.md#diagrama-completo) |
+| 13 | Vecina Apoyo Domicilio | `D_NEIGHBOR_SUPPORT_HOME` | 8 | 12 | [Ver diagrama](docs/Narrativa_v3/Conversaciones/13_Vecina_Apoyo_Domicilio.md#diagrama-completo) |
+| 14 | Elena Presupuesto | `D_BUDGET` | 8 | 19 | [Ver diagrama](docs/Narrativa_v3/Conversaciones/14_Elena_Presupuesto.md#diagrama-completo) |
+| 15 | Elena Cuidados | `D_CARE_PLAN` | 7 | 20 | [Ver diagrama](docs/Narrativa_v3/Conversaciones/15_Elena_Cuidados.md#diagrama-completo) |
+| 16 | Servicio Proteccion | `D_PROTECTION` | 6 | 11 | [Ver diagrama](docs/Narrativa_v3/Conversaciones/16_Servicio_Proteccion.md#diagrama-completo) |
+| 17 | Servicios Municipales | `D_MUNICIPAL` | 7 | 8 | [Ver diagrama](docs/Narrativa_v3/Conversaciones/17_Servicios_Municipales.md#diagrama-completo) |
+| 18 | Atencion Domiciliaria | `D_HOMECARE` | 8 | 26 | [Ver diagrama](docs/Narrativa_v3/Conversaciones/18_Atencion_Domiciliaria.md#diagrama-completo) |
+| 19 | Cuidado Temporal | `D_TEMP` | 6 | 9 | [Ver diagrama](docs/Narrativa_v3/Conversaciones/19_Cuidado_Temporal.md#diagrama-completo) |
+| 20 | Elena Alternativas Egreso | `D_ELENA_PLAN` | 20 | 75 | [Ver diagrama](docs/Narrativa_v3/Conversaciones/20_Elena_Alternativas_Egreso.md#diagrama-completo) |
+| 21 | Medico Coordinacion Egreso | `D_MEDICAL_PLAN` | 11 | 36 | [Ver diagrama](docs/Narrativa_v3/Conversaciones/21_Medico_Coordinacion_Egreso.md#diagrama-completo) |
+| 22 | Medico Seguimiento | `D_FOLLOW` | 5 | 10 | [Ver diagrama](docs/Narrativa_v3/Conversaciones/22_Medico_Seguimiento.md#diagrama-completo) |
+
+Los diagramas coinciden con el contenido que ejecuta el juego (comprobado por script: las 1098 ramas son idénticas al `case.json`). Las diferencias relevantes —traducción de *guards*, hubs de reencuentro y llamadas agotadas— están en el documento de diferencias enlazado arriba. Las conversaciones 1–6 parten de la revisión del autor; el resto son borradores delegados aún sin validación pedagógica externa.
+
 ## Pruebas automatizadas
 
 Según el último registro de [`estado.md`](estado.md): **735 pruebas de EditMode** (dominio, servicios, validación de contenido, motor de diálogo v3, reentradas, accesibilidad de acciones) y **8 pruebas de PlayMode** que recorren las escenas reales (menú → hospital → vivienda → informe → resultados → reinicio) con el controlador de entrada real. Esos resultados son los registrados durante el desarrollo; no se han vuelto a ejecutar para esta publicación.
